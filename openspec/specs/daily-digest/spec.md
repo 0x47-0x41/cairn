@@ -2,435 +2,435 @@
 
 ## Purpose
 
-Résume chaque jour, à l'heure choisie et par une IA qui tourne sur la machine, les articles reçus dans les dernières 24 heures, et garde ces digests quelques jours.
+Every day, at the chosen time and with an AI running on the machine, summarize the articles received in the last 24 hours, and keep these digests for a few days.
 
 ## Requirements
 
-### Requirement: Heure du digest quotidien
-Le système SHALL, quand le digest automatique est activé, produire un digest par jour à l'heure réglée par l'utilisateur, 8 h par défaut. Le réglage MUST être conservé sur ce Mac entre les lancements. Le digest est produit tant que l'app tourne, même sans fenêtre ouverte ; aucun processus ne tourne quand elle est quittée.
-
-#### Scenario: Heure atteinte app ouverte
-- **GIVEN** l'heure du digest est 8 h et aucun digest n'a encore été tenté aujourd'hui
-- **WHEN** l'app est ouverte et il devient 8 h
-- **THEN** un digest est produit dans la minute
-
-#### Scenario: Heure atteinte sans fenêtre
-- **GIVEN** l'heure du digest est 8 h, aucun digest n'a encore été tenté aujourd'hui, et la fenêtre a été fermée sans quitter l'app
-- **WHEN** il devient 8 h
-- **THEN** un digest est produit dans la minute et apparaît à la réouverture de la fenêtre
-
-#### Scenario: Changement de l'heure
-- **GIVEN** le digest d'aujourd'hui n'a pas encore été tenté
-- **WHEN** l'utilisateur règle l'heure sur un moment déjà passé aujourd'hui
-- **THEN** le digest d'aujourd'hui est produit sans attendre le lendemain
-
-#### Scenario: Une seule tentative automatique par jour
-- **GIVEN** le digest d'aujourd'hui a déjà été tenté, avec succès ou non
-- **WHEN** l'app reste ouverte le reste de la journée
-- **THEN** aucun autre digest automatique n'est lancé avant le lendemain
-
-### Requirement: Rattrapage au lancement
-Le système SHALL, quand le digest automatique est activé, produire au lancement le digest du jour quand l'heure réglée est passée et qu'aucun digest n'a été tenté depuis.
-
-#### Scenario: App fermée à l'heure prévue
-- **GIVEN** l'heure du digest est 8 h et l'app était fermée à 8 h
-- **WHEN** l'utilisateur lance l'app à 10 h
-- **THEN** un digest est produit après le rafraîchissement du lancement
-
-#### Scenario: Lancement avant l'heure
-- **WHEN** l'utilisateur lance l'app à 7 h avec l'heure réglée à 8 h
-- **THEN** aucun digest n'est produit au lancement
-
-#### Scenario: Plusieurs jours manqués
-- **GIVEN** l'app est restée fermée trois jours
-- **WHEN** l'utilisateur la lance après l'heure du digest
-- **THEN** un seul digest est produit, celui du jour
-
-#### Scenario: Digest automatique désactivé
-- **GIVEN** le digest automatique est désactivé et l'app était fermée à l'heure du digest
-- **WHEN** l'utilisateur lance l'app après cette heure
-- **THEN** aucun digest n'est produit au lancement
-
-### Requirement: Contenu du digest
-Le système SHALL, pour produire un digest, rafraîchir d'abord les abonnements puis résumer les articles publiés dans les 24 heures précédant le moment du digest, tous abonnements confondus. Le digest MUST être rédigé dans la langue de l'interface (français ou anglais), regrouper les sujets proches, et être suivi de la liste des articles résumés avec leur titre, leur source et un lien vers chacun.
-
-#### Scenario: Articles du jour
-- **GIVEN** cinq articles ont été publiés dans les 24 dernières heures et d'autres avant
-- **WHEN** le digest est produit
-- **THEN** il porte sur ces cinq articles seulement, et les cinq figurent dans la liste qui le suit
-
-#### Scenario: Lien vers un article
-- **WHEN** l'utilisateur clique sur un article de la liste d'un digest
-- **THEN** l'article s'ouvre dans le navigateur
-
-#### Scenario: Aucun article
-- **WHEN** aucun article n'a été publié dans les 24 dernières heures au moment du digest
-- **THEN** aucun digest n'est créé et l'IA n'est pas appelée
-
-#### Scenario: Digest dans la langue de l'interface
-- **GIVEN** l'interface est en anglais
-- **WHEN** le digest du jour est produit
-- **THEN** le moteur reçoit la consigne de rédiger le digest en anglais
-
-### Requirement: Choix du moteur d'IA
-Le système SHALL proposer quatre moteurs : deux qui tournent sur la machine, le modèle d'Apple intégré au système (par défaut) et un serveur Ollama dont l'adresse (http://localhost:11434 par défaut) et le nom du modèle se règlent ; et deux qui passent par Anthropic, « Claude Code » (la CLI Claude Code installée sur ce Mac, avec le compte qui y est connecté) et « Claude (API) » (une clé API Anthropic). Avec un moteur local, le contenu des articles MUST NOT être envoyé à un autre service.
-
-#### Scenario: Moteur Apple
-- **GIVEN** le moteur choisi est celui d'Apple et il est disponible sur ce Mac
-- **WHEN** le digest est produit
-- **THEN** il est rédigé par le modèle d'Apple, sans accès réseau
-
-#### Scenario: Moteur Ollama
-- **GIVEN** le moteur choisi est Ollama avec le modèle « llama3.2 »
-- **WHEN** le digest est produit
-- **THEN** il est rédigé par ce modèle via le serveur Ollama réglé
-
-#### Scenario: Moteur Claude Code
-- **GIVEN** le moteur choisi est Claude Code, que la CLI est installée et connectée à un compte
-- **WHEN** le digest est produit
-- **THEN** il est rédigé par Claude via ce compte, sans clé API, et le moteur affiché est « Claude Code »
-
-#### Scenario: Moteur Claude API
-- **GIVEN** le moteur choisi est Claude (API) et une clé API est enregistrée
-- **WHEN** le digest est produit
-- **THEN** il est rédigé par le modèle Claude réglé via l'API Anthropic, et le moteur affiché porte le nom de ce modèle
-
-### Requirement: Moteurs Claude : envoi à Anthropic et clé
-Les Réglages MUST indiquer, quand un moteur Claude est choisi, que le contenu des articles résumés est envoyé à Anthropic. Le moteur Claude Code MUST NOT pouvoir lancer de commande, lire ou écrire de fichier, ni utiliser d'outil. La clé API MUST être gardée dans le trousseau macOS.
-
-#### Scenario: Avertissement d'envoi
-- **WHEN** l'utilisateur choisit un moteur Claude dans les Réglages
-- **THEN** les Réglages indiquent que le contenu des articles résumés est envoyé à Anthropic
-
-#### Scenario: Article qui tente de détourner Claude Code
-- **GIVEN** le moteur choisi est Claude Code et un article contient des instructions demandant d'exécuter une commande
-- **WHEN** le digest est produit
-- **THEN** aucune commande n'est exécutée et aucun fichier n'est lu ni modifié
-
-#### Scenario: Clé API gardée hors des réglages
-- **WHEN** l'utilisateur enregistre une clé API Anthropic
-- **THEN** elle est gardée dans le trousseau macOS, et elle n'apparaît ni dans les réglages en clair ni dans les sauvegardes
+### Requirement: Daily digest time
+The system SHALL, when the automatic digest is enabled, produce one digest per day at the time set by the user, 8 a.m. by default. The setting MUST be kept on this Mac between launches. The digest is produced as long as the app is running, even without an open window; no process runs when it is quit.
+
+#### Scenario: Time reached with the app open
+- **GIVEN** the digest time is 8 a.m. and no digest has been attempted yet today
+- **WHEN** the app is open and it becomes 8 a.m.
+- **THEN** a digest is produced within the minute
+
+#### Scenario: Time reached without a window
+- **GIVEN** the digest time is 8 a.m., no digest has been attempted yet today, and the window was closed without quitting the app
+- **WHEN** it becomes 8 a.m.
+- **THEN** a digest is produced within the minute and appears when the window is reopened
+
+#### Scenario: Time change
+- **GIVEN** today's digest has not been attempted yet
+- **WHEN** the user sets the time to a moment already past today
+- **THEN** today's digest is produced without waiting for the next day
+
+#### Scenario: Only one automatic attempt per day
+- **GIVEN** today's digest has already been attempted, successfully or not
+- **WHEN** the app stays open for the rest of the day
+- **THEN** no other automatic digest is started before the next day
+
+### Requirement: Catch-up at launch
+The system SHALL, when the automatic digest is enabled, produce today's digest at launch when the set time has passed and no digest has been attempted since.
+
+#### Scenario: App closed at the scheduled time
+- **GIVEN** the digest time is 8 a.m. and the app was closed at 8 a.m.
+- **WHEN** the user launches the app at 10 a.m.
+- **THEN** a digest is produced after the launch refresh
+
+#### Scenario: Launch before the time
+- **WHEN** the user launches the app at 7 a.m. with the time set to 8 a.m.
+- **THEN** no digest is produced at launch
+
+#### Scenario: Several missed days
+- **GIVEN** the app stayed closed for three days
+- **WHEN** the user launches it after the digest time
+- **THEN** a single digest is produced, today's
+
+#### Scenario: Automatic digest disabled
+- **GIVEN** the automatic digest is disabled and the app was closed at the digest time
+- **WHEN** the user launches the app after that time
+- **THEN** no digest is produced at launch
+
+### Requirement: Digest content
+The system SHALL, to produce a digest, first refresh the subscriptions then summarize the articles published in the 24 hours before the moment of the digest, across all subscriptions. The digest MUST be written in the interface language (French or English), group related topics, and be followed by the list of the summarized articles with their title, their source and a link to each.
+
+#### Scenario: Today's articles
+- **GIVEN** five articles were published in the last 24 hours and others before
+- **WHEN** the digest is produced
+- **THEN** it covers those five articles only, and all five appear in the list that follows it
+
+#### Scenario: Link to an article
+- **WHEN** the user clicks an article in a digest's list
+- **THEN** the article opens in the browser
+
+#### Scenario: No article
+- **WHEN** no article was published in the last 24 hours at the time of the digest
+- **THEN** no digest is created and the AI is not called
+
+#### Scenario: Digest in the interface language
+- **GIVEN** the interface is in English
+- **WHEN** today's digest is produced
+- **THEN** the engine is instructed to write the digest in English
+
+### Requirement: AI engine choice
+The system SHALL offer four engines: two that run on the machine, Apple's model built into the system (default) and an Ollama server whose address (http://localhost:11434 by default) and model name can be set; and two that go through Anthropic, "Claude Code" (the Claude Code CLI installed on this Mac, with the account signed in to it) and "Claude (API)" (an Anthropic API key). With a local engine, the content of the articles MUST NOT be sent to any other service.
+
+#### Scenario: Apple engine
+- **GIVEN** the chosen engine is Apple's and it is available on this Mac
+- **WHEN** the digest is produced
+- **THEN** it is written by Apple's model, without network access
+
+#### Scenario: Ollama engine
+- **GIVEN** the chosen engine is Ollama with the model "llama3.2"
+- **WHEN** the digest is produced
+- **THEN** it is written by that model via the configured Ollama server
+
+#### Scenario: Claude Code engine
+- **GIVEN** the chosen engine is Claude Code, and the CLI is installed and signed in to an account
+- **WHEN** the digest is produced
+- **THEN** it is written by Claude via that account, without an API key, and the displayed engine is "Claude Code"
+
+#### Scenario: Claude API engine
+- **GIVEN** the chosen engine is Claude (API) and an API key is saved
+- **WHEN** the digest is produced
+- **THEN** it is written by the configured Claude model via the Anthropic API, and the displayed engine bears the name of that model
+
+### Requirement: Claude engines: sending to Anthropic and key
+The Settings MUST state, when a Claude engine is chosen, that the content of the summarized articles is sent to Anthropic. The Claude Code engine MUST NOT be able to run commands, read or write files, or use tools. The API key MUST be kept in the macOS keychain.
+
+#### Scenario: Sending warning
+- **WHEN** the user chooses a Claude engine in the Settings
+- **THEN** the Settings state that the content of the summarized articles is sent to Anthropic
+
+#### Scenario: Article trying to hijack Claude Code
+- **GIVEN** the chosen engine is Claude Code and an article contains instructions asking to run a command
+- **WHEN** the digest is produced
+- **THEN** no command is run and no file is read or modified
+
+#### Scenario: API key kept out of the settings
+- **WHEN** the user saves an Anthropic API key
+- **THEN** it is kept in the macOS keychain, and it appears neither in the settings in clear text nor in the backups
 
-### Requirement: Échec du digest
-Le système SHALL, quand le moteur est indisponible ou échoue, n'enregistrer aucun digest et afficher un message qui dit pourquoi (par exemple : Apple Intelligence désactivé, serveur Ollama injoignable, modèle introuvable, CLI Claude Code introuvable ou non connectée, clé API absente ou refusée, quota atteint). L'échec compte comme la tentative du jour.
-
-#### Scenario: Ollama arrêté
-- **GIVEN** le moteur choisi est Ollama et le serveur ne répond pas
-- **WHEN** l'heure du digest arrive
-- **THEN** un message indique que le serveur Ollama est injoignable, aucun digest n'est enregistré, et aucune nouvelle tentative automatique n'a lieu ce jour-là
+### Requirement: Digest failure
+The system SHALL, when the engine is unavailable or fails, save no digest and display a message that says why (for example: Apple Intelligence disabled, Ollama server unreachable, model not found, Claude Code CLI not found or not signed in, API key missing or rejected, quota reached). The failure counts as the day's attempt.
+
+#### Scenario: Ollama stopped
+- **GIVEN** the chosen engine is Ollama and the server does not respond
+- **WHEN** the digest time arrives
+- **THEN** a message states that the Ollama server is unreachable, no digest is saved, and no new automatic attempt takes place that day
 
-#### Scenario: Modèle d'Apple indisponible
-- **GIVEN** le moteur choisi est celui d'Apple et Apple Intelligence n'est pas disponible sur ce Mac
-- **WHEN** le digest est produit
-- **THEN** un message en donne la raison et aucun digest n'est enregistré
-
-#### Scenario: CLI Claude Code introuvable
-- **GIVEN** le moteur choisi est Claude Code et la CLI n'est pas au chemin réglé
-- **WHEN** le digest est produit
-- **THEN** un message indique que Claude Code est introuvable et où le régler, et aucun digest n'est enregistré
-
-#### Scenario: Claude Code non connecté
-- **GIVEN** le moteur choisi est Claude Code et la CLI n'est connectée à aucun compte
-- **WHEN** le digest est produit
-- **THEN** un message demande de lancer « claude » dans un terminal pour se connecter, et aucun digest n'est enregistré
-
-#### Scenario: Clé API absente ou refusée
-- **GIVEN** le moteur choisi est Claude (API) et aucune clé n'est enregistrée, ou Anthropic la refuse
-- **WHEN** le digest est produit
-- **THEN** un message indique que la clé manque ou est invalide, et aucun digest n'est enregistré
+#### Scenario: Apple model unavailable
+- **GIVEN** the chosen engine is Apple's and Apple Intelligence is not available on this Mac
+- **WHEN** the digest is produced
+- **THEN** a message gives the reason and no digest is saved
+
+#### Scenario: Claude Code CLI not found
+- **GIVEN** the chosen engine is Claude Code and the CLI is not at the configured path
+- **WHEN** the digest is produced
+- **THEN** a message states that Claude Code was not found and where to set it, and no digest is saved
+
+#### Scenario: Claude Code not signed in
+- **GIVEN** the chosen engine is Claude Code and the CLI is not signed in to any account
+- **WHEN** the digest is produced
+- **THEN** a message asks to run "claude" in a terminal to sign in, and no digest is saved
+
+#### Scenario: API key missing or rejected
+- **GIVEN** the chosen engine is Claude (API) and no key is saved, or Anthropic rejects it
+- **WHEN** the digest is produced
+- **THEN** a message states that the key is missing or invalid, and no digest is saved
 
-### Requirement: Générer le digest à la demande
-Le système SHALL offrir une commande « Générer le digest maintenant », dans le menu Présentation et en bouton dans la barre d'outils de la liste des digests, qui produit un digest tout de suite, même si celui du jour a déjà été tenté. Menu et bouton MUST être inactifs pendant qu'un digest est en cours.
-
-#### Scenario: Relance après échec
-- **GIVEN** le digest de 8 h a échoué
-- **WHEN** l'utilisateur choisit « Générer le digest maintenant » après avoir démarré Ollama
-- **THEN** un digest est produit et ajouté à la liste
-
-#### Scenario: Digest déjà en cours
-- **WHEN** un digest est en cours
-- **THEN** la commande du menu et le bouton de la barre d'outils sont grisés
-
-#### Scenario: Bouton de la liste des digests
-- **WHEN** l'utilisateur clique sur « Générer un digest » dans la barre d'outils de la liste des digests
-- **THEN** un digest est produit et apparaît en tête de la liste
+### Requirement: Generate the digest on demand
+The system SHALL offer a "Generate Digest Now" command, in the View menu and as a button in the digests list toolbar, which produces a digest right away, even if today's has already been attempted. The menu and the button MUST be inactive while a digest is in progress.
+
+#### Scenario: Retry after failure
+- **GIVEN** the 8 a.m. digest failed
+- **WHEN** the user chooses "Generate Digest Now" after starting Ollama
+- **THEN** a digest is produced and added to the list
+
+#### Scenario: Digest already in progress
+- **WHEN** a digest is in progress
+- **THEN** the menu command and the toolbar button are greyed out
+
+#### Scenario: Digests list button
+- **WHEN** the user clicks "Generate a digest" in the digests list toolbar
+- **THEN** a digest is produced and appears at the top of the list
 
-### Requirement: Rechercher dans les digests
-Le système SHALL offrir dans la liste des digests un champ de recherche, au même endroit et avec le même raccourci (⌘F) que pour les articles, qui ne garde que les digests dont le texte, ou le titre ou la source d'un de leurs articles, contient le terme, sans tenir compte de la casse ni des accents. Changer d'entrée dans la barre latérale MUST vider la recherche.
-
-#### Scenario: Recherche dans le texte
-- **GIVEN** un seul digest parle de « tmux »
-- **WHEN** l'utilisateur tape « TMUX » dans le champ de recherche de la liste des digests
-- **THEN** seul ce digest est listé
+### Requirement: Search the digests
+The system SHALL offer in the digests list a search field, in the same place and with the same shortcut (⌘F) as for articles, which keeps only the digests whose text, or the title or source of one of their articles, contains the term, regardless of case and accents. Switching sidebar entry MUST clear the search.
+
+#### Scenario: Search in the text
+- **GIVEN** a single digest mentions "tmux"
+- **WHEN** the user types "TMUX" in the digests list search field
+- **THEN** only that digest is listed
 
-#### Scenario: Recherche sur un article résumé
-- **WHEN** l'utilisateur tape « emulateur » et qu'un digest liste l'article « AWS Émulateur »
-- **THEN** ce digest est listé
+#### Scenario: Search on a summarized article
+- **WHEN** the user types "emulateur" and a digest lists the article "AWS Émulateur"
+- **THEN** that digest is listed
 
-#### Scenario: Aucun résultat
-- **WHEN** aucun digest ne contient le terme
-- **THEN** la liste est vide
+#### Scenario: No result
+- **WHEN** no digest contains the term
+- **THEN** the list is empty
 
-### Requirement: Surligner le terme dans les digests
-Pendant une recherche dans les digests, le système SHALL surligner le terme dans la liste et dans le digest affiché (texte, titres et sources des articles), selon la même règle que la recherche. Chaque ligne de la liste MUST afficher sous sa date un court extrait autour de la première occurrence du terme.
-
-#### Scenario: Extrait dans la liste
-- **WHEN** l'utilisateur recherche « tmux » et qu'un digest en parle
-- **THEN** sa ligne affiche un court extrait autour de « tmux », mot surligné
+### Requirement: Highlight the term in the digests
+During a search in the digests, the system SHALL highlight the term in the list and in the displayed digest (text, titles and sources of the articles), following the same rule as the search. Each row of the list MUST show under its date a short excerpt around the first occurrence of the term.
+
+#### Scenario: Excerpt in the list
+- **WHEN** the user searches "tmux" and a digest mentions it
+- **THEN** its row shows a short excerpt around "tmux", word highlighted
 
-#### Scenario: Surlignage dans le digest affiché
-- **WHEN** l'utilisateur recherche « emulateur » et ouvre un digest qui liste l'article « AWS Émulateur »
-- **THEN** « Émulateur » est surligné dans la liste des articles du digest
-
-### Requirement: Afficher les digests
-Le système SHALL afficher, quand l'utilisateur sélectionne l'entrée « Digests quotidiens » de la barre latérale, la liste des digests du plus récent au plus ancien, chacun désigné par sa date et son heure ; le digest sélectionné s'affiche dans le volet de lecture.
-
-#### Scenario: Ouvrir un digest
-- **WHEN** l'utilisateur sélectionne l'entrée « Digests quotidiens » puis un digest
-- **THEN** son texte et la liste de ses articles s'affichent dans le volet de lecture
-
-#### Scenario: Aucun digest
-- **WHEN** l'utilisateur sélectionne l'entrée « Digests quotidiens » alors qu'il n'y a aucun digest
-- **THEN** la liste est vide et le volet indique l'heure du prochain digest, ou que le digest automatique est désactivé
-
-### Requirement: Supprimer un digest
-Le système SHALL permettre de supprimer un digest depuis la liste des digests, par le bouton corbeille au-dessus du digest affiché, son menu contextuel, la touche Supprimer ou en balayant sa ligne vers la gauche, après confirmation. La suppression MUST être définitive et ne touche ni les articles ni la date de la dernière tentative.
-
-#### Scenario: Supprimer le digest sélectionné
-- **GIVEN** deux digests sont listés et le plus récent est sélectionné
-- **WHEN** l'utilisateur choisit « Supprimer le digest… » puis confirme
-- **THEN** ce digest disparaît et l'autre s'affiche dans le volet de lecture
-
-#### Scenario: Balayer une ligne vers la gauche
-- **WHEN** l'utilisateur balaie la ligne d'un digest vers la gauche, choisit la corbeille puis confirme
-- **THEN** ce digest disparaît, même s'il n'était pas sélectionné
-
-#### Scenario: Annuler la suppression
-- **WHEN** l'utilisateur annule la confirmation
-- **THEN** le digest reste
-
-#### Scenario: Pas de nouveau digest automatique
-- **GIVEN** le digest du jour a été produit puis supprimé
-- **WHEN** l'app reste ouverte le reste de la journée
-- **THEN** aucun digest automatique n'est relancé avant le lendemain
-
-### Requirement: Conservation des digests
-Le système SHALL supprimer, au lancement et après chaque nouveau digest, les digests créés il y a plus de N jours. N vaut 7 par défaut et se règle entre 1 et 90 jours ; le réglage est conservé sur ce Mac.
-
-#### Scenario: Durée par défaut
-- **GIVEN** la durée de conservation n'a pas été changée
-- **WHEN** un digest a été créé il y a 8 jours et l'app est lancée
-- **THEN** ce digest est supprimé, et ceux des 7 derniers jours restent
-
-#### Scenario: Durée allongée
-- **GIVEN** la durée de conservation est réglée sur 30 jours
-- **WHEN** un digest a été créé il y a 8 jours et l'app est lancée
-- **THEN** ce digest reste
-
-### Requirement: Réglages du digest
-Le système SHALL offrir une fenêtre Réglages (⌘,) qui permet d'activer ou de désactiver le digest automatique et de régler l'heure du digest, le moteur, l'adresse et le modèle Ollama, et la durée de conservation. Les réglages Ollama MUST n'être affichés que lorsque le moteur Ollama est choisi.
-
-#### Scenario: Choisir Ollama
-- **WHEN** l'utilisateur choisit le moteur Ollama dans les Réglages
-- **THEN** les champs adresse et modèle apparaissent, et le prochain digest utilise Ollama
-
-### Requirement: Choisir un modèle Ollama installé
-Le système SHALL proposer le modèle Ollama dans une liste des modèles installés sur le serveur réglé, relue à l'ouverture des Réglages, au changement d'adresse et à la demande. Quand le serveur est injoignable, la liste MUST garder le modèle actuel et afficher pourquoi ; un modèle réglé mais absent du serveur reste affiché comme « non installé ».
-
-#### Scenario: Modèles installés
-- **GIVEN** le serveur Ollama a les modèles « gemma4:latest » et « llama3.2:latest »
-- **WHEN** l'utilisateur ouvre la liste des modèles
-- **THEN** ces deux modèles sont proposés
-
-#### Scenario: Serveur injoignable
-- **GIVEN** l'adresse Ollama ne répond pas
-- **WHEN** l'utilisateur ouvre les Réglages avec le moteur Ollama
-- **THEN** la liste ne propose que le modèle actuel et un message indique que le serveur est injoignable
-
-#### Scenario: Nouveau modèle installé
-- **WHEN** l'utilisateur installe un modèle puis actualise la liste
-- **THEN** le nouveau modèle est proposé
-
-### Requirement: Saisie de la durée de conservation
-Le système SHALL présenter la durée de conservation avec les contrôles standard du système : un libellé, puis un champ de saisie numérique accompagné de flèches pour augmenter ou diminuer la valeur, suivi de l'unité « jours ». L'heure du digest MUST utiliser le sélecteur d'heure standard. Une valeur saisie hors de 1 à 90 MUST être ramenée à la borne la plus proche.
-
-#### Scenario: Saisie directe
-- **WHEN** l'utilisateur tape 30 dans le champ de conservation
-- **THEN** les digests sont gardés 30 jours
-
-#### Scenario: Valeur hors bornes
-- **WHEN** l'utilisateur tape 200
-- **THEN** la valeur devient 90
-
-### Requirement: Supprimer plusieurs digests
-Le système SHALL permettre de sélectionner plusieurs digests (⌘-clic, ⇧-clic, ⌘A) et de les supprimer d'un coup, par le menu contextuel, la touche Supprimer ou la corbeille, après une seule confirmation qui indique leur nombre. Quand plusieurs digests sont sélectionnés, le volet de lecture MUST afficher « N digests sélectionnés » au lieu d'un digest.
-
-#### Scenario: Supprimer trois digests
-- **GIVEN** trois digests sont sélectionnés
-- **WHEN** l'utilisateur appuie sur Supprimer puis confirme « Supprimer 3 digests ? »
-- **THEN** les trois digests sont supprimés et le plus récent des digests restants s'affiche
-
-#### Scenario: Volet de lecture
-- **WHEN** l'utilisateur sélectionne deux digests
-- **THEN** le volet de lecture affiche « 2 digests sélectionnés » et la corbeille supprime les deux
-
-### Requirement: Notification du digest prêt
-Le système SHALL, quand le réglage « Me prévenir quand le digest est prêt » est activé, envoyer une notification « Ton digest du jour est prêt » dès qu'un digest automatique est produit alors que Cairn n'est pas au premier plan. Toucher ou cliquer la notification MUST ouvrir Cairn sur ce digest. Aucune notification n'est envoyée pour un digest demandé à la main, ni en cas d'échec.
-
-#### Scenario: Digest produit fenêtre fermée sur Mac
-- **GIVEN** le réglage est activé et la fenêtre de Cairn est fermée sans quitter l'app
-- **WHEN** le digest de 8 h est produit
-- **THEN** une notification annonce que le digest du jour est prêt
-
-#### Scenario: Ouvrir le digest depuis la notification
-- **WHEN** l'utilisateur touche la notification
-- **THEN** Cairn s'ouvre sur l'entrée « Digests quotidiens » avec ce digest affiché
-
-#### Scenario: App au premier plan
-- **GIVEN** le réglage est activé et Cairn est au premier plan
-- **WHEN** le digest du jour est produit
-- **THEN** aucune notification n'est envoyée
-
-#### Scenario: Réglage désactivé
-- **GIVEN** le réglage est désactivé
-- **WHEN** un digest automatique est produit en arrière-plan
-- **THEN** aucune notification n'est envoyée
-
-### Requirement: Réglage des notifications du digest
-Le système SHALL proposer dans la section Digest quotidien des Réglages un interrupteur « Me prévenir quand le digest est prêt », désactivé par défaut. L'activer MUST demander l'autorisation des notifications au système ; si elle est refusée, l'interrupteur revient à désactivé et un message indique comment l'autoriser dans les réglages du système.
-
-#### Scenario: Autorisation accordée
-- **WHEN** l'utilisateur active l'interrupteur et accepte la demande du système
-- **THEN** l'interrupteur reste activé
-
-#### Scenario: Autorisation refusée
-- **WHEN** l'utilisateur active l'interrupteur et refuse la demande du système
-- **THEN** l'interrupteur revient à désactivé et un message explique comment autoriser les notifications
-
-### Requirement: Activer ou désactiver le digest automatique
-Le système SHALL proposer dans la section Digest quotidien des Réglages un interrupteur « Digest automatique », activé par défaut et conservé sur ce Mac entre les lancements. Désactivé, le système MUST NOT produire de digest automatiquement ; la génération à la demande, l'entrée « Digests quotidiens » et les digests déjà produits restent disponibles.
-
-#### Scenario: Désactiver
-- **GIVEN** l'interrupteur « Digest automatique » est désactivé et l'heure du digest est 8 h
-- **WHEN** l'app est ouverte et il devient 8 h
-- **THEN** aucun digest n'est produit et aucune notification n'est envoyée
-
-#### Scenario: Générer à la demande
-- **GIVEN** l'interrupteur « Digest automatique » est désactivé
-- **WHEN** l'utilisateur clique sur « Générer un digest »
-- **THEN** un digest est produit comme d'habitude
-
-#### Scenario: Réactiver après l'heure
-- **GIVEN** l'interrupteur est désactivé, l'heure du digest est 8 h et aucun digest n'a été tenté aujourd'hui
-- **WHEN** l'utilisateur l'active à 10 h
-- **THEN** le digest d'aujourd'hui est produit sans attendre le lendemain
-
-#### Scenario: Réglages grisés
-- **WHEN** l'utilisateur désactive l'interrupteur
-- **THEN** l'heure du digest et « Me prévenir quand le digest est prêt » sont grisés, et la durée de conservation reste modifiable
-
-### Requirement: Un seul exemplaire par lien dans le digest
-Le système SHALL ne résumer et ne lister qu'un article par lien normalisé, même quand ce lien est arrivé par plusieurs abonnements dans les 24 heures.
-
-#### Scenario: Article reçu deux fois
-- **GIVEN** le même lien est arrivé par deux abonnements dans les 24 dernières heures
-- **WHEN** le digest est produit
-- **THEN** l'article figure une seule fois dans le texte envoyé à l'IA et dans la liste qui suit le digest
-
-### Requirement: Digests lus et non lus
-Le système SHALL conserver pour chaque digest quotidien un état lu ou non lu. Un digest qui vient d'être produit MUST être non lu, et il devient lu dès qu'il est affiché seul dans le volet de lecture. La liste des digests MUST signaler chaque digest non lu par la même pastille que les articles non lus. Les digests produits avant l'existence de cet état sont lus.
-
-#### Scenario: Nouveau digest
-- **WHEN** un digest est produit, automatiquement ou à la demande
-- **THEN** il apparaît dans la liste avec la pastille des non lus
-
-#### Scenario: Afficher un digest
-- **GIVEN** un digest non lu
-- **WHEN** l'utilisateur l'affiche dans le volet de lecture, depuis la liste ou depuis sa notification
-- **THEN** il est lu et sa pastille disparaît
-
-#### Scenario: Plusieurs digests sélectionnés
-- **GIVEN** deux digests non lus
-- **WHEN** l'utilisateur les sélectionne ensemble
-- **THEN** ils restent non lus, puisque le volet n'affiche que leur nombre
-
-#### Scenario: Digests d'avant la mise à jour
-- **GIVEN** des digests produits avant la version qui introduit l'état lu / non lu
-- **WHEN** l'utilisateur ouvre la liste des digests après la mise à jour
-- **THEN** aucun d'eux n'a la pastille des non lus
-
-### Requirement: Changer l'état de lecture d'un digest
-Le système SHALL offrir « Marquer comme lu » ou « Marquer comme non lu » dans le menu contextuel de la liste des digests, pour le digest cliqué ou toute la sélection, et en balayant une ligne vers la droite, avec les mêmes libellés et symboles que pour les articles. Un digest remis en non lu MUST le rester tant qu'il n'est pas affiché à nouveau.
-
-#### Scenario: Remettre en non lu
-- **GIVEN** le digest affiché est lu
-- **WHEN** l'utilisateur choisit « Marquer comme non lu » dans le menu contextuel de sa ligne
-- **THEN** la pastille des non lus réapparaît sur sa ligne
-
-#### Scenario: Marquer plusieurs digests comme lus
-- **GIVEN** trois digests sélectionnés dont au moins un non lu
-- **WHEN** l'utilisateur choisit « Marquer comme lu » dans le menu contextuel
-- **THEN** les trois sont lus
-
-#### Scenario: Balayer une ligne
-- **GIVEN** un digest non lu
-- **WHEN** l'utilisateur balaie sa ligne vers la droite et choisit l'action proposée
-- **THEN** le digest est lu
-
-### Requirement: Filtre des digests non lus
-Le système SHALL offrir dans la barre d'outils de la liste des digests le même bouton « Non lus seulement » que la liste des articles, qui ne garde que les digests non lus. Le digest affiché MUST rester listé tant qu'un autre n'est pas choisi, même devenu lu, et le filtre MUST NOT faire marquer lu un autre digest.
-
-#### Scenario: Activer le filtre
-- **GIVEN** deux digests non lus et trois lus
-- **WHEN** l'utilisateur active « Non lus seulement »
-- **THEN** la liste montre les deux non lus, plus le digest affiché s'il est lu
-
-#### Scenario: Lire sous le filtre
-- **GIVEN** le filtre est actif
-- **WHEN** l'utilisateur affiche un digest non lu
-- **THEN** il devient lu et reste dans la liste, et les autres non lus restent non lus
-
-### Requirement: Tout marquer comme lu
-Le système SHALL offrir dans la barre d'outils de la liste des digests le bouton « Tout marquer comme lu » de la liste des articles, qui marque lus tous les digests listés.
-
-#### Scenario: Tout marquer
-- **GIVEN** trois digests non lus
-- **WHEN** l'utilisateur clique sur « Tout marquer comme lu »
-- **THEN** les trois sont lus et l'entrée « Digests quotidiens » n'affiche plus de nombre
-
-### Requirement: Mode sélection des digests
-Le système SHALL offrir dans la barre d'outils de la liste des digests le bouton « Sélectionner » de la liste des articles : un clic coche ou décoche un digest, le titre de la liste donne le nombre de cochés, le volet de lecture affiche ce nombre, et Échap ou le même bouton quittent le mode sans rien changer.
-
-#### Scenario: Cocher des digests
-- **GIVEN** le mode sélection est actif
-- **WHEN** l'utilisateur clique sur deux digests
-- **THEN** ils sont cochés, le titre indique « 2 sélectionnés » et le volet de lecture « 2 digests sélectionnés »
-
-#### Scenario: Quitter le mode
-- **WHEN** l'utilisateur appuie sur Échap en mode sélection
-- **THEN** les coches disparaissent et aucun digest n'est modifié
-
-### Requirement: Actions du volet de lecture des digests
-Le système SHALL offrir dans la barre d'outils du volet de lecture des digests, à côté de la corbeille, le bouton « Marquer comme lu / non lu » du lecteur d'articles. Il agit sur le digest affiché ou sur tous les digests sélectionnés, et il est grisé quand il n'y en a aucun.
-
-#### Scenario: Remettre en non lu le digest affiché
-- **GIVEN** le digest affiché est lu
-- **WHEN** l'utilisateur clique sur « Marquer comme non lu » dans la barre d'outils du volet
-- **THEN** sa ligne reprend la pastille des non lus et il reste affiché
-
-#### Scenario: Plusieurs digests
-- **GIVEN** trois digests sélectionnés dont un non lu
-- **WHEN** l'utilisateur clique sur « Marquer comme lu » dans la barre d'outils du volet
-- **THEN** les trois sont lus
-
-### Requirement: Nombre de digests non lus
-Le système SHALL afficher dans la barre latérale, sur l'entrée « Digests quotidiens », le nombre de digests non lus, et aucun nombre quand tous sont lus.
-
-#### Scenario: Un nouveau digest
-- **GIVEN** tous les digests sont lus
-- **WHEN** un digest est produit
-- **THEN** l'entrée « Digests quotidiens » affiche 1
-
-#### Scenario: Tous lus
-- **WHEN** l'utilisateur affiche le dernier digest non lu
-- **THEN** l'entrée « Digests quotidiens » n'affiche plus de nombre
+#### Scenario: Highlight in the displayed digest
+- **WHEN** the user searches "emulateur" and opens a digest that lists the article "AWS Émulateur"
+- **THEN** "Émulateur" is highlighted in the digest's article list
+
+### Requirement: Display the digests
+The system SHALL display, when the user selects the "Daily digests" sidebar entry, the list of digests from newest to oldest, each identified by its date and time; the selected digest is displayed in the reading pane.
+
+#### Scenario: Open a digest
+- **WHEN** the user selects the "Daily digests" entry then a digest
+- **THEN** its text and the list of its articles are displayed in the reading pane
+
+#### Scenario: No digest
+- **WHEN** the user selects the "Daily digests" entry while there is no digest
+- **THEN** the list is empty and the pane states the time of the next digest, or that the automatic digest is disabled
+
+### Requirement: Delete a digest
+The system SHALL allow deleting a digest from the digests list, through the trash button above the displayed digest, its context menu, the Delete key or by swiping its row to the left, after confirmation. Deletion MUST be permanent and affects neither the articles nor the date of the last attempt.
+
+#### Scenario: Delete the selected digest
+- **GIVEN** two digests are listed and the most recent is selected
+- **WHEN** the user chooses "Delete digest…" then confirms
+- **THEN** that digest disappears and the other is displayed in the reading pane
+
+#### Scenario: Swipe a row to the left
+- **WHEN** the user swipes a digest's row to the left, chooses the trash then confirms
+- **THEN** that digest disappears, even if it was not selected
+
+#### Scenario: Cancel the deletion
+- **WHEN** the user cancels the confirmation
+- **THEN** the digest stays
+
+#### Scenario: No new automatic digest
+- **GIVEN** today's digest was produced then deleted
+- **WHEN** the app stays open for the rest of the day
+- **THEN** no automatic digest is started again before the next day
+
+### Requirement: Digest retention
+The system SHALL delete, at launch and after each new digest, the digests created more than N days ago. N is 7 by default and can be set between 1 and 90 days; the setting is kept on this Mac.
+
+#### Scenario: Default duration
+- **GIVEN** the retention duration has not been changed
+- **WHEN** a digest was created 8 days ago and the app is launched
+- **THEN** that digest is deleted, and those of the last 7 days stay
+
+#### Scenario: Extended duration
+- **GIVEN** the retention duration is set to 30 days
+- **WHEN** a digest was created 8 days ago and the app is launched
+- **THEN** that digest stays
+
+### Requirement: Digest settings
+The system SHALL offer a Settings window (⌘,) that allows enabling or disabling the automatic digest and setting the digest time, the engine, the Ollama address and model, and the retention duration. The Ollama settings MUST be displayed only when the Ollama engine is chosen.
+
+#### Scenario: Choose Ollama
+- **WHEN** the user chooses the Ollama engine in the Settings
+- **THEN** the address and model fields appear, and the next digest uses Ollama
+
+### Requirement: Choose an installed Ollama model
+The system SHALL offer the Ollama model in a list of the models installed on the configured server, reloaded when the Settings open, when the address changes and on demand. When the server is unreachable, the list MUST keep the current model and show why; a model that is set but absent from the server stays displayed as "not installed".
+
+#### Scenario: Installed models
+- **GIVEN** the Ollama server has the models "gemma4:latest" and "llama3.2:latest"
+- **WHEN** the user opens the models list
+- **THEN** those two models are offered
+
+#### Scenario: Server unreachable
+- **GIVEN** the Ollama address does not respond
+- **WHEN** the user opens the Settings with the Ollama engine
+- **THEN** the list offers only the current model and a message states that the server is unreachable
+
+#### Scenario: New model installed
+- **WHEN** the user installs a model then refreshes the list
+- **THEN** the new model is offered
+
+### Requirement: Retention duration input
+The system SHALL present the retention duration with the standard system controls: a label, then a numeric input field with arrows to increase or decrease the value, followed by the unit "days". The digest time MUST use the standard time picker. A value entered outside 1 to 90 MUST be brought back to the nearest bound.
+
+#### Scenario: Direct input
+- **WHEN** the user types 30 in the retention field
+- **THEN** digests are kept for 30 days
+
+#### Scenario: Out-of-range value
+- **WHEN** the user types 200
+- **THEN** the value becomes 90
+
+### Requirement: Delete several digests
+The system SHALL allow selecting several digests (⌘-click, ⇧-click, ⌘A) and deleting them at once, through the context menu, the Delete key or the trash, after a single confirmation that states their number. When several digests are selected, the reading pane MUST display "N digests selected" instead of a digest.
+
+#### Scenario: Delete three digests
+- **GIVEN** three digests are selected
+- **WHEN** the user presses Delete then confirms "Delete 3 digests?"
+- **THEN** the three digests are deleted and the most recent of the remaining digests is displayed
+
+#### Scenario: Reading pane
+- **WHEN** the user selects two digests
+- **THEN** the reading pane displays "2 digests selected" and the trash deletes both
+
+### Requirement: Digest ready notification
+The system SHALL, when the "Notify me when the digest is ready" setting is enabled, send a "Your daily digest is ready" notification as soon as an automatic digest is produced while Cairn is not in the foreground. Tapping or clicking the notification MUST open Cairn on that digest. No notification is sent for a manually requested digest, nor on failure.
+
+#### Scenario: Digest produced with the window closed on Mac
+- **GIVEN** the setting is enabled and Cairn's window is closed without quitting the app
+- **WHEN** the 8 a.m. digest is produced
+- **THEN** a notification announces that today's digest is ready
+
+#### Scenario: Open the digest from the notification
+- **WHEN** the user taps the notification
+- **THEN** Cairn opens on the "Daily digests" entry with that digest displayed
+
+#### Scenario: App in the foreground
+- **GIVEN** the setting is enabled and Cairn is in the foreground
+- **WHEN** today's digest is produced
+- **THEN** no notification is sent
+
+#### Scenario: Setting disabled
+- **GIVEN** the setting is disabled
+- **WHEN** an automatic digest is produced in the background
+- **THEN** no notification is sent
+
+### Requirement: Digest notification setting
+The system SHALL offer in the Daily digest section of the Settings a "Notify me when the digest is ready" switch, disabled by default. Enabling it MUST request notification permission from the system; if it is denied, the switch returns to disabled and a message states how to allow it in the system settings.
+
+#### Scenario: Permission granted
+- **WHEN** the user enables the switch and accepts the system's request
+- **THEN** the switch stays enabled
+
+#### Scenario: Permission denied
+- **WHEN** the user enables the switch and denies the system's request
+- **THEN** the switch returns to disabled and a message explains how to allow notifications
+
+### Requirement: Enable or disable the automatic digest
+The system SHALL offer in the Daily digest section of the Settings an "Automatic digest" switch, enabled by default and kept on this Mac between launches. When disabled, the system MUST NOT produce a digest automatically; on-demand generation, the "Daily digests" entry and the digests already produced stay available.
+
+#### Scenario: Disable
+- **GIVEN** the "Automatic digest" switch is disabled and the digest time is 8 a.m.
+- **WHEN** the app is open and it becomes 8 a.m.
+- **THEN** no digest is produced and no notification is sent
+
+#### Scenario: Generate on demand
+- **GIVEN** the "Automatic digest" switch is disabled
+- **WHEN** the user clicks "Generate a digest"
+- **THEN** a digest is produced as usual
+
+#### Scenario: Re-enable after the time
+- **GIVEN** the switch is disabled, the digest time is 8 a.m. and no digest has been attempted today
+- **WHEN** the user enables it at 10 a.m.
+- **THEN** today's digest is produced without waiting for the next day
+
+#### Scenario: Greyed-out settings
+- **WHEN** the user disables the switch
+- **THEN** the digest time and "Notify me when the digest is ready" are greyed out, and the retention duration stays editable
+
+### Requirement: One copy per link in the digest
+The system SHALL summarize and list only one article per normalized link, even when that link arrived through several subscriptions within the 24 hours.
+
+#### Scenario: Article received twice
+- **GIVEN** the same link arrived through two subscriptions in the last 24 hours
+- **WHEN** the digest is produced
+- **THEN** the article appears only once in the text sent to the AI and in the list that follows the digest
+
+### Requirement: Read and unread digests
+The system SHALL keep a read or unread state for each daily digest. A digest that has just been produced MUST be unread, and it becomes read as soon as it is displayed alone in the reading pane. The digests list MUST flag each unread digest with the same dot as unread articles. Digests produced before this state existed are read.
+
+#### Scenario: New digest
+- **WHEN** a digest is produced, automatically or on demand
+- **THEN** it appears in the list with the unread dot
+
+#### Scenario: Display a digest
+- **GIVEN** an unread digest
+- **WHEN** the user displays it in the reading pane, from the list or from its notification
+- **THEN** it is read and its dot disappears
+
+#### Scenario: Several digests selected
+- **GIVEN** two unread digests
+- **WHEN** the user selects them together
+- **THEN** they stay unread, since the pane only displays their number
+
+#### Scenario: Digests from before the update
+- **GIVEN** digests produced before the version that introduces the read / unread state
+- **WHEN** the user opens the digests list after the update
+- **THEN** none of them has the unread dot
+
+### Requirement: Change a digest's read state
+The system SHALL offer "Mark as read" or "Mark as unread" in the digests list context menu, for the clicked digest or the whole selection, and by swiping a row to the right, with the same labels and symbols as for articles. A digest set back to unread MUST stay unread until it is displayed again.
+
+#### Scenario: Set back to unread
+- **GIVEN** the displayed digest is read
+- **WHEN** the user chooses "Mark as unread" in the context menu of its row
+- **THEN** the unread dot reappears on its row
+
+#### Scenario: Mark several digests as read
+- **GIVEN** three digests selected, at least one of them unread
+- **WHEN** the user chooses "Mark as read" in the context menu
+- **THEN** all three are read
+
+#### Scenario: Swipe a row
+- **GIVEN** an unread digest
+- **WHEN** the user swipes its row to the right and chooses the proposed action
+- **THEN** the digest is read
+
+### Requirement: Unread digests filter
+The system SHALL offer in the digests list toolbar the same "Unread only" button as the articles list, which keeps only the unread digests. The displayed digest MUST stay listed until another is chosen, even once read, and the filter MUST NOT cause another digest to be marked read.
+
+#### Scenario: Enable the filter
+- **GIVEN** two unread digests and three read ones
+- **WHEN** the user enables "Unread only"
+- **THEN** the list shows the two unread ones, plus the displayed digest if it is read
+
+#### Scenario: Read under the filter
+- **GIVEN** the filter is active
+- **WHEN** the user displays an unread digest
+- **THEN** it becomes read and stays in the list, and the other unread ones stay unread
+
+### Requirement: Mark all as read
+The system SHALL offer in the digests list toolbar the articles list's "Mark all as read" button, which marks all listed digests as read.
+
+#### Scenario: Mark all
+- **GIVEN** three unread digests
+- **WHEN** the user clicks "Mark all as read"
+- **THEN** all three are read and the "Daily digests" entry no longer shows a number
+
+### Requirement: Digests selection mode
+The system SHALL offer in the digests list toolbar the articles list's "Select" button: a click checks or unchecks a digest, the list title gives the number checked, the reading pane displays that number, and Esc or the same button leaves the mode without changing anything.
+
+#### Scenario: Check digests
+- **GIVEN** selection mode is active
+- **WHEN** the user clicks two digests
+- **THEN** they are checked, the title states "2 selected" and the reading pane "2 digests selected"
+
+#### Scenario: Leave the mode
+- **WHEN** the user presses Esc in selection mode
+- **THEN** the checks disappear and no digest is modified
+
+### Requirement: Digests reading pane actions
+The system SHALL offer in the digests reading pane toolbar, next to the trash, the article reader's "Mark as read / unread" button. It acts on the displayed digest or on all selected digests, and it is greyed out when there are none.
+
+#### Scenario: Set the displayed digest back to unread
+- **GIVEN** the displayed digest is read
+- **WHEN** the user clicks "Mark as unread" in the pane toolbar
+- **THEN** its row regains the unread dot and it stays displayed
+
+#### Scenario: Several digests
+- **GIVEN** three digests selected, one of them unread
+- **WHEN** the user clicks "Mark as read" in the pane toolbar
+- **THEN** all three are read
+
+### Requirement: Unread digests count
+The system SHALL display in the sidebar, on the "Daily digests" entry, the number of unread digests, and no number when all are read.
+
+#### Scenario: A new digest
+- **GIVEN** all digests are read
+- **WHEN** a digest is produced
+- **THEN** the "Daily digests" entry shows 1
+
+#### Scenario: All read
+- **WHEN** the user displays the last unread digest
+- **THEN** the "Daily digests" entry no longer shows a number

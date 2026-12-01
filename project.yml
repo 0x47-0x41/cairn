@@ -32,7 +32,7 @@ targets:
         # Default notification style: alerts stay on screen until clicked (the user can still pick banners).
         NSUserNotificationAlertStyle: alert
         # Sparkle: the appcast is a file of the latest GitHub release; daily checks without asking first.
-        SUFeedURL: https://github.com/guillaume5th/cairn/releases/latest/download/appcast.xml
+        SUFeedURL: https://github.com/0x47-0x41/cairn/releases/latest/download/appcast.xml
         SUPublicEDKey: C5D91R2KSp/CwIli2HzinI/qFww79gbU+BWbbXYyBsw=
         SUEnableAutomaticChecks: true
         # feed: links from sites and browsers open "Ajouter un abonnement" with the address.
@@ -66,7 +66,7 @@ targets:
         CODE_SIGN_STYLE: Manual
         ENABLE_HARDENED_RUNTIME: YES
         PRODUCT_MODULE_NAME: Cairn
-        # Swift string literals land in App/Localizable.xcstrings (fr translations) when building.
+        # Swift string literals land in App/Localizable.xcstrings (fr translations; en is the default language) when building.
         SWIFT_EMIT_LOC_STRINGS: YES
         LOCALIZATION_PREFERS_STRING_CATALOGS: YES
       # Debug builds are a separate app ("Cairn Dev", orange icon): own library and settings, runs beside the stable one.

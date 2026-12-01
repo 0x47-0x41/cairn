@@ -29,7 +29,7 @@ diskutil image create from --volumeName "Cairn $version" "$stage" "$dmg"
 # The app reads releases/latest/download/appcast.xml: each release carries the appcast of its own version.
 build=$(/usr/libexec/PlistBuddy -c 'Print CFBundleVersion' "$app/Contents/Info.plist")
 signature=$("$out/SourcePackages/artifacts/sparkle/Sparkle/bin/sign_update" "$dmg")
-repo=https://github.com/guillaume5th/cairn
+repo=https://github.com/0x47-0x41/cairn
 cat > "$out/appcast.xml" <<EOF
 <?xml version="1.0" encoding="utf-8"?>
 <rss version="2.0" xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle">

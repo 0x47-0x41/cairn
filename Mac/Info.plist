@@ -34,7 +34,7 @@
 	<key>SUEnableAutomaticChecks</key>
 	<true/>
 	<key>SUFeedURL</key>
-	<string>https://github.com/guillaume5th/cairn/releases/latest/download/appcast.xml</string>
+	<string>https://github.com/0x47-0x41/cairn/releases/latest/download/appcast.xml</string>
 	<key>SUPublicEDKey</key>
 	<string>C5D91R2KSp/CwIli2HzinI/qFww79gbU+BWbbXYyBsw=</string>
 	<key>UTImportedTypeDeclarations</key>

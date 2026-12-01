@@ -1,29 +1,29 @@
 # sharing Specification
 
 ## Purpose
-Permet d'envoyer un article de Cairn vers d'autres apps (Messages, Mail, Notes…) grâce au bouton Partager du système.
+Allows sending an article from Cairn to other apps (Messages, Mail, Notes…) through the system Share button.
 
 ## Requirements
 
-### Requirement: Partager un article
-Le système SHALL proposer une action « Partager » dans la barre d'outils du panneau de lecture et dans le menu contextuel d'un article. Elle ouvre la feuille de partage du système avec le titre et le lien de l'article. L'action MUST être indisponible pour un article sans lien http ou https.
+### Requirement: Share an article
+The system SHALL offer a "Share" action in the reading pane toolbar and in an article's context menu. It opens the system share sheet with the article's title and link. The action MUST be unavailable for an article without an http or https link.
 
-#### Scenario: Envoyer un article par Messages
-- **WHEN** l'utilisateur choisit « Partager » sur un article, puis Messages
-- **THEN** un message est préparé avec le titre et le lien de l'article
+#### Scenario: Send an article through Messages
+- **WHEN** the user chooses "Share" on an article, then Messages
+- **THEN** a message is prepared with the article's title and link
 
-#### Scenario: Article sans lien web
-- **WHEN** l'article n'a pas de lien http ou https
-- **THEN** l'action « Partager » est indisponible
+#### Scenario: Article without a web link
+- **WHEN** the article has no http or https link
+- **THEN** the "Share" action is unavailable
 
-### Requirement: Copier le lien
-Le système SHALL proposer « Copier le lien » dans le menu contextuel d'un article et dans le menu « Article ». L'action MUST placer le lien web de l'article dans le presse-papiers ; pour plusieurs articles, elle s'intitule « Copier les liens » et place un lien par ligne. Elle MUST être grisée quand aucun article n'a de lien http ou https.
+### Requirement: Copy the link
+The system SHALL offer "Copy link" in an article's context menu and in the "Article" menu. The action MUST place the article's web link on the clipboard; for several articles, it is titled "Copy links" and places one link per line. It MUST be greyed out when no article has an http or https link.
 
-#### Scenario: Un article
-- **WHEN** l'utilisateur choisit « Copier le lien » sur un article
-- **THEN** le presse-papiers contient le lien de cet article
+#### Scenario: One article
+- **WHEN** the user chooses "Copy link" on an article
+- **THEN** the clipboard contains that article's link
 
-#### Scenario: Plusieurs articles
-- **GIVEN** trois articles avec un lien web sont sélectionnés
-- **WHEN** l'utilisateur choisit « Copier les liens »
-- **THEN** le presse-papiers contient leurs trois liens, un par ligne
+#### Scenario: Several articles
+- **GIVEN** three articles with a web link are selected
+- **WHEN** the user chooses "Copy links"
+- **THEN** the clipboard contains their three links, one per line

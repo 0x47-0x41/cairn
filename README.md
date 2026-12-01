@@ -1,111 +1,115 @@
-<p align="center"><img src="docs/icon.png" width="128" alt="Icône de Cairn"></p>
+<p align="center"><img src="docs/icon.png" width="128" alt="Cairn icon"></p>
 
 # Cairn
 
-Un lecteur de flux pour ta veille quotidienne.
+A feed reader for your daily reading.
 
-Rassemble tes sources, parcours les nouveautés et garde les pierres qui méritent de rester,
-un cairn à la fois.
+Gather your sources, skim what's new and keep the stones worth keeping, one cairn at a time.
 
-## Prérequis
+## Requirements
 
-- macOS 27 ou plus récent (Xcode 27)
-- Xcode (premier lancement effectué : `sudo xcodebuild -runFirstLaunch`)
-- [XcodeGen](https://github.com/yonaskolb/XcodeGen) : `brew install xcodegen`
+- macOS 27 or later (Xcode 27)
+- Xcode (first launch done: `sudo xcodebuild -runFirstLaunch`)
+- [XcodeGen](https://github.com/yonaskolb/XcodeGen): `brew install xcodegen`
 
 ## Structure
 
-- `CairnCore/` : package Swift avec toute la logique (modèles SwiftData, lecture des flux, OPML, rétention, recherche) et ses tests.
-- `App/` : l'application SwiftUI pour Mac (vues et commandes uniquement).
-- `project.yml` : description du projet Xcode. `Cairn.xcodeproj` est généré et n'est pas versionné.
+- `CairnCore/`: Swift package with all the logic (SwiftData models, feed reading, OPML, retention, search) and its tests.
+- `App/`: the SwiftUI Mac app (views and commands only).
+- `project.yml`: Xcode project description. `Cairn.xcodeproj` is generated and not versioned.
 
-## Langues
+## Languages
 
-L'app suit la langue de macOS : français, sinon anglais. Les textes du code sont en anglais et les traductions françaises
-sont dans `App/Localizable.xcstrings` et `CairnCore/Sources/CairnCore/Localizable.xcstrings`. Un nouveau texte visible
-s'écrit en anglais, puis se traduit dans le catalog.
+The app follows the macOS language: French, otherwise English. English is the default and the language of the code; the
+French translations live in `App/Localizable.xcstrings` and `CairnCore/Sources/CairnCore/Localizable.xcstrings`. A new
+visible string is written in English, then translated in the catalog.
 
-## Commandes
+## Commands
 
 ```sh
-# Tests de la logique (le flag évite que SwiftPM réécrive Package.resolved sans Sparkle)
+# Logic tests (the flag stops SwiftPM from rewriting Package.resolved without Sparkle)
 cd CairnCore && swift test --only-use-versions-from-resolved-file && cd ..
 
-# Générer le projet Xcode puis construire l'app
+# Generate the Xcode project, then build the app
 xcodegen
 xcodebuild -scheme Cairn -destination 'platform=macOS' -derivedDataPath build build
 
-# Lancer l'app
+# Run the app
 open "build/Build/Products/Debug/Cairn Dev.app"
 ```
 
-Pour développer dans Xcode : `xcodegen && open Cairn.xcodeproj`.
+To work in Xcode: `xcodegen && open Cairn.xcodeproj`.
 
-La version Debug s'appelle « Cairn Dev » (icône orange) : c'est une app distincte de la version installée, avec sa
-propre bibliothèque et ses propres réglages, et les deux peuvent tourner en même temps. Pour y retrouver tes abonnements,
-exporte-les en OPML depuis Cairn et importe-les dans Cairn Dev.
+The Debug build is called "Cairn Dev" (orange icon): it is a separate app from the installed one, with its own library
+and settings, and both can run at the same time. To get your subscriptions into it, export them as OPML from Cairn and
+import them in Cairn Dev.
 
-Les données sont stockées localement dans
+Data is stored locally in
 `~/Library/Application Support/dev.cairn.Cairn/default.store`
-(`dev.cairn.Cairn.debug` pour Cairn Dev).
+(`dev.cairn.Cairn.debug` for Cairn Dev).
 
-Les versions précédentes de Cairn (avec App Sandbox) les gardaient dans
-`~/Library/Containers/dev.cairn.Cairn/Data/`. Au premier lancement, Cairn les recopie (articles, réglages) sans toucher
-à ce dossier : tu peux le supprimer une fois que tout est en place.
+Earlier versions of Cairn (with App Sandbox) kept it in
+`~/Library/Containers/dev.cairn.Cairn/Data/`. On first launch, Cairn copies it over (articles, settings) without touching
+that folder: you can delete it once everything is in place.
 
 ## Installation
 
-Télécharge le `.dmg` depuis les [Releases](https://github.com/guillaume5th/cairn/releases) et glisse Cairn dans Applications.
-L'app n'est pas notarisée par Apple : au premier lancement, macOS la bloque. Débloque-la avec
+Download the `.dmg` from [Releases](https://github.com/0x47-0x41/cairn/releases) and drag Cairn into Applications.
+The app is not notarized by Apple: on first launch, macOS blocks it. Unblock it with
 
 ```sh
 xattr -dr com.apple.quarantine /Applications/Cairn.app
 ```
 
-Ensuite, Cairn se met à jour tout seul : il vérifie chaque jour si une nouvelle version est publiée (avec
-[Sparkle](https://sparkle-project.org)), et « Rechercher les mises à jour… » dans le menu Cairn le fait aussitôt.
+After that, Cairn updates itself: it checks daily for a new release (with [Sparkle](https://sparkle-project.org)), and
+"Check for Updates…" in the Cairn menu does it right away.
 
-## Publier une version
+## Releasing
 
-Les commits suivent les [Conventional Commits](https://www.conventionalcommits.org/) (`feat:`, `fix:`, `feat!:`).
-À chaque push sur `main`, release-please ouvre ou met à jour une PR de release (version + `CHANGELOG.md`).
-La merger crée le tag `vX.Y.Z` et la GitHub Release. Ensuite, en local :
+Commits follow [Conventional Commits](https://www.conventionalcommits.org/) (`feat:`, `fix:`, `feat!:`).
+On every push to `main`, release-please opens or updates a release PR (version + `CHANGELOG.md`).
+Merging it creates the `vX.Y.Z` tag and the GitHub Release. Then, locally:
 
 ```sh
-git pull && git checkout vX.Y.Z && scripts/release.sh   # build Release, DMG, attaché à la release
+git pull && git checkout vX.Y.Z && scripts/release.sh   # Release build, DMG, attached to the release
 ```
 
-Le script attache aussi `appcast.xml` à la release : c'est le fichier que lit Sparkle pour proposer la mise à jour. Le DMG y est signé avec la
-clé EdDSA rangée dans le trousseau du Mac qui publie : sans cette clé, les apps installées refusent toute mise à jour.
-Garde-en une copie à l'abri (`generate_keys -x <fichier>`, outil fourni avec Sparkle).
+The script also attaches `appcast.xml` to the release: it is the file Sparkle reads to offer the update. The DMG is signed
+there with the EdDSA key kept in the publishing Mac's keychain: without that key, installed apps refuse any update.
+Keep a copy somewhere safe (`generate_keys -x <file>`, a tool shipped with Sparkle).
 
-## Abonnements
+## Subscriptions
 
-« Ajouter un abonnement » (⌘N) accepte l'adresse d'un flux ou simplement celle d'un site (`exemple.com` suffit) : Cairn
-cherche les flux que la page déclare, puis les emplacements usuels (`/feed`, `/rss`, `/atom.xml`…). S'il en trouve plusieurs
-(articles, commentaires, podcast…), il te laisse choisir. L'import et l'export OPML sont dans le menu Fichier.
+"Add Subscription" (⌘N) accepts a feed address or just a site's (`example.com` is enough): Cairn looks for the feeds the
+page declares, then the usual locations (`/feed`, `/rss`, `/atom.xml`…). If it finds several (articles, comments,
+podcast…), it lets you choose. OPML import and export are in the File menu.
 
-## Article complet
+## Full article
 
-Quand un flux ne donne qu'un extrait, le bouton « Article complet » de la barre de l'article télécharge sa page et en garde
-le texte principal (sans menus, publicités ni commentaires), avec l'extracteur du mode Lecture de Firefox
-([Readability.js](https://github.com/mozilla/readability), Apache 2.0). Le texte est gardé avec l'article ; le même bouton
-revient au contenu du flux. Dans le menu d'un abonnement, « Toujours charger les articles complets » le fait pour chaque nouvel
-article. Le site de l'article est contacté comme par un navigateur, mais sans cookies, et aucun de ses scripts n'est exécuté.
-Les résumés IA portent sur l'article complet quand il est chargé.
+When a feed only gives an excerpt, the "Full Article" button in the article bar downloads its page and keeps the main text
+(without menus, ads or comments), using Firefox's Reader View extractor
+([Readability.js](https://github.com/mozilla/readability), Apache 2.0). The text is kept with the article; the same button
+goes back to the feed's content. In a subscription's menu, "Always load full articles" does it for every new article. The
+article's site is contacted like a browser would, but without cookies, and none of its scripts run.
+AI summaries use the full article when it is loaded.
 
-## Digest quotidien
+## Daily digest
 
-Chaque jour à l'heure réglée (8 h par défaut), pendant que l'app est ouverte, Cairn rafraîchit les abonnements et fait résumer par une IA locale les articles publiés dans les 24 heures précédentes. Si l'app était fermée à cette heure-là, le digest est fait au lancement suivant. Les digests apparaissent dans l'entrée « Digests quotidiens » de la barre latérale et sont gardés 7 jours par défaut. « Présentation > Générer le digest maintenant » relance à la main. Avec « Me prévenir quand le digest est prêt » (Réglages),
-une notification annonce le digest fait pendant que Cairn n'est pas au premier plan ; la toucher ouvre ce digest.
+Every day at the set time (8 am by default), while the app is open, Cairn refreshes the subscriptions and has a local AI
+summarize the articles published in the previous 24 hours. If the app was closed at that time, the digest is made at the
+next launch. Digests appear in the "Daily digests" sidebar entry and are kept for 7 days by default. "View > Generate
+Digest Now" runs it by hand. With "Notify me when the digest is ready" (Settings), a notification announces a digest made
+while Cairn is not in the foreground; clicking it opens that digest.
 
-Réglages (⌘,) : heure, durée de conservation (1 à 90 jours) et moteur :
+Settings (⌘,): time, retention (1 to 90 days) and engine:
 
-- **Apple** (par défaut) : le modèle intégré au Mac, qui demande Apple Intelligence activé.
-- **Ollama** : un serveur local (`http://localhost:11434` par défaut). Le modèle se choisit dans la liste des modèles installés sur ce serveur ; installe-en un avec `ollama pull <modèle>`, puis actualise la liste.
+- **Apple** (default): the model built into the Mac, which needs Apple Intelligence turned on.
+- **Ollama**: a local server (`http://localhost:11434` by default). Pick the model from the list installed on that server; install one with `ollama pull <model>`, then refresh the list.
 
-Le modèle d'Apple lit environ 4 000 tokens : les jours chargés, seuls les premiers articles ont un extrait, les suivants n'apportent que leur titre.
+Apple's model reads about 4,000 tokens: on busy days, only the first articles get an excerpt, the following ones only
+contribute their title.
 
-## Dépendances
+## Dependencies
 
-Dependabot (`.github/dependabot.yml`) vérifie chaque semaine les paquets Swift de `CairnCore` et ouvre une pull request à chaque nouvelle version. Avant de fusionner : `cd CairnCore && swift test --only-use-versions-from-resolved-file`, puis construire l'app.
+Dependabot (`.github/dependabot.yml`) checks the `CairnCore` Swift packages weekly and opens a pull request for each new
+version. Before merging: `cd CairnCore && swift test --only-use-versions-from-resolved-file`, then build the app.

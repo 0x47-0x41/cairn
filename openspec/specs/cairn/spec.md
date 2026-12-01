@@ -2,334 +2,334 @@
 
 ## Purpose
 
-Le cairn conserve durablement les articles que l'utilisateur juge dignes d'être retenus, avec ses propres notes et tags, et permet de les retrouver par recherche.
+The cairn durably keeps the articles the user deems worth remembering, with their own notes and tags, and lets them find those articles again through search.
 
 ## Requirements
 
-### Requirement: Garder un article
-Le système SHALL permettre de garder un article dans un cairn choisi et de ne plus le garder. Un article gardé MUST être dans un seul cairn. Quand il n'existe qu'un cairn, garder un article MUST le ranger dans ce cairn sans demander de choix. Un article gardé MUST rester disponible même si son abonnement est supprimé ou s'il disparaît du flux.
+### Requirement: Keep an article
+The system SHALL let the user keep an article in a chosen cairn and stop keeping it. A kept article MUST be in a single cairn. When only one cairn exists, keeping an article MUST put it in that cairn without asking for a choice. A kept article MUST remain available even if its subscription is deleted or it disappears from the feed.
 
-#### Scenario: Garder un article
-- **WHEN** l'utilisateur garde un article dans le cairn « Pro »
-- **THEN** l'article apparaît dans la vue de « Pro » et dans aucun autre cairn
+#### Scenario: Keep an article
+- **WHEN** the user keeps an article in the cairn "Work"
+- **THEN** the article appears in the view of "Work" and in no other cairn
 
-#### Scenario: Un seul cairn
-- **WHEN** il n'existe qu'un cairn et que l'utilisateur garde un article
-- **THEN** l'article est gardé dans ce cairn, sans menu de choix
+#### Scenario: Only one cairn
+- **WHEN** only one cairn exists and the user keeps an article
+- **THEN** the article is kept in that cairn, without a choice menu
 
-#### Scenario: Ne plus garder
-- **WHEN** l'utilisateur retire un article de son cairn
-- **THEN** l'article disparaît de la vue de ce cairn et redevient soumis à la purge
+#### Scenario: Stop keeping
+- **WHEN** the user removes an article from their cairn
+- **THEN** the article disappears from the view of that cairn and is subject to the purge again
 
-### Requirement: Plusieurs cairns
-Le système SHALL permettre de créer des cairns nommés, de les renommer et de les supprimer. Deux cairns MUST NOT porter le même nom (casse et accents ignorés). Il MUST toujours exister au moins un cairn ; à défaut, un cairn « Cairn » est créé et reçoit les articles gardés. La suppression d'un cairn MUST retirer ses articles du cairn, avec leur note et leurs tags, après une confirmation indiquant leur nombre.
+### Requirement: Multiple cairns
+The system SHALL let the user create named cairns, rename them and delete them. Two cairns MUST NOT have the same name (case and accents ignored). At least one cairn MUST always exist; failing that, a cairn "Cairn" is created and receives the kept articles. Deleting a cairn MUST remove its articles from the cairn, along with their note and tags, after a confirmation stating their number.
 
-#### Scenario: Créer un cairn
-- **WHEN** l'utilisateur crée un cairn nommé « Pro »
-- **THEN** « Pro » apparaît dans la section Cairns, vide
+#### Scenario: Create a cairn
+- **WHEN** the user creates a cairn named "Work"
+- **THEN** "Work" appears in the Cairns section, empty
 
-#### Scenario: Nom déjà pris
-- **WHEN** l'utilisateur crée ou renomme un cairn avec le nom « pro » alors qu'un cairn « Pro » existe
-- **THEN** aucun cairn n'est créé ni renommé et l'utilisateur en est informé
+#### Scenario: Name already taken
+- **WHEN** the user creates or renames a cairn with the name "work" while a cairn "Work" exists
+- **THEN** no cairn is created or renamed and the user is informed
 
-#### Scenario: Premier lancement après la mise à jour
-- **WHEN** l'utilisateur lance l'application avec des articles déjà gardés et aucun cairn
-- **THEN** un cairn « Cairn » contient tous ces articles, avec leurs notes et leurs tags
+#### Scenario: First launch after the update
+- **WHEN** the user launches the application with articles already kept and no cairn
+- **THEN** a cairn "Cairn" contains all those articles, with their notes and tags
 
-#### Scenario: Supprimer un cairn
-- **WHEN** l'utilisateur supprime le cairn « Pro » qui contient 3 articles et confirme
-- **THEN** « Pro » disparaît et ses 3 articles ne sont plus gardés, sans note ni tag
+#### Scenario: Delete a cairn
+- **WHEN** the user deletes the cairn "Work" that contains 3 articles and confirms
+- **THEN** "Work" disappears and its 3 articles are no longer kept, with no note or tag
 
-#### Scenario: Dernier cairn
-- **WHEN** il ne reste qu'un cairn
-- **THEN** l'action de suppression de ce cairn est indisponible
+#### Scenario: Last cairn
+- **WHEN** only one cairn remains
+- **THEN** the delete action for that cairn is unavailable
 
-### Requirement: Déplacer un article entre cairns
-Le système SHALL permettre de déplacer un article gardé vers un autre cairn. Le déplacement MUST conserver sa note et ses tags.
+### Requirement: Move an article between cairns
+The system SHALL let the user move a kept article to another cairn. The move MUST preserve its note and tags.
 
-#### Scenario: Déplacement
-- **WHEN** l'utilisateur déplace un article annoté et tagué du cairn « Perso » vers « Pro »
-- **THEN** l'article n'est plus dans « Perso », apparaît dans « Pro » avec sa note et ses tags
+#### Scenario: Move
+- **WHEN** the user moves an annotated and tagged article from the cairn "Personal" to "Work"
+- **THEN** the article is no longer in "Personal" and appears in "Work" with its note and tags
 
-### Requirement: Supprimer un article orphelin
-Le système SHALL permettre de supprimer manuellement, après confirmation, un article dont l'abonnement a été supprimé, qu'il soit gardé ou non. Un article d'un abonnement suivi MUST NOT être supprimable manuellement, car le prochain rafraîchissement le recréerait.
+### Requirement: Delete an orphan article
+The system SHALL let the user manually delete, after confirmation, an article whose subscription has been deleted, whether kept or not. An article from a followed subscription MUST NOT be manually deletable, because the next refresh would recreate it.
 
-#### Scenario: Suppression d'un article orphelin
-- **WHEN** l'utilisateur supprime un article dont l'abonnement a été supprimé et confirme
-- **THEN** l'article disparaît définitivement, avec sa note et ses tags
+#### Scenario: Delete an orphan article
+- **WHEN** the user deletes an article whose subscription has been deleted and confirms
+- **THEN** the article disappears permanently, with its note and tags
 
-#### Scenario: Article d'un abonnement suivi
-- **WHEN** l'utilisateur affiche le menu contextuel d'un article d'un abonnement suivi
-- **THEN** aucune action de suppression n'est proposée
+#### Scenario: Article from a followed subscription
+- **WHEN** the user opens the context menu of an article from a followed subscription
+- **THEN** no delete action is offered
 
-### Requirement: Vue Cairn
-Le système SHALL proposer une vue par cairn listant ses articles gardés, du plus récemment gardé au plus ancien.
+### Requirement: Cairn view
+The system SHALL offer a view per cairn listing its kept articles, from the most recently kept to the oldest.
 
-#### Scenario: Consultation du cairn
-- **WHEN** l'utilisateur ouvre la vue du cairn « Pro »
-- **THEN** seuls les articles gardés dans « Pro » sont listés, du plus récemment gardé au plus ancien
+#### Scenario: Browsing the cairn
+- **WHEN** the user opens the view of the cairn "Work"
+- **THEN** only the articles kept in "Work" are listed, from the most recently kept to the oldest
 
-### Requirement: Note personnelle
-Le système SHALL permettre d'écrire et modifier une note texte libre sur un article gardé. La note MUST être enregistrée sans action explicite de sauvegarde.
+### Requirement: Personal note
+The system SHALL let the user write and edit a free-text note on a kept article. The note MUST be saved without any explicit save action.
 
-#### Scenario: Saisie d'une note
-- **WHEN** l'utilisateur écrit une note sur un article gardé puis relance l'application
-- **THEN** la note est toujours présente
+#### Scenario: Entering a note
+- **WHEN** the user writes a note on a kept article then relaunches the application
+- **THEN** the note is still there
 
-#### Scenario: Retrait d'un article annoté
-- **WHEN** l'utilisateur retire du cairn un article qui a une note
-- **THEN** une confirmation lui est demandée avant de perdre la note
+#### Scenario: Removing an annotated article
+- **WHEN** the user removes from the cairn an article that has a note
+- **THEN** a confirmation is requested before the note is lost
 
 ### Requirement: Tags
-Le système SHALL permettre d'ajouter et retirer des tags sur un article gardé, en réutilisant les tags existants de tous les cairns. Les tags MUST être insensibles à la casse (« Swift » et « swift » sont le même tag). Sous chaque cairn, la barre latérale MUST n'afficher que les tags portés par les articles de ce cairn.
+The system SHALL let the user add and remove tags on a kept article, reusing the existing tags from all cairns. Tags MUST be case-insensitive ("Swift" and "swift" are the same tag). Under each cairn, the sidebar MUST show only the tags carried by the articles of that cairn.
 
-#### Scenario: Ajout d'un tag existant
-- **WHEN** l'utilisateur tape le début d'un tag déjà utilisé, dans ce cairn ou un autre
-- **THEN** le tag existant est proposé
+#### Scenario: Adding an existing tag
+- **WHEN** the user types the beginning of a tag already in use, in this cairn or another
+- **THEN** the existing tag is suggested
 
-#### Scenario: Tags d'un cairn
-- **WHEN** le tag « swift » n'est porté que par des articles du cairn « Pro »
-- **THEN** « swift » apparaît sous « Pro » et pas sous les autres cairns
+#### Scenario: Tags of a cairn
+- **WHEN** the tag "swift" is carried only by articles of the cairn "Work"
+- **THEN** "swift" appears under "Work" and not under the other cairns
 
-#### Scenario: Filtrer par tag
-- **WHEN** l'utilisateur sélectionne le tag « swift » sous le cairn « Pro »
-- **THEN** seuls les articles de « Pro » portant ce tag sont affichés
+#### Scenario: Filter by tag
+- **WHEN** the user selects the tag "swift" under the cairn "Work"
+- **THEN** only the articles of "Work" carrying that tag are shown
 
-### Requirement: Garder plusieurs articles
-Le système SHALL permettre de garder toute la sélection dans un cairn choisi. Les articles pas encore gardés y sont gardés ; ceux déjà gardés dans un autre cairn y sont déplacés avec leur note et leurs tags. Quand il n'existe qu'un cairn, l'action « Garder dans le cairn » MUST garder les articles qui ne le sont pas encore, sans demander de cairn.
+### Requirement: Keep multiple articles
+The system SHALL let the user keep the whole selection in a chosen cairn. Articles not yet kept are kept there; those already kept in another cairn are moved there with their note and tags. When only one cairn exists, the "Keep in cairn" action MUST keep the articles that are not yet kept, without asking for a cairn.
 
-#### Scenario: Garder une sélection mixte
-- **GIVEN** il existe les cairns « Veille » et « Lire plus tard », et deux articles non gardés et un article gardé dans « Lire plus tard » sont sélectionnés
-- **WHEN** l'utilisateur choisit « Garder » puis « Veille »
-- **THEN** les trois articles sont dans « Veille », et l'article déplacé garde sa note et ses tags
+#### Scenario: Keep a mixed selection
+- **GIVEN** the cairns "Watch" and "Read later" exist, and two unkept articles and one article kept in "Read later" are selected
+- **WHEN** the user chooses "Keep" then "Watch"
+- **THEN** the three articles are in "Watch", and the moved article keeps its note and tags
 
-#### Scenario: Un seul cairn
-- **GIVEN** il n'existe qu'un cairn et trois articles non gardés sont sélectionnés
-- **WHEN** l'utilisateur choisit « Garder dans le cairn »
-- **THEN** les trois articles sont gardés dans ce cairn
+#### Scenario: Only one cairn
+- **GIVEN** only one cairn exists and three unkept articles are selected
+- **WHEN** the user chooses "Keep in cairn"
+- **THEN** the three articles are kept in that cairn
 
-### Requirement: Retirer plusieurs articles du cairn
-Le système SHALL proposer « Retirer du cairn » quand tous les articles sélectionnés sont gardés, et retirer alors toute la sélection. Si au moins un d'eux a une note ou des tags, le système MUST demander une seule confirmation pour tout le lot, qui indique combien d'articles perdront leur note ou leurs tags.
+### Requirement: Remove multiple articles from the cairn
+The system SHALL offer "Remove from cairn" when all the selected articles are kept, and then remove the whole selection. If at least one of them has a note or tags, the system MUST ask for a single confirmation for the whole batch, stating how many articles will lose their note or tags.
 
-#### Scenario: Retirer sans note
-- **GIVEN** trois articles gardés sans note ni tag sont sélectionnés
-- **WHEN** l'utilisateur choisit « Retirer du cairn »
-- **THEN** les trois articles ne sont plus gardés, sans confirmation
+#### Scenario: Remove without notes
+- **GIVEN** three kept articles with no note or tag are selected
+- **WHEN** the user chooses "Remove from cairn"
+- **THEN** the three articles are no longer kept, without confirmation
 
-#### Scenario: Retirer avec des notes
-- **GIVEN** trois articles gardés sont sélectionnés et deux ont une note
-- **WHEN** l'utilisateur choisit « Retirer du cairn »
-- **THEN** une seule confirmation indique que 2 articles perdront leur note ou leurs tags, et les trois sont retirés si l'utilisateur confirme
+#### Scenario: Remove with notes
+- **GIVEN** three kept articles are selected and two have a note
+- **WHEN** the user chooses "Remove from cairn"
+- **THEN** a single confirmation states that 2 articles will lose their note or tags, and all three are removed if the user confirms
 
-#### Scenario: Sélection en partie non gardée
-- **WHEN** la sélection contient au moins un article non gardé
-- **THEN** « Retirer du cairn » n'est pas proposé
+#### Scenario: Partly unkept selection
+- **WHEN** the selection contains at least one unkept article
+- **THEN** "Remove from cairn" is not offered
 
-### Requirement: Supprimer plusieurs articles orphelins
-Le système SHALL permettre de supprimer d'un coup, après une seule confirmation, une sélection dont tous les articles ont perdu leur abonnement. Quand la sélection contient au moins un article d'un abonnement suivi, la suppression MUST NOT être proposée.
+### Requirement: Delete multiple orphan articles
+The system SHALL let the user delete at once, after a single confirmation, a selection in which all the articles have lost their subscription. When the selection contains at least one article from a followed subscription, deletion MUST NOT be offered.
 
-#### Scenario: Supprimer trois orphelins
-- **GIVEN** trois articles dont l'abonnement a été supprimé sont sélectionnés
-- **WHEN** l'utilisateur choisit « Supprimer 3 articles… » ou appuie sur Supprimer, puis confirme
-- **THEN** les trois articles sont supprimés
+#### Scenario: Delete three orphans
+- **GIVEN** three articles whose subscription has been deleted are selected
+- **WHEN** the user chooses "Delete 3 articles…" or presses Delete, then confirms
+- **THEN** the three articles are deleted
 
-#### Scenario: Sélection avec un article suivi
-- **WHEN** la sélection contient un article d'un abonnement suivi
-- **THEN** la suppression n'est pas proposée et la touche Supprimer est sans effet
+#### Scenario: Selection with a followed article
+- **WHEN** the selection contains an article from a followed subscription
+- **THEN** deletion is not offered and the Delete key has no effect
 
-### Requirement: Inspecteur d'un article
-Le système SHALL afficher la note et les tags de l'article lu dans un inspecteur à droite du volet de lecture, et non sous l'article. L'inspecteur MUST s'ouvrir et se fermer par un bouton de la barre d'outils du volet de lecture et par une commande du menu Présentation, et son état ouvert ou fermé MUST être conservé entre les lancements. Il est ouvert par défaut.
+### Requirement: Article inspector
+The system SHALL show the note and tags of the article being read in an inspector to the right of the reading pane, and not below the article. The inspector MUST open and close through a button in the reading pane toolbar and through a command in the View menu, and its open or closed state MUST be kept between launches. It is open by default.
 
-#### Scenario: Article gardé
-- **GIVEN** l'inspecteur est ouvert
-- **WHEN** l'utilisateur lit un article gardé
-- **THEN** l'inspecteur montre son cairn, la date où il a été gardé, ses notes sous le titre « Notes » et ses tags
+#### Scenario: Kept article
+- **GIVEN** the inspector is open
+- **WHEN** the user reads a kept article
+- **THEN** the inspector shows its cairn, the date it was kept, its notes under the title "Notes" and its tags
 
-#### Scenario: Article non gardé
-- **GIVEN** l'inspecteur est ouvert
-- **WHEN** l'utilisateur lit un article non gardé
-- **THEN** l'inspecteur indique qu'il faut garder l'article pour lui ajouter des notes et des tags, et propose de le garder
+#### Scenario: Unkept article
+- **GIVEN** the inspector is open
+- **WHEN** the user reads an unkept article
+- **THEN** the inspector says the article must be kept to add notes and tags to it, and offers to keep it
 
-#### Scenario: Fermer l'inspecteur
-- **WHEN** l'utilisateur ferme l'inspecteur puis relance l'application
-- **THEN** l'inspecteur est fermé et l'article occupe toute la largeur du volet de lecture
+#### Scenario: Close the inspector
+- **WHEN** the user closes the inspector then relaunches the application
+- **THEN** the inspector is closed and the article takes the full width of the reading pane
 
-#### Scenario: Changer de cairn depuis l'inspecteur
-- **GIVEN** il existe les cairns « Perso » et « Pro » et l'article est gardé dans « Perso »
-- **WHEN** l'utilisateur choisit « Pro » dans l'inspecteur
-- **THEN** l'article passe dans « Pro » avec ses notes et ses tags
+#### Scenario: Change cairn from the inspector
+- **GIVEN** the cairns "Personal" and "Work" exist and the article is kept in "Personal"
+- **WHEN** the user chooses "Work" in the inspector
+- **THEN** the article moves to "Work" with its notes and tags
 
-#### Scenario: Tags en capsules
-- **WHEN** l'utilisateur ajoute le tag « swift » dans l'inspecteur
-- **THEN** « swift » apparaît en capsule aux couleurs système, avec un bouton pour le retirer
+#### Scenario: Tags as capsules
+- **WHEN** the user adds the tag "swift" in the inspector
+- **THEN** "swift" appears as a capsule in system colors, with a button to remove it
 
-### Requirement: Renommer et supprimer un tag
-Le système SHALL proposer « Renommer… » et « Supprimer le tag… » dans le menu contextuel d'un tag de la barre latérale. Le renommage MUST valoir pour tous les cairns ; un nom déjà porté par un autre tag (casse et accents ignorés) MUST fusionner les deux tags. La suppression MUST retirer le tag de tous les articles, après une confirmation indiquant leur nombre.
+### Requirement: Rename and delete a tag
+The system SHALL offer "Rename…" and "Delete tag…" in the context menu of a sidebar tag. Renaming MUST apply to all cairns; a name already carried by another tag (case and accents ignored) MUST merge the two tags. Deletion MUST remove the tag from all articles, after a confirmation stating their number.
 
-#### Scenario: Corriger une faute
-- **WHEN** l'utilisateur renomme le tag « swfit » en « swift », qui n'existe pas encore
-- **THEN** les articles qui portaient « swfit » portent « swift », dans tous les cairns
+#### Scenario: Fix a typo
+- **WHEN** the user renames the tag "swfit" to "swift", which does not exist yet
+- **THEN** the articles that carried "swfit" carry "swift", in all cairns
 
-#### Scenario: Fusionner deux tags
-- **GIVEN** des articles portent « IA » et d'autres « intelligence artificielle »
-- **WHEN** l'utilisateur renomme « intelligence artificielle » en « ia »
-- **THEN** tous ces articles portent le seul tag « IA »
+#### Scenario: Merge two tags
+- **GIVEN** some articles carry "AI" and others "artificial intelligence"
+- **WHEN** the user renames "artificial intelligence" to "ai"
+- **THEN** all those articles carry the single tag "AI"
 
-#### Scenario: Supprimer un tag
-- **WHEN** l'utilisateur supprime le tag « brouillon » et confirme
-- **THEN** plus aucun article ne porte ce tag et il disparaît de la barre latérale
+#### Scenario: Delete a tag
+- **WHEN** the user deletes the tag "draft" and confirms
+- **THEN** no article carries that tag any more and it disappears from the sidebar
 
-### Requirement: Exporter un cairn en Markdown
-Le système SHALL proposer, dans le menu contextuel d'un cairn, « Exporter en Markdown… », qui enregistre à l'endroit choisi un fichier `.md` nommé d'après le cairn. Le fichier MUST contenir le nom du cairn puis chaque article, du plus récemment gardé au plus ancien : titre en lien vers l'article, source, dates de publication et de garde, tags et note.
+### Requirement: Export a cairn as Markdown
+The system SHALL offer, in the context menu of a cairn, "Export as Markdown…", which saves a `.md` file named after the cairn at the chosen location. The file MUST contain the cairn name then each article, from the most recently kept to the oldest: title as a link to the article, source, publication and keep dates, tags and note.
 
-#### Scenario: Cairn avec un article annoté
-- **GIVEN** le cairn « Lectures » contient un article tagué « swift » avec la note « À relire »
-- **WHEN** l'utilisateur exporte « Lectures » en Markdown
-- **THEN** le fichier « Lectures.md » contient le titre de l'article en lien, le tag « swift » et la note « À relire »
+#### Scenario: Cairn with an annotated article
+- **GIVEN** the cairn "Reading" contains an article tagged "swift" with the note "Read again"
+- **WHEN** the user exports "Reading" as Markdown
+- **THEN** the file "Reading.md" contains the article title as a link, the tag "swift" and the note "Read again"
 
-#### Scenario: Cairn vide
-- **WHEN** l'utilisateur exporte un cairn sans article
-- **THEN** le fichier contient le nom du cairn et indique qu'il ne contient aucun article
+#### Scenario: Empty cairn
+- **WHEN** the user exports a cairn with no article
+- **THEN** the file contains the cairn name and states that it contains no article
 
-### Requirement: Articles gardés dans Spotlight
-Le système SHALL indexer dans Spotlight chaque article gardé, avec son titre, sa source, sa note, ses tags et le nom de son cairn, et MUST tenir l'index à jour peu après chaque changement (garde, retrait, note, tags, cairn, restauration). Les articles non gardés MUST NOT être indexés. Choisir un résultat SHALL ouvrir Cairn sur cet article, dans son cairn.
+### Requirement: Kept articles in Spotlight
+The system SHALL index in Spotlight each kept article, with its title, source, note, tags and the name of its cairn, and MUST keep the index up to date shortly after each change (keep, removal, note, tags, cairn, restore). Unkept articles MUST NOT be indexed. Choosing a result SHALL open Cairn on that article, in its cairn.
 
-#### Scenario: Recherche d'une note
-- **GIVEN** un article gardé avec la note « comparatif des prix »
-- **WHEN** l'utilisateur cherche « comparatif » dans Spotlight
-- **THEN** l'article figure dans les résultats
+#### Scenario: Searching a note
+- **GIVEN** a kept article with the note "price comparison"
+- **WHEN** the user searches "comparison" in Spotlight
+- **THEN** the article is among the results
 
-#### Scenario: Article retiré du cairn
-- **WHEN** l'utilisateur retire un article de son cairn
-- **THEN** il disparaît des résultats Spotlight
+#### Scenario: Article removed from the cairn
+- **WHEN** the user removes an article from their cairn
+- **THEN** it disappears from the Spotlight results
 
-#### Scenario: Ouverture d'un résultat
-- **WHEN** l'utilisateur choisit un article gardé dans Spotlight
-- **THEN** Cairn passe au premier plan et affiche cet article dans son cairn
+#### Scenario: Opening a result
+- **WHEN** the user chooses a kept article in Spotlight
+- **THEN** Cairn comes to the foreground and shows that article in its cairn
 
-### Requirement: Citer dans un article non gardé
-Le système SHALL garder d'abord un article non gardé avant d'y citer un passage, selon la règle de « Garder un article » : sans choix quand il n'existe qu'un cairn ; sinon l'action « Surligner » propose les cairns, et ⇧⌘H MUST être sans effet.
+### Requirement: Quote in an unkept article
+The system SHALL first keep an unkept article before quoting a passage in it, following the rule of "Keep an article": without a choice when only one cairn exists; otherwise the "Highlight" action offers the cairns, and ⇧⌘H MUST have no effect.
 
-#### Scenario: Article non gardé, un seul cairn
-- **GIVEN** il n'existe qu'un cairn et l'article affiché n'est pas gardé
-- **WHEN** l'utilisateur sélectionne un passage et choisit « Surligner »
-- **THEN** l'article est gardé dans ce cairn et sa note contient le passage cité
+#### Scenario: Unkept article, only one cairn
+- **GIVEN** only one cairn exists and the displayed article is not kept
+- **WHEN** the user selects a passage and chooses "Highlight"
+- **THEN** the article is kept in that cairn and its note contains the quoted passage
 
-#### Scenario: Article non gardé, plusieurs cairns
-- **GIVEN** il existe les cairns « Perso » et « Pro » et l'article affiché n'est pas gardé
-- **WHEN** l'utilisateur sélectionne un passage et choisit « Surligner » puis « Pro »
-- **THEN** l'article est gardé dans « Pro » et sa note contient le passage cité
+#### Scenario: Unkept article, multiple cairns
+- **GIVEN** the cairns "Personal" and "Work" exist and the displayed article is not kept
+- **WHEN** the user selects a passage and chooses "Highlight" then "Work"
+- **THEN** the article is kept in "Work" and its note contains the quoted passage
 
-#### Scenario: Raccourci, plusieurs cairns
-- **GIVEN** il existe plusieurs cairns et l'article affiché n'est pas gardé
-- **WHEN** l'utilisateur sélectionne un passage et appuie sur ⇧⌘H
-- **THEN** l'article n'est pas gardé et aucune note n'est créée
+#### Scenario: Shortcut, multiple cairns
+- **GIVEN** several cairns exist and the displayed article is not kept
+- **WHEN** the user selects a passage and presses ⇧⌘H
+- **THEN** the article is not kept and no note is created
 
-### Requirement: Citer un passage depuis le lecteur
-Le système SHALL permettre, depuis le volet de lecture, d'ajouter le texte sélectionné dans l'article à la fin de sa note, en citation Markdown : chaque ligne préfixée par `> `, séparée du texte précédent par une ligne vide. L'action « Surligner » MUST être proposée dans le menu Édition, avec le raccourci ⇧⌘H, et dans la barre d'outils du lecteur. Sans texte sélectionné, elle MUST laisser la note inchangée.
+### Requirement: Quote a passage from the reader
+The system SHALL let the user, from the reading pane, append the text selected in the article to the end of its note, as a Markdown quote: each line prefixed with `> `, separated from the previous text by a blank line. The "Highlight" action MUST be offered in the Edit menu, with the shortcut ⇧⌘H, and in the reader toolbar. With no selected text, it MUST leave the note unchanged.
 
-#### Scenario: Citer dans un article gardé
-- **GIVEN** un article gardé a la note « À relire »
-- **WHEN** l'utilisateur sélectionne « Le cache expire après 5 minutes » dans l'article et appuie sur ⇧⌘H
-- **THEN** la note devient « À relire », une ligne vide, puis « > Le cache expire après 5 minutes »
+#### Scenario: Quote in a kept article
+- **GIVEN** a kept article has the note "Read again"
+- **WHEN** the user selects "The cache expires after 5 minutes" in the article and presses ⇧⌘H
+- **THEN** the note becomes "Read again", a blank line, then "> The cache expires after 5 minutes"
 
-#### Scenario: Passage sur plusieurs paragraphes
-- **WHEN** l'utilisateur cite un passage de deux paragraphes
-- **THEN** chaque ligne du passage commence par `> ` dans la note
+#### Scenario: Passage spanning several paragraphs
+- **WHEN** the user quotes a two-paragraph passage
+- **THEN** each line of the passage starts with `> ` in the note
 
-#### Scenario: Aucune sélection
-- **WHEN** aucun texte n'est sélectionné dans un article gardé et l'utilisateur appuie sur ⇧⌘H
-- **THEN** la note est inchangée
+#### Scenario: No selection
+- **WHEN** no text is selected in a kept article and the user presses ⇧⌘H
+- **THEN** the note is unchanged
 
-#### Scenario: Depuis la barre d'outils
-- **GIVEN** un article gardé est affiché
-- **WHEN** l'utilisateur sélectionne un passage et clique le bouton « Surligner » de la barre d'outils
-- **THEN** le passage est ajouté en citation à la fin de la note
+#### Scenario: From the toolbar
+- **GIVEN** a kept article is displayed
+- **WHEN** the user selects a passage and clicks the "Highlight" toolbar button
+- **THEN** the passage is appended as a quote to the end of the note
 
-#### Scenario: Barre d'outils sans article
-- **WHEN** le volet de lecture n'affiche aucun article, ou plusieurs
-- **THEN** le bouton « Surligner » est présent et grisé
+#### Scenario: Toolbar without an article
+- **WHEN** the reading pane shows no article, or several
+- **THEN** the "Highlight" button is present and greyed out
 
-### Requirement: Surbrillance des passages cités
-Le système SHALL surligner dans l'article affiché chaque passage cité dans sa note (chaque bloc de lignes consécutives commençant par `> `), à sa première occurrence, d'une couleur distincte de celle de la recherche. La recherche MUST ignorer la casse, les accents et les différences d'espaces et de retours à la ligne, et trouver un passage qui traverse liens, mise en forme ou paragraphes. La surbrillance MUST suivre la note sans recharger l'article.
+### Requirement: Highlight of quoted passages
+The system SHALL highlight in the displayed article each passage quoted in its note (each block of consecutive lines starting with `> `), at its first occurrence, in a color distinct from that of search. The search MUST ignore case, accents and differences in whitespace and line breaks, and find a passage that crosses links, formatting or paragraphs. The highlight MUST follow the note without reloading the article.
 
-#### Scenario: Rouvrir un article cité
-- **GIVEN** la note d'un article contient « > Le cache expire après 5 minutes »
-- **WHEN** l'utilisateur ouvre l'article
-- **THEN** « Le cache expire après 5 minutes » est surligné dans l'article
+#### Scenario: Reopen a quoted article
+- **GIVEN** an article's note contains "> The cache expires after 5 minutes"
+- **WHEN** the user opens the article
+- **THEN** "The cache expires after 5 minutes" is highlighted in the article
 
-#### Scenario: Juste après la citation
-- **WHEN** l'utilisateur sélectionne un passage et appuie sur ⇧⌘H
-- **THEN** le passage est surligné dans l'article aussitôt
+#### Scenario: Right after quoting
+- **WHEN** the user selects a passage and presses ⇧⌘H
+- **THEN** the passage is highlighted in the article immediately
 
-#### Scenario: Passage avec un lien ou sur deux paragraphes
-- **GIVEN** la note cite un passage qui contient un lien et s'étend sur deux paragraphes de l'article
-- **WHEN** l'utilisateur ouvre l'article
-- **THEN** tout le passage est surligné, lien compris
+#### Scenario: Passage with a link or across two paragraphs
+- **GIVEN** the note quotes a passage that contains a link and spans two paragraphs of the article
+- **WHEN** the user opens the article
+- **THEN** the whole passage is highlighted, link included
 
-#### Scenario: Citation effacée de la note
-- **GIVEN** un passage cité est surligné dans l'article affiché
-- **WHEN** l'utilisateur efface la citation de la note
-- **THEN** le passage n'est plus surligné
+#### Scenario: Quote erased from the note
+- **GIVEN** a quoted passage is highlighted in the displayed article
+- **WHEN** the user erases the quote from the note
+- **THEN** the passage is no longer highlighted
 
-#### Scenario: Citation introuvable
-- **GIVEN** la note contient une citation modifiée à la main qui ne figure plus dans l'article
-- **WHEN** l'utilisateur ouvre l'article
-- **THEN** l'article s'affiche sans surbrillance pour cette citation, et les autres citations restent surlignées
+#### Scenario: Quote not found
+- **GIVEN** the note contains a hand-edited quote that no longer appears in the article
+- **WHEN** the user opens the article
+- **THEN** the article is shown without a highlight for that quote, and the other quotes remain highlighted
 
-#### Scenario: Avec la recherche
-- **GIVEN** un passage cité est surligné et l'utilisateur cherche un mot qu'il contient
-- **WHEN** puis il efface la recherche
-- **THEN** le passage cité reste surligné
+#### Scenario: With search
+- **GIVEN** a quoted passage is highlighted and the user searches for a word it contains
+- **WHEN** then they clear the search
+- **THEN** the quoted passage remains highlighted
 
-### Requirement: Indication dans la note vide
-Le système SHALL afficher dans la note vide d'un article gardé une indication du geste de citation : « Sélectionnez un passage puis ⇧⌘H pour le citer ici ». L'indication MUST disparaître dès que la note contient du texte.
+### Requirement: Hint in the empty note
+The system SHALL show in the empty note of a kept article a hint about the quoting gesture: "Select a passage then ⇧⌘H to quote it here". The hint MUST disappear as soon as the note contains text.
 
-#### Scenario: Note vide
-- **GIVEN** un article gardé sans note est affiché avec l'inspecteur
-- **WHEN** l'utilisateur regarde la section Notes
-- **THEN** elle affiche « Sélectionnez un passage puis ⇧⌘H pour le citer ici »
+#### Scenario: Empty note
+- **GIVEN** a kept article with no note is displayed with the inspector
+- **WHEN** the user looks at the Notes section
+- **THEN** it shows "Select a passage then ⇧⌘H to quote it here"
 
-#### Scenario: Note remplie
-- **WHEN** l'utilisateur tape un caractère dans la note vide
-- **THEN** l'indication disparaît
+#### Scenario: Filled note
+- **WHEN** the user types a character in the empty note
+- **THEN** the hint disappears
 
-### Requirement: Couleur d'un cairn
-Le système SHALL permettre de donner à un cairn une couleur parmi rouge, orange, jaune, vert, bleu, violet et gris, ou aucune, depuis son menu contextuel dans la barre latérale. Un cairn sans couleur MUST garder la couleur d'accent. Le symbole du cairn dans la barre latérale et la marque « gardé » d'une ligne d'article MUST prendre la couleur du cairn de l'article.
+### Requirement: Cairn color
+The system SHALL let the user give a cairn a color among red, orange, yellow, green, blue, purple and gray, or none, from its context menu in the sidebar. A cairn without a color MUST keep the accent color. The cairn symbol in the sidebar and the "kept" mark of an article row MUST take the color of the article's cairn.
 
-#### Scenario: Choisir une couleur
-- **GIVEN** un cairn « Pro » sans couleur
-- **WHEN** l'utilisateur choisit Couleur > Bleu dans le menu contextuel de « Pro »
-- **THEN** le symbole de « Pro » dans la barre latérale devient bleu, et la marque « gardé » des articles de « Pro » dans la liste aussi
+#### Scenario: Choose a color
+- **GIVEN** a cairn "Work" without a color
+- **WHEN** the user chooses Color > Blue in the context menu of "Work"
+- **THEN** the symbol of "Work" in the sidebar becomes blue, and so does the "kept" mark of the articles of "Work" in the list
 
-#### Scenario: Deux cairns
-- **GIVEN** « Pro » est bleu et « Recettes » est vert
-- **WHEN** la liste « Tous les articles » contient un article gardé de chacun
-- **THEN** la marque de l'un est bleue et celle de l'autre verte
+#### Scenario: Two cairns
+- **GIVEN** "Work" is blue and "Recipes" is green
+- **WHEN** the "All articles" list contains a kept article from each
+- **THEN** the mark of one is blue and that of the other green
 
-#### Scenario: Retirer la couleur
-- **WHEN** l'utilisateur choisit Couleur > Aucune pour « Pro »
-- **THEN** son symbole et ses marques reprennent la couleur d'accent
+#### Scenario: Remove the color
+- **WHEN** the user chooses Color > No color for "Work"
+- **THEN** its symbol and its marks go back to the accent color
 
-#### Scenario: Ligne sélectionnée
-- **GIVEN** un article gardé dans un cairn bleu
-- **WHEN** sa ligne est sélectionnée
-- **THEN** sa marque « gardé » est blanche, lisible sur la surbrillance
+#### Scenario: Selected row
+- **GIVEN** a kept article in a blue cairn
+- **WHEN** its row is selected
+- **THEN** its "kept" mark is white, readable on the highlight
 
-#### Scenario: Cairn sélectionné dans la barre latérale
-- **GIVEN** un cairn bleu
-- **WHEN** l'utilisateur sélectionne ce cairn dans la barre latérale
-- **THEN** son symbole est blanc, lisible sur la surbrillance
+#### Scenario: Cairn selected in the sidebar
+- **GIVEN** a blue cairn
+- **WHEN** the user selects that cairn in the sidebar
+- **THEN** its symbol is white, readable on the highlight
 
-#### Scenario: Pastilles du menu
-- **WHEN** l'utilisateur ouvre le sous-menu Couleur d'un cairn
-- **THEN** chaque couleur est précédée d'une pastille de cette couleur
+#### Scenario: Menu swatches
+- **WHEN** the user opens the Color submenu of a cairn
+- **THEN** each color is preceded by a swatch of that color
 
-#### Scenario: Article déplacé
-- **GIVEN** un article gardé dans « Pro », bleu
-- **WHEN** l'utilisateur le déplace dans « Recettes », vert
-- **THEN** sa marque devient verte
+#### Scenario: Moved article
+- **GIVEN** an article kept in "Work", blue
+- **WHEN** the user moves it to "Recipes", green
+- **THEN** its mark becomes green
 
-#### Scenario: Autre Mac
-- **WHEN** l'utilisateur colore un cairn sur un Mac synchronisé par iCloud
-- **THEN** le cairn prend la même couleur sur l'autre Mac
+#### Scenario: Other Mac
+- **WHEN** the user colors a cairn on a Mac synced through iCloud
+- **THEN** the cairn takes the same color on the other Mac

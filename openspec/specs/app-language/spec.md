@@ -2,44 +2,44 @@
 
 ## Purpose
 
-Afficher Cairn dans la langue du système : en français quand macOS est en français, en anglais dans tous les autres cas.
+Display Cairn in the system language: English by default, and French when macOS is in French.
 
 ## Requirements
 
-### Requirement: Langue de l'interface selon le système
-Le système SHALL afficher tous les textes de l'interface (menus, boutons, aides, alertes, réglages, notifications, messages d'erreur, export Markdown) en français lorsque le français est la première langue préférée du système parmi celles que l'app prend en charge, et en anglais sinon. L'app MUST NOT proposer son propre réglage de langue : la langue par app de macOS (Réglages Système › Langue et région › Applications) s'applique.
+### Requirement: Interface language follows the system
+The system SHALL display all interface texts (menus, buttons, help, alerts, settings, notifications, error messages, Markdown export) in French when French is the system's first preferred language among those the app supports, and in English otherwise. The app MUST NOT offer its own language setting: the macOS per-app language (System Settings › Language & Region › Applications) applies.
 
-#### Scenario: Système en français
-- **GIVEN** la langue principale de macOS est le français
-- **WHEN** l'utilisateur lance Cairn
-- **THEN** l'interface est en français
+#### Scenario: System in French
+- **GIVEN** the main macOS language is French
+- **WHEN** the user launches Cairn
+- **THEN** the interface is in French
 
-#### Scenario: Système en anglais
-- **GIVEN** la langue principale de macOS est l'anglais
-- **WHEN** l'utilisateur lance Cairn
-- **THEN** l'interface est en anglais
+#### Scenario: System in English
+- **GIVEN** the main macOS language is English
+- **WHEN** the user launches Cairn
+- **THEN** the interface is in English
 
-#### Scenario: Langue non prise en charge
-- **GIVEN** la langue principale de macOS est l'allemand, sans le français avant l'anglais dans la liste des langues préférées
-- **WHEN** l'utilisateur lance Cairn
-- **THEN** l'interface est en anglais
+#### Scenario: Unsupported language
+- **GIVEN** the main macOS language is German, with no French before English in the preferred languages list
+- **WHEN** the user launches Cairn
+- **THEN** the interface is in English
 
-#### Scenario: Langue choisie pour l'app seule
-- **GIVEN** macOS est en anglais et l'utilisateur a choisi le français pour Cairn dans les réglages système
-- **WHEN** il relance Cairn
-- **THEN** l'interface est en français
+#### Scenario: Language chosen for the app only
+- **GIVEN** macOS is in English and the user has chosen French for Cairn in the system settings
+- **WHEN** they relaunch Cairn
+- **THEN** the interface is in French
 
-### Requirement: Pluriels et nombres traduits
-Le système SHALL accorder les textes qui contiennent un nombre (articles sélectionnés, nouveaux articles, non lus) selon les règles de pluriel de la langue affichée.
+### Requirement: Translated plurals and numbers
+The system SHALL agree the texts that contain a number (selected articles, new articles, unread) according to the plural rules of the displayed language.
 
-#### Scenario: Un ou plusieurs articles
-- **WHEN** l'utilisateur sélectionne un article, puis trois
-- **THEN** l'interface affiche « 1 article sélectionné » puis « 3 articles sélectionnés » en français, « 1 article selected » puis « 3 articles selected » en anglais
+#### Scenario: One or several articles
+- **WHEN** the user selects one article, then three
+- **THEN** the interface shows "1 article sélectionné" then "3 articles sélectionnés" in French, "1 article selected" then "3 articles selected" in English
 
-### Requirement: Données de l'utilisateur non traduites
-Le système MUST NOT traduire ni renommer les données déjà enregistrées : noms de cairns, de dossiers et de tags, titres d'abonnements, résumés et digests déjà produits.
+### Requirement: User data not translated
+The system MUST NOT translate or rename data that is already saved: names of cairns, folders and tags, subscription titles, summaries and digests already produced.
 
-#### Scenario: Changement de langue
-- **GIVEN** un cairn nommé « Lectures » et un résumé produit en français
-- **WHEN** l'utilisateur relance Cairn avec le système en anglais
-- **THEN** le cairn s'appelle toujours « Lectures » et le résumé reste en français
+#### Scenario: Language change
+- **GIVEN** a cairn named "Lectures" and a summary produced in French
+- **WHEN** the user relaunches Cairn with the system in English
+- **THEN** the cairn is still named "Lectures" and the summary stays in French

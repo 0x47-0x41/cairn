@@ -2,128 +2,128 @@
 
 ## Purpose
 
-Récupère les nouveaux articles des flux abonnés, au lancement et à la demande, sans créer de doublons et sans qu'un flux défaillant bloque les autres.
+Fetches the new articles of the subscribed feeds, at launch and on demand, without creating duplicates and without a failing feed blocking the others.
 
 ## Requirements
 
-### Requirement: Rafraîchir au lancement
-Le système SHALL récupérer tous les flux abonnés au lancement de l'application, sans bloquer l'interface.
+### Requirement: Refresh at launch
+The system SHALL fetch all subscribed feeds when the application launches, without blocking the interface.
 
-#### Scenario: Lancement de l'application
-- **WHEN** l'utilisateur lance l'application
-- **THEN** les flux sont récupérés et les nouveaux articles apparaissent pendant que l'interface reste utilisable
+#### Scenario: Application launch
+- **WHEN** the user launches the application
+- **THEN** the feeds are fetched and the new articles appear while the interface remains usable
 
-### Requirement: Rafraîchir à la demande
-Le système SHALL permettre de rafraîchir tous les flux via une commande et le raccourci ⌘R. Une indication MUST signaler qu'un rafraîchissement est en cours, et une nouvelle demande pendant un rafraîchissement en cours MUST être ignorée.
+### Requirement: Refresh on demand
+The system SHALL let the user refresh all feeds through a command and the shortcut ⌘R. An indicator MUST show that a refresh is in progress, and a new request during a refresh in progress MUST be ignored.
 
-#### Scenario: Rafraîchissement manuel
-- **WHEN** l'utilisateur appuie sur ⌘R
-- **THEN** tous les flux sont récupérés et un indicateur est visible jusqu'à la fin
+#### Scenario: Manual refresh
+- **WHEN** the user presses ⌘R
+- **THEN** all feeds are fetched and an indicator is visible until the end
 
-#### Scenario: Double demande
-- **WHEN** l'utilisateur appuie sur ⌘R alors qu'un rafraîchissement est en cours
-- **THEN** aucun second rafraîchissement n'est lancé
+#### Scenario: Double request
+- **WHEN** the user presses ⌘R while a refresh is in progress
+- **THEN** no second refresh is started
 
-### Requirement: Extraire les articles
-Le système SHALL extraire de chaque flux RSS, Atom ou JSON Feed les articles avec leur titre, lien, date de publication et contenu (ou résumé). Un article sans date MUST recevoir la date de sa première récupération.
+### Requirement: Extract articles
+The system SHALL extract from each RSS, Atom or JSON Feed the articles with their title, link, publication date and content (or summary). An article without a date MUST receive the date of its first fetch.
 
-#### Scenario: Article sans date
-- **WHEN** un flux contient un article sans date de publication
-- **THEN** l'article est enregistré avec la date à laquelle il a été récupéré
+#### Scenario: Article without a date
+- **WHEN** a feed contains an article without a publication date
+- **THEN** the article is saved with the date on which it was fetched
 
-### Requirement: Dédoublonner les articles
-Le système MUST NOT créer deux fois le même article d'un même abonnement. Un article est identifié par son identifiant de flux (guid/id), ou à défaut par son lien. L'état lu, gardé, la note et les tags d'un article déjà connu MUST être préservés.
+### Requirement: Deduplicate articles
+The system MUST NOT create the same article twice for the same subscription. An article is identified by its feed identifier (guid/id), or failing that by its link. The read state, kept state, note and tags of an already known article MUST be preserved.
 
-#### Scenario: Rafraîchissements successifs
-- **WHEN** un flux est récupéré deux fois sans nouvel article
-- **THEN** le nombre d'articles de cet abonnement est inchangé et leurs états sont conservés
+#### Scenario: Successive refreshes
+- **WHEN** a feed is fetched twice with no new article
+- **THEN** the number of articles of that subscription is unchanged and their states are preserved
 
-### Requirement: Isoler les erreurs par flux
-Le système SHALL continuer à récupérer les autres flux quand l'un d'eux échoue (réseau, format invalide), et MUST signaler l'erreur sur l'abonnement concerné.
+### Requirement: Isolate errors per feed
+The system SHALL keep fetching the other feeds when one of them fails (network, invalid format), and MUST report the error on the subscription concerned.
 
-#### Scenario: Un flux en erreur
-- **WHEN** un flux est injoignable pendant un rafraîchissement
-- **THEN** les autres flux sont mis à jour et l'abonnement en erreur affiche un indicateur d'erreur
+#### Scenario: One feed in error
+- **WHEN** a feed is unreachable during a refresh
+- **THEN** the other feeds are updated and the subscription in error shows an error indicator
 
-### Requirement: Ignorer les articles déjà expirés
-Le système MUST NOT réimporter un article dont la date de publication dépasse la durée de conservation réglée des articles non gardés.
+### Requirement: Ignore already expired articles
+The system MUST NOT re-import an article whose publication date exceeds the configured retention period for unkept articles.
 
-#### Scenario: Ancien article toujours présent dans le flux
-- **GIVEN** la durée de conservation est de 30 jours
-- **WHEN** un flux contient un article publié il y a plus de 30 jours et absent de la base
-- **THEN** cet article n'est pas ajouté
+#### Scenario: Old article still in the feed
+- **GIVEN** the retention period is 30 days
+- **WHEN** a feed contains an article published more than 30 days ago and absent from the database
+- **THEN** that article is not added
 
-### Requirement: Rafraîchir automatiquement
-Le système SHALL rafraîchir tous les flux abonnés à intervalle régulier tant que l'application tourne, fenêtre ouverte ou fermée. L'intervalle MUST se compter depuis la fin du dernier rafraîchissement, qu'il soit dû au lancement, à une demande ou au rafraîchissement automatique. Un rafraîchissement automatique MUST NOT être lancé pendant qu'un autre rafraîchissement est en cours.
+### Requirement: Refresh automatically
+The system SHALL refresh all subscribed feeds at a regular interval as long as the application is running, with the window open or closed. The interval MUST be counted from the end of the last refresh, whether it was due to launch, to a request or to the automatic refresh. An automatic refresh MUST NOT be started while another refresh is in progress.
 
-#### Scenario: Intervalle écoulé
-- **GIVEN** la fréquence est réglée sur 30 minutes
-- **WHEN** 30 minutes se sont écoulées depuis la fin du dernier rafraîchissement
-- **THEN** les flux sont récupérés et les nouveaux articles apparaissent
+#### Scenario: Interval elapsed
+- **GIVEN** the frequency is set to 30 minutes
+- **WHEN** 30 minutes have elapsed since the end of the last refresh
+- **THEN** the feeds are fetched and the new articles appear
 
-#### Scenario: Fenêtre fermée
-- **GIVEN** l'application tourne sans fenêtre ouverte
-- **WHEN** l'intervalle est écoulé
-- **THEN** les flux sont récupérés
+#### Scenario: Window closed
+- **GIVEN** the application is running with no open window
+- **WHEN** the interval has elapsed
+- **THEN** the feeds are fetched
 
-#### Scenario: Rafraîchissement à la demande entre-temps
-- **GIVEN** la fréquence est réglée sur 30 minutes
-- **WHEN** l'utilisateur appuie sur ⌘R 20 minutes après le dernier rafraîchissement
-- **THEN** le prochain rafraîchissement automatique a lieu 30 minutes après la fin de celui-ci
+#### Scenario: On-demand refresh in the meantime
+- **GIVEN** the frequency is set to 30 minutes
+- **WHEN** the user presses ⌘R 20 minutes after the last refresh
+- **THEN** the next automatic refresh takes place 30 minutes after the end of that one
 
-#### Scenario: Rafraîchissement en cours
-- **WHEN** l'intervalle s'écoule pendant un rafraîchissement
-- **THEN** aucun second rafraîchissement n'est lancé
+#### Scenario: Refresh in progress
+- **WHEN** the interval elapses during a refresh
+- **THEN** no second refresh is started
 
-#### Scenario: Retour de veille
-- **WHEN** le Mac sort de veille après plus d'un intervalle
-- **THEN** un rafraîchissement a lieu dans la minute
+#### Scenario: Back from sleep
+- **WHEN** the Mac wakes from sleep after more than one interval
+- **THEN** a refresh takes place within a minute
 
-### Requirement: Fréquence du rafraîchissement automatique
-Le système SHALL proposer dans les Réglages le choix de la fréquence du rafraîchissement automatique : Jamais, toutes les 15 minutes, 30 minutes, 1 heure ou 2 heures. La valeur par défaut MUST être 30 minutes. « Jamais » MUST arrêter le rafraîchissement automatique sans changer le rafraîchissement au lancement ni à la demande.
+### Requirement: Automatic refresh frequency
+The system SHALL offer in Settings the choice of the automatic refresh frequency: Never, every 15 minutes, 30 minutes, 1 hour or 2 hours. The default value MUST be 30 minutes. "Never" MUST stop the automatic refresh without changing the refresh at launch or on demand.
 
-#### Scenario: Valeur par défaut
-- **WHEN** l'utilisateur ouvre les Réglages pour la première fois
-- **THEN** la fréquence indique 30 minutes
+#### Scenario: Default value
+- **WHEN** the user opens Settings for the first time
+- **THEN** the frequency shows 30 minutes
 
-#### Scenario: Jamais
-- **GIVEN** la fréquence est réglée sur Jamais
-- **WHEN** l'application reste ouverte plusieurs heures
-- **THEN** aucun rafraîchissement automatique n'a lieu, et ⌘R rafraîchit toujours
+#### Scenario: Never
+- **GIVEN** the frequency is set to Never
+- **WHEN** the application stays open for several hours
+- **THEN** no automatic refresh takes place, and ⌘R still refreshes
 
-#### Scenario: Intervalle raccourci
-- **GIVEN** le dernier rafraîchissement date de 20 minutes
-- **WHEN** l'utilisateur passe la fréquence de 30 à 15 minutes
-- **THEN** un rafraîchissement a lieu dans la minute
+#### Scenario: Shortened interval
+- **GIVEN** the last refresh was 20 minutes ago
+- **WHEN** the user changes the frequency from 30 to 15 minutes
+- **THEN** a refresh takes place within a minute
 
-### Requirement: Notifier les nouveaux articles d'un abonnement
-Le système SHALL permettre d'activer, depuis le menu contextuel d'un ou plusieurs abonnements, « Notifier les nouveaux articles » (désactivé par défaut). Après un rafraîchissement, chaque abonnement ainsi réglé qui a reçu de nouveaux articles MUST poster une notification portant son nom et le titre de l'article, ou leur nombre s'il y en a plusieurs. Un clic sur la notification SHALL afficher cet abonnement. L'ajout d'un abonnement MUST NOT notifier.
+### Requirement: Notify of new articles of a subscription
+The system SHALL let the user enable, from the context menu of one or more subscriptions, "Notify of new articles" (off by default). After a refresh, each subscription so configured that received new articles MUST post a notification carrying its name and the article title, or their number if there are several. A click on the notification SHALL show that subscription. Adding a subscription MUST NOT notify.
 
-#### Scenario: Un nouvel article
-- **GIVEN** l'abonnement « Blog » est réglé pour notifier
-- **WHEN** un rafraîchissement lui ajoute l'article « Sortie 2.0 »
-- **THEN** une notification « Blog » annonce « Sortie 2.0 »
+#### Scenario: One new article
+- **GIVEN** the subscription "Blog" is set to notify
+- **WHEN** a refresh adds the article "Release 2.0" to it
+- **THEN** a notification "Blog" announces "Release 2.0"
 
-#### Scenario: Abonnement non réglé
-- **WHEN** un rafraîchissement ajoute des articles à un abonnement non réglé pour notifier
-- **THEN** aucune notification n'est postée
+#### Scenario: Subscription not set
+- **WHEN** a refresh adds articles to a subscription not set to notify
+- **THEN** no notification is posted
 
-#### Scenario: Clic sur la notification
-- **WHEN** l'utilisateur clique sur la notification de « Blog »
-- **THEN** Cairn passe au premier plan et affiche l'abonnement « Blog »
+#### Scenario: Click on the notification
+- **WHEN** the user clicks the notification of "Blog"
+- **THEN** Cairn comes to the foreground and shows the subscription "Blog"
 
-### Requirement: Doublons entre abonnements
-Le système SHALL créer comme lu un nouvel article dont le lien, une fois normalisé, est déjà celui d'un article existant d'un autre abonnement. La normalisation MUST ignorer le schéma http/https, la casse de l'hôte, un préfixe `www.`, le fragment, la barre oblique finale et les paramètres `utm_*`. Un article sans lien MUST NOT être considéré comme un doublon.
+### Requirement: Duplicates across subscriptions
+The system SHALL create as read a new article whose link, once normalized, is already that of an existing article from another subscription. Normalization MUST ignore the http/https scheme, the case of the host, a `www.` prefix, the fragment, the trailing slash and `utm_*` parameters. An article without a link MUST NOT be considered a duplicate.
 
-#### Scenario: Même article via deux abonnements
-- **GIVEN** l'abonnement « Blog » contient un article non lu de lien `https://exemple.fr/post`
-- **WHEN** l'abonnement « Agrégateur » reçoit un article de lien `http://www.exemple.fr/post/?utm_source=rss`
-- **THEN** cet article est enregistré dans « Agrégateur », déjà lu, et le nombre de non lus de « Tous les articles » ne change pas
+#### Scenario: Same article through two subscriptions
+- **GIVEN** the subscription "Blog" contains an unread article with the link `https://exemple.fr/post`
+- **WHEN** the subscription "Aggregator" receives an article with the link `http://www.exemple.fr/post/?utm_source=rss`
+- **THEN** that article is saved in "Aggregator", already read, and the unread count of "All articles" does not change
 
-#### Scenario: Doublons dans un même rafraîchissement
-- **WHEN** deux abonnements apportent le même lien inconnu lors du même rafraîchissement
-- **THEN** le premier article enregistré est non lu et le second est lu
+#### Scenario: Duplicates in the same refresh
+- **WHEN** two subscriptions bring the same unknown link during the same refresh
+- **THEN** the first saved article is unread and the second is read
 
-#### Scenario: Article sans lien
-- **WHEN** deux abonnements apportent chacun un article sans lien
-- **THEN** les deux sont enregistrés non lus
+#### Scenario: Article without a link
+- **WHEN** two subscriptions each bring an article without a link
+- **THEN** both are saved unread

@@ -6,11 +6,10 @@ model: opus
 
 # Cairn ideas backlog (issue #20)
 
-Answer in French, write the issue in French (keep technical terms in English). Every `gh` call:
-`export GH_TOKEN=$(gh auth token --user guillaume5th)`.
+Answer in French, but write the issue in English (the project language).
 
-The issue body is a checklist grouped by `## <theme>` (Lecture, Liste et navigation, Recherche et filtres, Flux,
-Cairn et organisation, IA locale, Podcasts, Intégration macOS). `**(prioritaire)**` marks the cheap, valuable ones.
+The issue body is a checklist grouped by `## <theme>` (Reading, List and navigation, Search and filters, Feeds,
+Cairns and organization, Local AI, Podcasts, macOS integration). `**(priority)**` marks the cheap, valuable ones.
 
 Always edit from the live body, never from memory (the user may have edited it on GitHub):
 ```sh

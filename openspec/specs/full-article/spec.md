@@ -1,63 +1,63 @@
 # full-article Specification
 
 ## Purpose
-Permet de lire dans Cairn le texte complet d'un article dont le flux ne fournit qu'un extrait, en récupérant le contenu principal de sa page web, à la demande ou automatiquement pour un abonnement.
+Allows reading in Cairn the full text of an article whose feed only provides an excerpt, by fetching the main content of its web page, on demand or automatically for a subscription.
 
 ## Requirements
 
-### Requirement: Charger l'article complet
-Le système SHALL proposer, dans le panneau de lecture d'un article qui a un lien web, une action « Charger l'article complet ». Elle télécharge la page de l'article, en extrait le contenu principal (sans navigation, publicités ni commentaires) et l'affiche à la place du contenu du flux, avec le même rendu. Pendant le chargement, le panneau MUST montrer une progression et rester lisible.
+### Requirement: Load the full article
+The system SHALL offer, in the reading pane of an article that has a web link, a "Full article" action. It downloads the article's page, extracts its main content (without navigation, ads or comments) and displays it in place of the feed content, with the same rendering. During loading, the pane MUST show progress and remain readable.
 
-#### Scenario: Flux qui ne donne qu'un extrait
-- **GIVEN** le flux d'un article ne fournit que les premières lignes
-- **WHEN** l'utilisateur choisit « Charger l'article complet »
-- **THEN** le texte complet de l'article s'affiche dans le panneau, sans les menus ni les publicités du site
+#### Scenario: Feed that only gives an excerpt
+- **GIVEN** an article's feed only provides the first lines
+- **WHEN** the user chooses "Full article"
+- **THEN** the article's full text is displayed in the pane, without the site's menus or ads
 
-#### Scenario: Article sans lien web
-- **WHEN** l'article affiché n'a pas de lien http ou https
-- **THEN** l'action « Charger l'article complet » est indisponible
+#### Scenario: Article without a web link
+- **WHEN** the displayed article has no http or https link
+- **THEN** the "Full article" action is unavailable
 
-### Requirement: Échec du chargement complet
-Le système SHALL, quand la page ne peut pas être téléchargée ou qu'aucun contenu principal n'y est trouvé, garder le contenu du flux affiché et indiquer l'échec dans le panneau, avec la possibilité de réessayer ou d'ouvrir l'article dans le navigateur.
+### Requirement: Full load failure
+The system SHALL, when the page cannot be downloaded or no main content is found in it, keep the feed content displayed and indicate the failure in the pane, with the option to retry or open the article in the browser.
 
-#### Scenario: Site injoignable
-- **GIVEN** l'appareil est hors ligne
-- **WHEN** l'utilisateur choisit « Charger l'article complet »
-- **THEN** le contenu du flux reste affiché et un message indique que l'article complet n'a pas pu être chargé
+#### Scenario: Site unreachable
+- **GIVEN** the device is offline
+- **WHEN** the user chooses "Full article"
+- **THEN** the feed content stays displayed and a message indicates that the full article could not be loaded
 
-#### Scenario: Page sans contenu principal
-- **WHEN** la page de l'article ne contient pas de texte identifiable comme article
-- **THEN** le contenu du flux reste affiché et un message l'indique
+#### Scenario: Page without main content
+- **WHEN** the article's page contains no text identifiable as an article
+- **THEN** the feed content stays displayed and a message says so
 
-### Requirement: Conserver le texte intégral
-Le système SHALL conserver le texte intégral chargé avec l'article, l'afficher à chaque nouvelle consultation sans le télécharger de nouveau, et le supprimer avec l'article. L'utilisateur MUST pouvoir revenir au contenu fourni par le flux, puis réafficher le texte intégral.
+### Requirement: Keep the full text
+The system SHALL keep the full text loaded with the article, display it on each new view without downloading it again, and delete it with the article. The user MUST be able to return to the content provided by the feed, then display the full text again.
 
-#### Scenario: Nouvelle consultation
-- **GIVEN** le texte intégral d'un article a été chargé
-- **WHEN** l'utilisateur affiche un autre article puis revient sur celui-ci, hors ligne
-- **THEN** le texte intégral s'affiche
+#### Scenario: Viewing again
+- **GIVEN** an article's full text has been loaded
+- **WHEN** the user displays another article then comes back to this one, offline
+- **THEN** the full text is displayed
 
-#### Scenario: Revenir au contenu du flux
-- **GIVEN** le texte intégral d'un article est affiché
-- **WHEN** l'utilisateur choisit « Afficher le contenu du flux »
-- **THEN** le contenu fourni par le flux s'affiche, et « Afficher l'article complet » le réaffiche sans téléchargement
+#### Scenario: Return to the feed content
+- **GIVEN** an article's full text is displayed
+- **WHEN** the user chooses "Show the feed content"
+- **THEN** the content provided by the feed is displayed, and "Show the full article" displays the full text again without downloading
 
-### Requirement: Article complet automatique par abonnement
-Le système SHALL proposer dans le menu contextuel d'un abonnement une option « Toujours charger les articles complets », désactivée par défaut. Quand elle est activée, le texte intégral des nouveaux articles de cet abonnement MUST être récupéré après chaque rafraîchissement, sans bloquer le rafraîchissement des autres abonnements ; un échec laisse le contenu du flux.
+### Requirement: Automatic full article per subscription
+The system SHALL offer in a subscription's context menu an "Always load full articles" option, off by default. When it is on, the full text of that subscription's new articles MUST be fetched after each refresh, without blocking the refresh of other subscriptions; a failure leaves the feed content.
 
-#### Scenario: Nouvel article d'un abonnement en mode complet
-- **GIVEN** l'option est activée pour un abonnement
-- **WHEN** un rafraîchissement apporte un nouvel article de cet abonnement
-- **THEN** son texte intégral est affiché dès sa première consultation, sans action de l'utilisateur
+#### Scenario: New article from a subscription in full mode
+- **GIVEN** the option is on for a subscription
+- **WHEN** a refresh brings a new article from that subscription
+- **THEN** its full text is displayed from its first view, without user action
 
-#### Scenario: Articles déjà présents
-- **WHEN** l'utilisateur active l'option sur un abonnement
-- **THEN** seuls les articles arrivés après l'activation sont chargés automatiquement
+#### Scenario: Articles already present
+- **WHEN** the user turns the option on for a subscription
+- **THEN** only articles that arrived after the option was turned on are loaded automatically
 
-### Requirement: Sécurité du texte intégral
-Le système MUST afficher le texte intégral avec les mêmes protections que le contenu du flux : aucun script de la page n'est exécuté, seuls les images distantes sont chargées, et les liens s'ouvrent dans le navigateur. Le téléchargement MUST NOT envoyer de cookies ni d'identifiants du navigateur.
+### Requirement: Full text security
+The system MUST display the full text with the same protections as the feed content: no script from the page is executed, only remote images are loaded, and links open in the browser. The download MUST NOT send cookies or browser credentials.
 
-#### Scenario: Page avec scripts
-- **GIVEN** la page d'un article contient des scripts et des iframes
-- **WHEN** son texte intégral est affiché
-- **THEN** aucun script ne s'exécute et les iframes ne sont pas chargées
+#### Scenario: Page with scripts
+- **GIVEN** an article's page contains scripts and iframes
+- **WHEN** its full text is displayed
+- **THEN** no script runs and the iframes are not loaded

@@ -6,8 +6,7 @@ model: sonnet
 
 # Release Cairn
 
-Answer the user in French (keep git/GitHub terms in English). Every `gh` call needs the personal account:
-`export GH_TOKEN=$(gh auth token --user guillaume5th)` (the active gh account is the work one and cannot see the repo).
+Answer the user in French (keep git/GitHub terms in English).
 Foreground `sleep` is blocked: wait with `gh run watch <id> --exit-status`.
 
 ## 1. Preconditions
@@ -31,7 +30,7 @@ Foreground `sleep` is blocked: wait with `gh run watch <id> --exit-status`.
 
 ## 4. DMG
 - `git pull && git checkout vX.Y.Z`
-- `GH_TOKEN=... scripts/release.sh` (timeout 600000; output is huge: keep only the tail). It builds Release, makes
+- `scripts/release.sh` (timeout 600000; output is huge: keep only the tail). It builds Release, makes
   `build/release/Cairn-X.Y.Z.dmg`, signs the appcast with the EdDSA key from the keychain and uploads both.
   A keychain prompt may appear on the user's screen: tell them if the script seems stuck.
 

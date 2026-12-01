@@ -2,104 +2,104 @@
 
 ## Purpose
 
-Protège les abonnements, les articles, les cairns et les réglages de Cairn par une sauvegarde quotidienne dans un dossier choisi par l'utilisateur, par exemple dans iCloud Drive, et permet de les restaurer en cas de problème.
+Protects Cairn's subscriptions, articles, cairns and settings with a daily backup to a folder chosen by the user, for example in iCloud Drive, and allows restoring them if something goes wrong.
 
 ## Requirements
 
-### Requirement: Choisir le dossier de sauvegarde
-Le système SHALL proposer dans une section « Sauvegarde » des Réglages le choix d'un dossier de sauvegarde, par la fenêtre de choix de dossier du système. L'accès à ce dossier MUST être conservé entre les lancements. Sans dossier choisi, aucune sauvegarde automatique n'a lieu.
+### Requirement: Choose the backup folder
+The system SHALL offer, in a "Backup" section of Settings, the choice of a backup folder through the system folder picker. Access to that folder MUST be kept between launches. With no folder chosen, no automatic backup takes place.
 
-#### Scenario: Choisir un dossier dans iCloud Drive
-- **WHEN** l'utilisateur choisit le dossier « Cairn » de son iCloud Drive
-- **THEN** les Réglages affichent ce dossier, et une sauvegarde y est écrite aussitôt
+#### Scenario: Choose a folder in iCloud Drive
+- **WHEN** the user chooses the "Cairn" folder in their iCloud Drive
+- **THEN** Settings show that folder, and a backup is written there right away
 
-#### Scenario: Aucun dossier choisi
-- **WHEN** aucun dossier de sauvegarde n'a été choisi
-- **THEN** aucune sauvegarde n'est écrite, et les Réglages indiquent que la sauvegarde automatique est inactive
+#### Scenario: No folder chosen
+- **WHEN** no backup folder has been chosen
+- **THEN** no backup is written, and Settings indicate that automatic backup is inactive
 
-#### Scenario: Dossier devenu inaccessible
-- **GIVEN** le dossier choisi a été supprimé ou son accès a été perdu
-- **WHEN** une sauvegarde est due
-- **THEN** aucune sauvegarde n'est écrite et les Réglages affichent l'erreur avec la possibilité de choisir à nouveau le dossier
+#### Scenario: Folder no longer accessible
+- **GIVEN** the chosen folder has been deleted or access to it has been lost
+- **WHEN** a backup is due
+- **THEN** no backup is written and Settings display the error with the option to choose the folder again
 
-### Requirement: Contenu de la sauvegarde
-Une sauvegarde SHALL être un fichier contenant les abonnements (titre, adresse, dossier, icône, options « Toujours charger les articles complets » et « Notifier les nouveaux articles »), les dossiers, les cairns avec leur couleur, tous les articles, gardés ou non, avec leur abonnement, leur état lu, leur présence dans la file « Lire plus tard », et pour les gardés leur cairn, leur note et leurs étiquettes, ainsi que leur résumé et leur texte complet, et les réglages de l'app. Elle MUST NOT contenir les résumés quotidiens ni l'état de l'interface.
+### Requirement: Backup contents
+A backup SHALL be a file containing the subscriptions (title, address, folder, icon, the "Always load full articles" and "Notify of new articles" options), the folders, the cairns with their color, all articles, kept or not, with their subscription, their read state, their presence in the "Read later" queue, and for kept ones their cairn, their note and their tags, as well as their summary and their full text, and the app settings. It MUST NOT contain the daily digests or the interface state.
 
-#### Scenario: Article gardé avec note et étiquettes
-- **GIVEN** un article gardé dans le cairn « Lectures », avec une note et l'étiquette « swift »
-- **WHEN** une sauvegarde est écrite
-- **THEN** le fichier contient cet article avec son cairn, sa note et son étiquette
+#### Scenario: Kept article with note and tags
+- **GIVEN** an article kept in the "Lectures" cairn, with a note and the "swift" tag
+- **WHEN** a backup is written
+- **THEN** the file contains that article with its cairn, its note and its tag
 
-#### Scenario: Article non gardé
-- **GIVEN** un article non gardé déjà lu
-- **WHEN** une sauvegarde est écrite
-- **THEN** le fichier contient cet article, marqué comme lu
+#### Scenario: Article not kept
+- **GIVEN** an already read article that is not kept
+- **WHEN** a backup is written
+- **THEN** the file contains that article, marked as read
 
-#### Scenario: Article dans la file
-- **GIVEN** un article est dans la file « Lire plus tard »
-- **WHEN** une sauvegarde est écrite puis restaurée
-- **THEN** l'article est de nouveau dans la file, à sa place
+#### Scenario: Article in the queue
+- **GIVEN** an article is in the "Read later" queue
+- **WHEN** a backup is written and then restored
+- **THEN** the article is back in the queue, in its place
 
-#### Scenario: Couleur d'un cairn
-- **GIVEN** le cairn « Pro » est bleu
-- **WHEN** une sauvegarde est écrite puis restaurée
-- **THEN** « Pro » est de nouveau bleu
+#### Scenario: Cairn color
+- **GIVEN** the "Pro" cairn is blue
+- **WHEN** a backup is written and then restored
+- **THEN** "Pro" is blue again
 
-#### Scenario: Sauvegarde antérieure aux couleurs
-- **WHEN** l'utilisateur restaure une sauvegarde écrite avant l'existence des couleurs
-- **THEN** la restauration réussit et ses cairns n'ont pas de couleur
+#### Scenario: Backup predating colors
+- **WHEN** the user restores a backup written before colors existed
+- **THEN** the restore succeeds and its cairns have no color
 
-### Requirement: Sauvegarde quotidienne
-Le système SHALL écrire une sauvegarde dans le dossier choisi quand la dernière date de plus de 24 heures, au lancement et tant que l'application tourne, fenêtre ouverte ou fermée. Le système SHALL aussi proposer « Sauvegarder maintenant ». Un fichier n'est jamais laissé à moitié écrit.
+### Requirement: Daily backup
+The system SHALL write a backup to the chosen folder when the last one is more than 24 hours old, at launch and for as long as the application is running, whether the window is open or closed. The system SHALL also offer "Back up now". A file is never left half-written.
 
-#### Scenario: Lancement après plus d'un jour
-- **GIVEN** la dernière sauvegarde date de 30 heures
-- **WHEN** l'utilisateur lance l'application
-- **THEN** une sauvegarde est écrite dans le dossier choisi
+#### Scenario: Launch after more than a day
+- **GIVEN** the last backup is 30 hours old
+- **WHEN** the user launches the application
+- **THEN** a backup is written to the chosen folder
 
-#### Scenario: Application ouverte en continu
-- **WHEN** l'application reste ouverte et que 24 heures passent depuis la dernière sauvegarde
-- **THEN** une nouvelle sauvegarde est écrite
+#### Scenario: Application kept open continuously
+- **WHEN** the application stays open and 24 hours pass since the last backup
+- **THEN** a new backup is written
 
-#### Scenario: Sauvegarder maintenant
-- **WHEN** l'utilisateur choisit « Sauvegarder maintenant »
-- **THEN** une sauvegarde est écrite aussitôt et les Réglages affichent sa date
+#### Scenario: Back up now
+- **WHEN** the user chooses "Back up now"
+- **THEN** a backup is written right away and Settings display its date
 
-### Requirement: Conserver sept sauvegardes
-Le système SHALL garder dans le dossier les 7 sauvegardes de Cairn les plus récentes et supprimer les plus anciennes après chaque sauvegarde réussie. Les autres fichiers du dossier MUST NOT être touchés.
+### Requirement: Keep seven backups
+The system SHALL keep the 7 most recent Cairn backups in the folder and delete the oldest ones after each successful backup. Other files in the folder MUST NOT be touched.
 
-#### Scenario: Huitième sauvegarde
-- **GIVEN** le dossier contient 7 sauvegardes de Cairn et un autre fichier
-- **WHEN** une nouvelle sauvegarde est écrite
-- **THEN** la plus ancienne sauvegarde est supprimée, et l'autre fichier reste
+#### Scenario: Eighth backup
+- **GIVEN** the folder contains 7 Cairn backups and another file
+- **WHEN** a new backup is written
+- **THEN** the oldest backup is deleted, and the other file remains
 
-### Requirement: Restaurer une sauvegarde
-Le système SHALL proposer « Restaurer… » dans la section Sauvegarde des Réglages. Après le choix d'un fichier et une confirmation qui annonce le remplacement, les abonnements, dossiers, cairns, articles et réglages MUST être remplacés par ceux de la sauvegarde, dans leur état au moment de la sauvegarde, puis les flux sont rafraîchis. Les résumés quotidiens sont conservés. Un fichier illisible MUST ne rien modifier.
+### Requirement: Restore a backup
+The system SHALL offer "Restore…" in the Backup section of Settings. After a file is chosen and a confirmation announcing the replacement, the subscriptions, folders, cairns, articles and settings MUST be replaced by those of the backup, in their state at the time of the backup, then the feeds are refreshed. Daily digests are kept. An unreadable file MUST NOT modify anything.
 
-#### Scenario: Restauration sur une installation vide
-- **GIVEN** une installation neuve, sans abonnement
-- **WHEN** l'utilisateur restaure une sauvegarde et confirme
-- **THEN** les abonnements avec leurs icônes, dossiers, cairns, articles et réglages de la sauvegarde sont présents, et les articles publiés depuis arrivent avec le rafraîchissement
+#### Scenario: Restore onto an empty installation
+- **GIVEN** a fresh installation, with no subscriptions
+- **WHEN** the user restores a backup and confirms
+- **THEN** the backup's subscriptions with their icons, folders, cairns, articles and settings are present, and articles published since arrive with the refresh
 
-#### Scenario: État lu des articles non gardés
-- **GIVEN** une sauvegarde où un article non gardé est lu et un autre non lu
-- **WHEN** l'utilisateur la restaure
-- **THEN** le premier est lu et le second non lu, comme au moment de la sauvegarde
+#### Scenario: Read state of articles not kept
+- **GIVEN** a backup where one article that is not kept is read and another is unread
+- **WHEN** the user restores it
+- **THEN** the first is read and the second unread, as at the time of the backup
 
-#### Scenario: Restauration remplace l'existant
-- **GIVEN** un abonnement absent de la sauvegarde
-- **WHEN** l'utilisateur restaure la sauvegarde et confirme
-- **THEN** cet abonnement n'existe plus
+#### Scenario: Restore replaces existing data
+- **GIVEN** a subscription absent from the backup
+- **WHEN** the user restores the backup and confirms
+- **THEN** that subscription no longer exists
 
-#### Scenario: Annuler
-- **WHEN** l'utilisateur annule la confirmation
-- **THEN** rien ne change
+#### Scenario: Cancel
+- **WHEN** the user cancels the confirmation
+- **THEN** nothing changes
 
-#### Scenario: Fichier illisible
-- **WHEN** l'utilisateur choisit un fichier qui n'est pas une sauvegarde de Cairn
-- **THEN** une erreur s'affiche et aucune donnée n'est modifiée
+#### Scenario: Unreadable file
+- **WHEN** the user chooses a file that is not a Cairn backup
+- **THEN** an error is displayed and no data is modified
 
-#### Scenario: Pas de doublon au rafraîchissement
-- **GIVEN** la sauvegarde contient des articles, gardés ou non, d'un abonnement qu'elle contient aussi
-- **WHEN** la restauration est suivie du rafraîchissement de cet abonnement
-- **THEN** chaque article n'apparaît qu'une fois et garde l'état restauré
+#### Scenario: No duplicates on refresh
+- **GIVEN** the backup contains articles, kept or not, from a subscription it also contains
+- **WHEN** the restore is followed by the refresh of that subscription
+- **THEN** each article appears only once and keeps the restored state

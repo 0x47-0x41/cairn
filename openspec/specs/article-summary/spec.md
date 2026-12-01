@@ -2,107 +2,107 @@
 
 ## Purpose
 
-Résumer à la demande l'article consulté avec le moteur d'IA des réglages (Apple Intelligence, Ollama, Claude Code ou Claude API), afficher ce résumé en haut de l'article et le conserver avec lui.
+Summarize the article being viewed on demand with the AI engine from the settings (Apple Intelligence, Ollama, Claude Code or Claude API), display that summary at the top of the article and keep it with the article.
 
 ## Requirements
 
-### Requirement: Résumer l'article consulté
-Le système SHALL proposer, dans la barre d'outils de l'article affiché, une action « Résumer » qui le fait résumer, dans la langue de l'interface (français ou anglais), par le moteur d'IA des réglages (Apple Intelligence, Ollama, Claude Code ou Claude API), à partir de son titre et de son texte intégral quand il a été chargé, sinon du contenu fourni par le flux. Le résumé lui-même MUST NOT télécharger quoi que ce soit depuis le site de l'article. L'action MUST être indisponible sans contenu ou pendant un résumé en cours de cet article. Aucun résumé d'article n'est produit sans demande.
+### Requirement: Summarize the viewed article
+The system SHALL offer, in the toolbar of the displayed article, a "Summarize" action that has it summarized, in the interface language (French or English), by the AI engine from the settings (Apple Intelligence, Ollama, Claude Code or Claude API), from its title and its full text when that has been loaded, otherwise from the content provided by the feed. The summary itself MUST NOT download anything from the article's site. The action MUST be unavailable without content or while a summary of that article is in progress. No article summary is produced without a request.
 
-#### Scenario: Résumer un article
-- **GIVEN** l'article affiché a un contenu et pas encore de résumé
-- **WHEN** l'utilisateur choisit « Résumer »
-- **THEN** le moteur choisi dans les réglages résume l'article et le résumé s'affiche en haut de l'article
+#### Scenario: Summarize an article
+- **GIVEN** the displayed article has content and no summary yet
+- **WHEN** the user chooses "Summarize"
+- **THEN** the engine chosen in the settings summarizes the article and the summary is displayed at the top of the article
 
-#### Scenario: Résumer un article complet
-- **GIVEN** le texte intégral de l'article a été chargé
-- **WHEN** l'utilisateur choisit « Résumer »
-- **THEN** le résumé porte sur le texte intégral, pas sur l'extrait du flux
+#### Scenario: Summarize a full article
+- **GIVEN** the full text of the article has been loaded
+- **WHEN** the user chooses "Summarize"
+- **THEN** the summary covers the full text, not the feed excerpt
 
-#### Scenario: Article sans contenu
-- **WHEN** l'article affiché n'a ni contenu fourni par le flux ni texte intégral
-- **THEN** l'action « Résumer » est indisponible
+#### Scenario: Article without content
+- **WHEN** the displayed article has neither feed-provided content nor full text
+- **THEN** the "Summarize" action is unavailable
 
-#### Scenario: Aucun résumé automatique
-- **WHEN** l'utilisateur affiche un article sans choisir « Résumer »
-- **THEN** aucun moteur d'IA n'est sollicité pour cet article
+#### Scenario: No automatic summary
+- **WHEN** the user displays an article without choosing "Summarize"
+- **THEN** no AI engine is called for that article
 
-#### Scenario: Résumer avec un moteur Claude
-- **GIVEN** le moteur choisi est Claude Code ou Claude (API)
-- **WHEN** l'utilisateur choisit « Résumer »
-- **THEN** le résumé est rédigé par Claude et l'encadré affiche le nom de ce moteur
+#### Scenario: Summarize with a Claude engine
+- **GIVEN** the chosen engine is Claude Code or Claude (API)
+- **WHEN** the user chooses "Summarize"
+- **THEN** the summary is written by Claude and the box shows the name of that engine
 
-#### Scenario: Résumé dans la langue de l'interface
-- **GIVEN** l'interface est en anglais
-- **WHEN** l'utilisateur choisit « Summarize » sur un article écrit en français
-- **THEN** le moteur reçoit la consigne de résumer en anglais
+#### Scenario: Summary in the interface language
+- **GIVEN** the interface is in English
+- **WHEN** the user chooses "Summarize" on an article written in French
+- **THEN** the engine is instructed to summarize in English
 
-### Requirement: Encadré du résumé
-Le système SHALL afficher le résumé d'un article dans un encadré au-dessus de son contenu, avec la date du résumé et le nom du moteur utilisé. Pendant la génération, l'encadré MUST montrer une progression ; l'utilisateur peut continuer à lire et à changer d'article. Quand le résumé a été fait à partir d'un contenu court du flux (un simple extrait) et non du texte intégral, l'encadré MUST indiquer que le résumé porte sur l'extrait fourni par le flux. Le contenu de l'article reste affiché en dessous, inchangé.
+### Requirement: Summary box
+The system SHALL display an article's summary in a box above its content, with the date of the summary and the name of the engine used. During generation, the box MUST show progress; the user can keep reading and switch articles. When the summary was made from short feed content (a mere excerpt) and not from the full text, the box MUST state that the summary covers the excerpt provided by the feed. The article content stays displayed below, unchanged.
 
-#### Scenario: Pendant la génération
-- **WHEN** l'utilisateur a choisi « Résumer » et que le moteur n'a pas encore répondu
-- **THEN** l'encadré montre une progression et le contenu de l'article reste lisible en dessous
+#### Scenario: During generation
+- **WHEN** the user has chosen "Summarize" and the engine has not responded yet
+- **THEN** the box shows progress and the article content stays readable below
 
-#### Scenario: Changer d'article pendant la génération
-- **GIVEN** le résumé de l'article A est en cours
-- **WHEN** l'utilisateur affiche l'article B puis revient sur A une fois le moteur ayant répondu
-- **THEN** le résumé de A est affiché, et B n'a pas reçu le résumé de A
+#### Scenario: Switching article during generation
+- **GIVEN** the summary of article A is in progress
+- **WHEN** the user displays article B then returns to A once the engine has responded
+- **THEN** the summary of A is displayed, and B did not receive the summary of A
 
-#### Scenario: Contenu court
-- **WHEN** l'utilisateur résume un article dont le flux ne fournit qu'un court extrait et dont le texte intégral n'est pas chargé
-- **THEN** l'encadré indique « Résumé de l'extrait fourni par le flux »
+#### Scenario: Short content
+- **WHEN** the user summarizes an article whose feed provides only a short excerpt and whose full text is not loaded
+- **THEN** the box states "Summary of the excerpt provided by the feed"
 
-#### Scenario: Résumé du texte intégral
-- **WHEN** l'utilisateur résume un article dont le texte intégral est chargé
-- **THEN** l'encadré ne mentionne pas d'extrait
+#### Scenario: Summary of the full text
+- **WHEN** the user summarizes an article whose full text is loaded
+- **THEN** the box does not mention an excerpt
 
-### Requirement: Échec du résumé d'un article
-Le système SHALL, quand le moteur échoue (Apple Intelligence indisponible, serveur Ollama injoignable, modèle absent, délai dépassé), afficher dans l'encadré un message qui explique la cause, et MUST laisser l'utilisateur réessayer. Un échec MUST NOT effacer un résumé déjà conservé pour cet article.
+### Requirement: Article summary failure
+The system SHALL, when the engine fails (Apple Intelligence unavailable, Ollama server unreachable, model missing, timeout), display in the box a message that explains the cause, and MUST let the user retry. A failure MUST NOT erase a summary already kept for that article.
 
-#### Scenario: Ollama injoignable
-- **GIVEN** le moteur choisi est Ollama et le serveur ne répond pas
-- **WHEN** l'utilisateur choisit « Résumer »
-- **THEN** l'encadré indique que le serveur Ollama est injoignable et propose de réessayer
+#### Scenario: Ollama unreachable
+- **GIVEN** the chosen engine is Ollama and the server does not respond
+- **WHEN** the user chooses "Summarize"
+- **THEN** the box states that the Ollama server is unreachable and offers to retry
 
-#### Scenario: Échec d'une régénération
-- **GIVEN** l'article a déjà un résumé
-- **WHEN** l'utilisateur choisit « Régénérer » et que le moteur échoue
-- **THEN** le message d'erreur s'affiche et le résumé précédent est conservé
+#### Scenario: Regeneration failure
+- **GIVEN** the article already has a summary
+- **WHEN** the user chooses "Regenerate" and the engine fails
+- **THEN** the error message is displayed and the previous summary is kept
 
-### Requirement: Conserver le résumé avec l'article
-Le système SHALL conserver le résumé d'un article (texte, date, moteur) avec l'article : revenir sur l'article ou relancer l'app MUST afficher le résumé sans solliciter le moteur. L'action « Régénérer » remplace le résumé conservé par un nouveau. Le résumé suit l'article : il reste avec un article gardé dans un cairn, et il est supprimé avec l'article quand celui-ci est purgé ou supprimé.
+### Requirement: Keep the summary with the article
+The system SHALL keep an article's summary (text, date, engine) with the article: returning to the article or relaunching the app MUST display the summary without calling the engine. The "Regenerate" action replaces the kept summary with a new one. The summary follows the article: it stays with an article kept in a cairn, and it is deleted with the article when the article is purged or deleted.
 
-#### Scenario: Revenir sur un article résumé
-- **GIVEN** l'article A a été résumé
-- **WHEN** l'utilisateur affiche un autre article, quitte et relance l'app, puis revient sur A
-- **THEN** le résumé de A s'affiche immédiatement, sans nouvel appel au moteur
+#### Scenario: Return to a summarized article
+- **GIVEN** article A has been summarized
+- **WHEN** the user displays another article, quits and relaunches the app, then returns to A
+- **THEN** the summary of A is displayed immediately, without a new call to the engine
 
-#### Scenario: Régénérer
-- **GIVEN** l'article affiché a un résumé
-- **WHEN** l'utilisateur choisit « Régénérer » et que le moteur répond
-- **THEN** le nouveau résumé, avec sa date et son moteur, remplace l'ancien
+#### Scenario: Regenerate
+- **GIVEN** the displayed article has a summary
+- **WHEN** the user chooses "Regenerate" and the engine responds
+- **THEN** the new summary, with its date and its engine, replaces the old one
 
-#### Scenario: Article gardé
-- **GIVEN** un article résumé est gardé dans un cairn
-- **WHEN** la purge supprime les articles non gardés de plus de 30 jours
-- **THEN** l'article et son résumé sont conservés
+#### Scenario: Kept article
+- **GIVEN** a summarized article is kept in a cairn
+- **WHEN** the purge deletes the unkept articles older than 30 days
+- **THEN** the article and its summary are kept
 
-### Requirement: Masquer et supprimer le résumé d'un article
-Le système SHALL permettre de masquer le résumé d'un article (l'encadré se réduit à sa ligne d'en-tête) et de l'afficher de nouveau ; ce choix MUST valoir pour les articles suivants jusqu'à ce que l'utilisateur affiche de nouveau le résumé. Le système SHALL aussi permettre de supprimer le résumé d'un article, sans confirmation : l'encadré disparaît et l'action « Résumer » est de nouveau proposée.
+### Requirement: Hide and delete an article's summary
+The system SHALL allow hiding an article's summary (the box shrinks to its header line) and showing it again; that choice MUST apply to the following articles until the user shows the summary again. The system SHALL also allow deleting an article's summary, without confirmation: the box disappears and the "Summarize" action is offered again.
 
-#### Scenario: Masquer
-- **GIVEN** l'article affiché a un résumé
-- **WHEN** l'utilisateur masque le résumé puis affiche un autre article résumé
-- **THEN** seuls l'en-tête de l'encadré et le contenu de l'article sont visibles
+#### Scenario: Hide
+- **GIVEN** the displayed article has a summary
+- **WHEN** the user hides the summary then displays another summarized article
+- **THEN** only the box header and the article content are visible
 
-#### Scenario: Supprimer
-- **WHEN** l'utilisateur supprime le résumé de l'article affiché
-- **THEN** l'encadré disparaît, le résumé n'est plus conservé et la barre d'outils propose « Résumer »
+#### Scenario: Delete
+- **WHEN** the user deletes the summary of the displayed article
+- **THEN** the box disappears, the summary is no longer kept and the toolbar offers "Summarize"
 
-### Requirement: Listes dans les résumés
-Le système SHALL afficher les éléments de liste Markdown (« * », « - », « + ») des résumés, d'articles comme quotidiens, sous forme de puces, avec un retrait par niveau d'imbrication.
+### Requirement: Lists in summaries
+The system SHALL display the Markdown list items ("*", "-", "+") of summaries, for articles and daily ones alike, as bullets, with an indent per nesting level.
 
-#### Scenario: Puces
-- **WHEN** un résumé contient des lignes commençant par « * »
-- **THEN** elles s'affichent comme une liste à puces, sans l'astérisque
+#### Scenario: Bullets
+- **WHEN** a summary contains lines starting with "*"
+- **THEN** they are displayed as a bulleted list, without the asterisk
