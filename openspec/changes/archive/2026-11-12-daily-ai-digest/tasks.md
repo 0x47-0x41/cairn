@@ -1,41 +1,41 @@
 # Tasks
 
-## 1. Modèle et logique dans CairnCore
+## 1. Model and logic in CairnCore
 
-- [x] 1.1 Ajouter le modèle `Digest` (`createdAt`, `text`, `items` JSON de `DigestItem` titre/source/lien, `engine`, valeurs par défaut) et l'enregistrer dans `CairnStore.container` ; vérifier avec un test qui insère et relit un `Digest` en mémoire (items décodés identiques)
-- [x] 1.2 Ajouter `Digest.isDue(now:time:lastAttempt:calendar:)` ; vérifier par des tests : avant l'heure → faux, après l'heure sans tentative → vrai, tentative déjà faite aujourd'hui (succès ou échec) → faux, trois jours manqués → vrai une seule fois, heure déplacée dans le passé → vrai
-- [x] 1.3 Ajouter `Library.digestArticles(context:now:)` (articles `publishedAt` dans les 24 h précédentes, du plus récent au plus ancien) ; vérifier par un test avec des articles à 1 h, 23 h et 25 h
-- [x] 1.4 Ajouter `Library.digestPrompt(for:)` (instructions en français, source + titre + extrait de `plainText` tronqué à ~200 caractères, budget total ~6 000 caractères, au-delà titres seuls puis omission) ; vérifier par des tests : un article court apparaît en entier, 500 articles restent sous le budget
-- [x] 1.5 Ajouter `Library.purgeDigests(context:olderThan:now:)` ; vérifier par un test : avec 7 jours, un résumé de 8 jours est supprimé et un de 6 jours reste
+- [x] 1.1 Add the `Digest` model (`createdAt`, `text`, `items` JSON of `DigestItem` title/source/link, `engine`, default values) and register it in `CairnStore.container`; verify with a test that inserts and re-reads a `Digest` in memory (decoded items identical)
+- [x] 1.2 Add `Digest.isDue(now:time:lastAttempt:calendar:)`; verify with tests: before the time → false, after the time with no attempt → true, attempt already made today (success or failure) → false, three days missed → true only once, time moved to the past → true
+- [x] 1.3 Add `Library.digestArticles(context:now:)` (articles with `publishedAt` in the previous 24 h, newest to oldest); verify with a test with articles at 1 h, 23 h and 25 h
+- [x] 1.4 Add `Library.digestPrompt(for:)` (instructions in French, source + title + excerpt of `plainText` truncated to ~200 characters, total budget ~6,000 characters, beyond that titles only then omission); verify with tests: a short article appears in full, 500 articles stay under the budget
+- [x] 1.5 Add `Library.purgeDigests(context:olderThan:now:)`; verify with a test: with 7 days, an 8-day-old digest is deleted and a 6-day-old one stays
 
-## 2. Moteurs d'IA
+## 2. AI engines
 
-- [x] 2.1 Ajouter le protocole `Summarizer` et `OllamaSummarizer(baseURL:model:session:)` (`POST /api/generate`, `stream: false`, timeout 300 s, erreurs « serveur Ollama injoignable » et « modèle introuvable » via `CairnError`) ; vérifier par des tests avec `StubProtocol` : réponse lue, corps envoyé correct, 404 → modèle introuvable, connexion refusée → injoignable
-- [x] 2.2 Ajouter `AppleSummarizer` (`FoundationModels` : contrôle de `SystemLanguageModel.default.availability` avec un message français par raison, puis `LanguageModelSession.respond`) ; vérifier que `swift build` passe et que la traduction des raisons d'indisponibilité est couverte par un test
-- [x] 2.3 Vérifier que l'app sandboxée joint `http://localhost:11434` ; si ATS bloque, ajouter `NSAllowsLocalNetworking` dans `project.yml` (propriétés Info.plist) puis régénérer le projet ; vérifier par un résumé Ollama réel lancé depuis l'app
+- [x] 2.1 Add the `Summarizer` protocol and `OllamaSummarizer(baseURL:model:session:)` (`POST /api/generate`, `stream: false`, 300 s timeout, errors "Ollama server unreachable" and "model not found" via `CairnError`); verify with `StubProtocol` tests: response read, request body correct, 404 → model not found, connection refused → unreachable
+- [x] 2.2 Add `AppleSummarizer` (`FoundationModels`: check `SystemLanguageModel.default.availability` with a French message per reason, then `LanguageModelSession.respond`); verify that `swift build` passes and that the translation of the unavailability reasons is covered by a test
+- [x] 2.3 Verify that the sandboxed app reaches `http://localhost:11434`; if ATS blocks it, add `NSAllowsLocalNetworking` in `project.yml` (Info.plist properties) then regenerate the project; verify with a real Ollama digest launched from the app
 
-## 3. Planification dans l'app
+## 3. Scheduling in the app
 
-- [x] 3.1 Ajouter dans `AppState` `isDigesting` et `makeDigest()` (enregistre `digestLastAttempt`, rafraîchit, sélectionne, s'arrête sans articles, choisit le moteur selon les réglages, insère le `Digest`, purge, enregistre ; erreur → `message`) ; vérifier en lançant l'app : un résumé apparaît, et avec Ollama arrêté l'alerte « serveur Ollama injoignable » s'affiche sans résumé enregistré
-- [x] 3.2 Appeler `purgeDigests` dans `launch()` et démarrer après le premier rafraîchissement la boucle qui vérifie `isDue` chaque minute ; vérifier en lançant l'app après l'heure réglée (rattrapage) puis en réglant l'heure une minute plus tard (déclenchement app ouverte)
-- [x] 3.3 Ajouter la commande « Générer le résumé maintenant » au menu, grisée pendant `isDigesting` ; vérifier qu'elle produit un résumé même après une tentative du jour
+- [x] 3.1 Add `isDigesting` and `makeDigest()` to `AppState` (records `digestLastAttempt`, refreshes, selects, stops when there are no articles, picks the engine from the settings, inserts the `Digest`, purges, saves; error → `message`); verify by launching the app: a digest appears, and with Ollama stopped the "Ollama server unreachable" alert is shown with no digest saved
+- [x] 3.2 Call `purgeDigests` in `launch()` and, after the first refresh, start the loop that checks `isDue` every minute; verify by launching the app after the set time (catch-up) then by setting the time one minute later (trigger while the app is open)
+- [x] 3.3 Add the "Generate Digest Now" command to the menu, disabled during `isDigesting`; verify that it produces a digest even after an attempt today
 
 ## 4. Interface
 
-- [x] 4.1 Ajouter la scène `Settings` avec `SettingsView` (heure, moteur, adresse et modèle Ollama désactivés hors Ollama, durée 1…90 jours) sur `@AppStorage` avec les valeurs par défaut du design ; vérifier à l'écran via ⌘, que les réglages persistent après relance
-- [x] 4.2 Ajouter `SidebarItem.digests` (« Résumés »), la liste des résumés (date + heure, plus récent en tête) et `DigestView` (Markdown puis liens vers les articles ; état vide avec l'heure du prochain résumé) ; vérifier à l'écran qu'un lien ouvre l'article dans le navigateur et que la sélection mémorisée tolère la nouvelle entrée
-- [x] 4.4 Permettre de supprimer un résumé (bouton corbeille au-dessus du volet de lecture, comme les actions d'un article, menu contextuel « Supprimer le résumé… » et touche Supprimer dans la liste, avec confirmation) ; vérifier dans l'app qu'après confirmation le résumé disparaît et que le suivant s'affiche, et qu'une annulation le garde
-- [x] 4.5 Ajouter `OllamaSummarizer.installedModels()` (`GET /api/tags`, mêmes erreurs que la génération) et remplacer le champ modèle des Réglages par une liste de ces modèles (actualisable, modèle actuel gardé et marqué « non installé » s'il manque, message si serveur injoignable) ; vérifier par un test `StubProtocol` et dans l'app que la liste montre les modèles de `ollama list`
-- [x] 4.6 Présenter la conservation comme l'heure (libellé, champ numérique + flèches, « jours »), bornée à 1…90 ; vérifier dans l'app qu'une saisie de 30 est gardée et que 200 devient 90
-- [x] 4.7 Ajouter un bouton « Générer un résumé » à droite de la colonne de la liste des résumés, comme les boutons de la liste des articles, grisé pendant un résumé ; vérifier dans l'app qu'il produit un résumé en tête de liste et se grise pendant la génération
-- [x] 4.8 Ajouter `Library.search(_:in: [Digest])` et le champ de recherche de la liste des résumés (même emplacement et ⌘F que les articles, vidé au changement d'entrée) et le surlignage (extrait surligné sous chaque ligne via `Library.snippet(for:in: Digest)`, terme surligné dans le résumé affiché) ; vérifier par des tests et dans l'app qu'une recherche filtre la liste et surligne le terme
-- [x] 4.3 Mettre à jour le README (résumé quotidien, moteurs, réglages) ; vérifier que la section décrit les valeurs par défaut réelles
+- [x] 4.1 Add the `Settings` scene with `SettingsView` (time, engine, Ollama address and model disabled outside Ollama, retention 1…90 days) on `@AppStorage` with the design's default values; verify on screen via ⌘, that the settings persist after a relaunch
+- [x] 4.2 Add `SidebarItem.digests` ("Daily digests"), the digest list (date + time, newest first) and `DigestView` (Markdown then links to the articles; empty state with the time of the next digest); verify on screen that a link opens the article in the browser and that the remembered selection tolerates the new entry
+- [x] 4.4 Allow deleting a digest (trash button above the reading pane, like an article's actions, "Delete digest…" context menu and the Delete key in the list, with confirmation); verify in the app that after confirmation the digest disappears and the next one is shown, and that cancelling keeps it
+- [x] 4.5 Add `OllamaSummarizer.installedModels()` (`GET /api/tags`, same errors as generation) and replace the Settings model field with a list of these models (refreshable, current model kept and marked "not installed" if missing, message if the server is unreachable); verify with a `StubProtocol` test and in the app that the list shows the models from `ollama list`
+- [x] 4.6 Present retention like the time (label, numeric field + arrows, "days"), bounded to 1…90; verify in the app that an entry of 30 is kept and that 200 becomes 90
+- [x] 4.7 Add a "Generate a digest" button on the right of the digest list column, like the article list buttons, disabled during a digest; verify in the app that it produces a digest at the top of the list and is disabled during generation
+- [x] 4.8 Add `Library.search(_:in: [Digest])` and the search field of the digest list (same location and ⌘F as articles, cleared when the entry changes) and the highlighting (excerpt highlighted under each row via `Library.snippet(for:in: Digest)`, term highlighted in the displayed digest); verify with tests and in the app that a search filters the list and highlights the term
+- [x] 4.3 Update the README (daily digest, engines, settings); verify that the section describes the actual default values
 
-## 5. Intégration
+## 5. Integration
 
-- [x] 5.1 Lancer `swift test` dans `CairnCore` et la compilation de l'app ; vérifier que tout passe
-- [x] 5.2 Parcourir les scénarios de `specs/daily-digest/spec.md` dans l'app (Apple puis Ollama) ; vérifier que chacun se comporte comme décrit
+- [x] 5.1 Run `swift test` in `CairnCore` and the app build; verify that everything passes
+- [x] 5.2 Walk through the scenarios of `specs/daily-digest/spec.md` in the app (Apple then Ollama); verify that each behaves as described
 
 ## Workflow follow-up
 
-- Archiver le change une fois validé (`/opsx:archive`).
+- Archive the change once validated (`/opsx:archive`).

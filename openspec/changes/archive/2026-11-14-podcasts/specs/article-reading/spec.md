@@ -1,13 +1,13 @@
 ## ADDED Requirements
 
-### Requirement: Écouter un épisode de podcast
-Le système SHALL retenir, à l'import, le fichier audio joint à un article (enclosure RSS, lien Atom « enclosure », pièce jointe JSON Feed) et afficher sous l'en-tête de cet article le lecteur audio du système. La lecture MUST s'arrêter quand l'utilisateur change d'article. Un article sans audio MUST NOT afficher de lecteur.
+### Requirement: Listen to a podcast episode
+The system SHALL keep, at import, the audio file attached to an article (RSS enclosure, Atom "enclosure" link, JSON Feed attachment) and display the system audio player under that article's header. Playback MUST stop when the user changes article. An article without audio MUST NOT display a player.
 
-#### Scenario: Épisode avec audio
-- **GIVEN** un flux dont un article joint `episode.mp3` de type `audio/mpeg`
-- **WHEN** l'utilisateur ouvre cet article
-- **THEN** un lecteur permet d'écouter `episode.mp3`
+#### Scenario: Episode with audio
+- **GIVEN** a feed with an article attaching `episode.mp3` of type `audio/mpeg`
+- **WHEN** the user opens that article
+- **THEN** a player allows listening to `episode.mp3`
 
-#### Scenario: Article sans audio
-- **WHEN** l'utilisateur ouvre un article sans fichier audio joint
-- **THEN** aucun lecteur n'est affiché
+#### Scenario: Article without audio
+- **WHEN** the user opens an article without an attached audio file
+- **THEN** no player is displayed

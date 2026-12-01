@@ -2,27 +2,27 @@
 
 ## Why
 
-Le cairn est unique : la veille professionnelle et les lectures personnelles s'y mélangent, et les tags ne suffisent pas à séparer des collections qu'on veut consulter isolément. Plusieurs cairns nommés permettent de tenir des collections distinctes, chacune avec ses articles et ses tags.
+The cairn is unique: professional monitoring and personal reading get mixed in it, and tags are not enough to separate collections that you want to browse in isolation. Several named cairns make it possible to keep distinct collections, each with its own articles and tags.
 
 ## What Changes
 
-- L'utilisateur peut créer plusieurs cairns nommés (« Pro », « Perso »…), les renommer et les supprimer. Le cairn actuel devient un cairn nommé « Cairn » qui garde tous les articles déjà gardés.
-- Un article gardé est dans un seul cairn. Le bouton « Garder » ouvre un menu des cairns (avec un seul cairn, le clic garde directement, comme aujourd'hui) ; le clic droit propose « Garder dans ».
-- Un article gardé peut passer d'un cairn à un autre sans perdre sa note ni ses tags (même menu, cairn actuel coché).
-- Dans la barre latérale, une section « Cairns » liste chaque cairn, avec sous lui les tags de ses propres articles ; le « + » de la section crée un cairn. Chaque cairn et chaque tag d'un cairn a sa vue, avec recherche, filtre et sélection mémorisée.
-- Supprimer un cairn retire ses articles du cairn (note et tags perdus), après une confirmation indiquant leur nombre. Le dernier cairn ne peut pas être supprimé.
-- Les tags restent partagés : un même tag peut servir dans plusieurs cairns et les suggestions viennent de tous les cairns.
+- The user can create several named cairns ("Pro", "Perso"…), rename and delete them. The current cairn becomes a cairn named "Cairn" that keeps all already kept articles.
+- A kept article is in a single cairn. The "Keep" button opens a menu of cairns (with a single cairn, the click keeps directly, as today); right-click offers "Keep in cairn".
+- A kept article can move from one cairn to another without losing its note or tags (same menu, current cairn checked).
+- In the sidebar, a "Cairns" section lists each cairn, with under it the tags of its own articles; the section's "+" creates a cairn. Each cairn and each tag of a cairn has its own view, with search, filter and remembered selection.
+- Deleting a cairn removes its articles from the cairn (note and tags lost), after a confirmation stating their number. The last cairn cannot be deleted.
+- Tags remain shared: the same tag can be used in several cairns and suggestions come from all cairns.
 
 ## Capabilities
 
 ### New Capabilities
-<!-- Aucune. -->
+<!-- None. -->
 
 ### Modified Capabilities
-- `cairn` : plusieurs cairns (création, renommage, suppression), choix du cairn en gardant un article, déplacement entre cairns, vue et tags par cairn.
+- `cairn`: several cairns (creation, renaming, deletion), choice of the cairn when keeping an article, move between cairns, view and tags per cairn.
 
 ## Impact
 
-- **Données** : nouveau modèle `Cairn` (SwiftData, compatible CloudKit) et relation optionnelle `Article.cairn`. Au lancement, s'il n'existe aucun cairn, un cairn « Cairn » est créé ; tout article gardé sans cairn y est rangé (articles existants, ou venus d'un appareil pas encore à jour).
-- **Code** : `CairnCore` (`Models`, `Library` : garder dans un cairn, déplacer, opérations sur les cairns, rattrapage au lancement, tests) ; `App/SidebarView.swift` (section Cairns) ; `App/ContentView.swift` (`SidebarItem` par cairn et par tag d'un cairn, liste, titre, mémoire) ; `App/ArticleDetailView.swift` (`KeepButton` en menu) ; `App/AppState.swift` (rattrapage au lancement).
-- **Dépendances** : aucune nouvelle.
+- **Data**: new `Cairn` model (SwiftData, CloudKit-compatible) and optional relationship `Article.cairn`. At launch, if no cairn exists, a "Cairn" cairn is created; any kept article without a cairn is put in it (existing articles, or coming from a device not yet up to date).
+- **Code**: `CairnCore` (`Models`, `Library`: keep in a cairn, move, operations on cairns, catch-up at launch, tests); `App/SidebarView.swift` (Cairns section); `App/ContentView.swift` (`SidebarItem` per cairn and per tag of a cairn, list, title, memory); `App/ArticleDetailView.swift` (`KeepButton` as a menu); `App/AppState.swift` (catch-up at launch).
+- **Dependencies**: no new ones.

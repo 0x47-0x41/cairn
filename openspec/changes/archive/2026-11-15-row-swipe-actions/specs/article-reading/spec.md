@@ -1,35 +1,36 @@
 ## ADDED Requirements
 
-### Requirement: Marquer lu par balayage
-Le système SHALL proposer, en balayant vers la droite une ligne de la liste d'articles, « Marquer comme lu » pour un article non lu et « Marquer comme non lu » pour un article lu. L'action MUST porter sur l'article de la ligne seul et MUST NOT changer la sélection.
+### Requirement: Mark read by swiping
+The system SHALL offer, when swiping right on a row of the article list, "Mark as read" for an unread article and "Mark as unread" for a read article. The action MUST apply to the row's article alone and MUST NOT change the selection.
 
-#### Scenario: Marquer lu
-- **GIVEN** un article non lu n'est pas sélectionné
-- **WHEN** l'utilisateur balaie sa ligne vers la droite et choisit « Marquer comme lu »
-- **THEN** l'article est lu, le compteur de non lus de son abonnement diminue et la sélection est inchangée
+#### Scenario: Mark read
+- **GIVEN** an unread article is not selected
+- **WHEN** the user swipes its row to the right and chooses "Mark as read"
+- **THEN** the article is read, its subscription's unread counter decreases and the selection is unchanged
 
-#### Scenario: Marquer non lu
-- **WHEN** l'utilisateur balaie vers la droite la ligne d'un article lu et choisit « Marquer comme non lu »
-- **THEN** l'article redevient non lu
+#### Scenario: Mark unread
+- **WHEN** the user swipes to the right the row of a read article and chooses "Mark as unread"
+- **THEN** the article becomes unread again
 
-### Requirement: Mettre de côté par balayage
-Le système SHALL proposer, en balayant vers la gauche une ligne de la liste d'articles, « Lire plus tard » (« Retirer de Lire plus tard » pour un article dans la file) et « Retirer du cairn » pour un article gardé. « Garder dans le cairn » MUST être proposé pour un article non gardé seulement s'il n'existe qu'un cairn. Retirer un article qui a des notes ou des tags MUST demander confirmation, comme ailleurs. L'action MUST NOT changer la sélection ni marquer l'article lu.
+### Requirement: Set aside by swiping
+The system SHALL offer, when swiping left on a row of the article list, "Read later" ("Remove from Read later" for an article in the queue) and "Remove from cairn" for a kept article. "Keep in cairn" MUST be offered for an unkept article only if there is only one cairn. Removing an article that has notes or tags MUST ask for confirmation, as elsewhere. The action MUST NOT change the selection or mark the article read.
 
-#### Scenario: Lire plus tard
-- **WHEN** l'utilisateur balaie vers la gauche la ligne d'un article hors de la file et choisit « Lire plus tard »
-- **THEN** l'article entre dans la file « Lire plus tard », non lu
+#### Scenario: Read later
+- **WHEN** the user swipes to the left the row of an article outside the queue and chooses "Read later"
+- **THEN** the article enters the "Read later" queue, unread
 
-#### Scenario: Garder avec un seul cairn
-- **GIVEN** il n'existe qu'un cairn et l'article n'est pas gardé
-- **WHEN** l'utilisateur balaie sa ligne vers la gauche et choisit « Garder dans le cairn »
-- **THEN** l'article est gardé dans ce cairn
+#### Scenario: Keep with a single cairn
+- **GIVEN** there is only one cairn and the article is not kept
+- **WHEN** the user swipes its row to the left and chooses "Keep in cairn"
+- **THEN** the article is kept in that cairn
 
-#### Scenario: Plusieurs cairns
-- **GIVEN** il existe les cairns « Perso » et « Pro » et l'article n'est pas gardé
-- **WHEN** l'utilisateur balaie sa ligne vers la gauche
-- **THEN** seule l'action « Lire plus tard » est proposée
+#### Scenario: Several cairns
+- **GIVEN** the cairns "Personal" and "Work" exist and the article is not kept
+- **WHEN** the user swipes its row to the left
+- **THEN** only the "Read later" action is offered
 
-#### Scenario: Retirer un article annoté
-- **GIVEN** un article gardé a une note
-- **WHEN** l'utilisateur balaie sa ligne vers la gauche et choisit « Retirer du cairn »
-- **THEN** une confirmation annonce que ses notes et ses tags seront perdus, et l'article n'est retiré qu'après confirmation
+#### Scenario: Remove an annotated article
+- **GIVEN** a kept article has a note
+- **WHEN** the user swipes its row to the left and chooses "Remove from cairn"
+- **THEN** a confirmation announces that its notes and tags will be lost, and the article is removed only after confirmation
+

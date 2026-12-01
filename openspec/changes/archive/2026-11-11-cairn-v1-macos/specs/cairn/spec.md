@@ -2,68 +2,68 @@
 
 ## Purpose
 
-Le cairn conserve durablement les articles que l'utilisateur juge dignes d'être retenus, avec ses propres notes et tags, et permet de les retrouver par recherche.
+The cairn durably keeps the articles the user deems worth remembering, with their own notes and tags, and lets them be found again through search.
 
 ## ADDED Requirements
 
-### Requirement: Garder un article
-Le système SHALL permettre de garder un article et de ne plus le garder. Un article gardé MUST rester disponible même si son abonnement est supprimé ou s'il disparaît du flux.
+### Requirement: Keep an article
+The system SHALL allow keeping an article and no longer keeping it. A kept article MUST remain available even if its subscription is deleted or if it disappears from the feed.
 
-#### Scenario: Garder un article
-- **WHEN** l'utilisateur garde un article
-- **THEN** l'article apparaît dans la vue Cairn
+#### Scenario: Keeping an article
+- **WHEN** the user keeps an article
+- **THEN** the article appears in the Cairn view
 
-#### Scenario: Ne plus garder
-- **WHEN** l'utilisateur retire un article du cairn
-- **THEN** l'article disparaît de la vue Cairn et redevient soumis à la purge
+#### Scenario: No longer keeping
+- **WHEN** the user removes an article from the cairn
+- **THEN** the article disappears from the Cairn view and is subject to the purge again
 
-### Requirement: Supprimer un article orphelin
-Le système SHALL permettre de supprimer manuellement, après confirmation, un article dont l'abonnement a été supprimé, qu'il soit gardé ou non. Un article d'un abonnement suivi MUST NOT être supprimable manuellement, car le prochain rafraîchissement le recréerait.
+### Requirement: Delete an orphan article
+The system SHALL allow manually deleting, after confirmation, an article whose subscription has been deleted, whether it is kept or not. An article from a followed subscription MUST NOT be manually deletable, since the next refresh would recreate it.
 
-#### Scenario: Suppression d'un article orphelin
-- **WHEN** l'utilisateur supprime un article dont l'abonnement a été supprimé et confirme
-- **THEN** l'article disparaît définitivement, avec sa note et ses tags
+#### Scenario: Deleting an orphan article
+- **WHEN** the user deletes an article whose subscription has been deleted and confirms
+- **THEN** the article disappears permanently, along with its note and tags
 
-#### Scenario: Article d'un abonnement suivi
-- **WHEN** l'utilisateur affiche le menu contextuel d'un article d'un abonnement suivi
-- **THEN** aucune action de suppression n'est proposée
+#### Scenario: Article from a followed subscription
+- **WHEN** the user opens the context menu of an article from a followed subscription
+- **THEN** no delete action is offered
 
-### Requirement: Vue Cairn
-Le système SHALL proposer une vue Cairn listant tous les articles gardés, du plus récemment gardé au plus ancien.
+### Requirement: Cairn view
+The system SHALL offer a Cairn view listing all kept articles, from most recently kept to oldest.
 
-#### Scenario: Consultation du cairn
-- **WHEN** l'utilisateur ouvre la vue Cairn
-- **THEN** les articles gardés sont listés du plus récemment gardé au plus ancien
+#### Scenario: Browsing the cairn
+- **WHEN** the user opens the Cairn view
+- **THEN** the kept articles are listed from most recently kept to oldest
 
-### Requirement: Note personnelle
-Le système SHALL permettre d'écrire et modifier une note texte libre sur un article gardé. La note MUST être enregistrée sans action explicite de sauvegarde.
+### Requirement: Personal note
+The system SHALL allow writing and editing a free-text note on a kept article. The note MUST be saved without any explicit save action.
 
-#### Scenario: Saisie d'une note
-- **WHEN** l'utilisateur écrit une note sur un article gardé puis relance l'application
-- **THEN** la note est toujours présente
+#### Scenario: Entering a note
+- **WHEN** the user writes a note on a kept article then relaunches the application
+- **THEN** the note is still there
 
-#### Scenario: Retrait d'un article annoté
-- **WHEN** l'utilisateur retire du cairn un article qui a une note
-- **THEN** une confirmation lui est demandée avant de perdre la note
+#### Scenario: Removing an annotated article
+- **WHEN** the user removes from the cairn an article that has a note
+- **THEN** a confirmation is requested before losing the note
 
 ### Requirement: Tags
-Le système SHALL permettre d'ajouter et retirer des tags sur un article gardé, en réutilisant les tags existants. Les tags MUST être insensibles à la casse (« Swift » et « swift » sont le même tag).
+The system SHALL allow adding and removing tags on a kept article, reusing existing tags. Tags MUST be case-insensitive ("Swift" and "swift" are the same tag).
 
-#### Scenario: Ajout d'un tag existant
-- **WHEN** l'utilisateur tape le début d'un tag déjà utilisé
-- **THEN** le tag existant est proposé
+#### Scenario: Adding an existing tag
+- **WHEN** the user types the beginning of an already used tag
+- **THEN** the existing tag is suggested
 
-#### Scenario: Filtrer par tag
-- **WHEN** l'utilisateur sélectionne un tag dans la vue Cairn
-- **THEN** seuls les articles gardés portant ce tag sont affichés
+#### Scenario: Filter by tag
+- **WHEN** the user selects a tag in the Cairn view
+- **THEN** only the kept articles carrying that tag are displayed
 
-### Requirement: Recherche dans le cairn
-Le système SHALL permettre de rechercher parmi les articles gardés un texte présent dans le titre, le contenu, la note ou les tags, sans tenir compte de la casse ni des accents.
+### Requirement: Search in the cairn
+The system SHALL allow searching among kept articles for text present in the title, content, note or tags, regardless of case and accents.
 
-#### Scenario: Recherche dans une note
-- **WHEN** l'utilisateur recherche un mot qui n'apparaît que dans la note d'un article gardé
-- **THEN** cet article figure dans les résultats
+#### Scenario: Search in a note
+- **WHEN** the user searches for a word that only appears in the note of a kept article
+- **THEN** that article is in the results
 
-#### Scenario: Recherche sans accent
-- **WHEN** l'utilisateur recherche « deploiement » et qu'un article gardé contient « Déploiement »
-- **THEN** cet article figure dans les résultats
+#### Scenario: Search without accents
+- **WHEN** the user searches for "deploiement" and a kept article contains "Déploiement"
+- **THEN** that article is in the results

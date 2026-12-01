@@ -2,33 +2,33 @@
 
 ## ADDED Requirements
 
-### Requirement: Rechercher dans la liste courante
-Le système SHALL proposer un champ de recherche dans toutes les vues de la barre latérale (« Tous les articles », chaque abonnement, Cairn et chaque tag). Il MUST limiter la liste aux articles dont le titre, le contenu, la note ou un tag contient le texte recherché, sans tenir compte de la casse ni des accents. Le raccourci ⌘F MUST placer le curseur dans ce champ.
+### Requirement: Search the current list
+The system SHALL offer a search field in all sidebar views ("All articles", each subscription, Cairn and each tag). It MUST limit the list to the articles whose title, content, note or a tag contains the searched text, ignoring case and accents. The ⌘F shortcut MUST put the cursor in this field.
 
-#### Scenario: Recherche dans « Tous les articles »
-- **WHEN** l'utilisateur recherche un mot présent dans le titre d'un article non gardé de « Tous les articles »
-- **THEN** cet article figure dans les résultats, et les articles qui ne contiennent pas ce mot n'y figurent pas
+#### Scenario: Search in "All articles"
+- **WHEN** the user searches for a word present in the title of an unkept article of "All articles"
+- **THEN** that article appears in the results, and the articles that do not contain this word do not
 
-#### Scenario: Recherche dans un abonnement
-- **WHEN** l'utilisateur recherche un mot dans la vue d'un abonnement
-- **THEN** seuls les articles de cet abonnement qui contiennent ce mot sont listés
+#### Scenario: Search in a subscription
+- **WHEN** the user searches for a word in a subscription's view
+- **THEN** only the articles of that subscription that contain this word are listed
 
-#### Scenario: Recherche dans une note
-- **WHEN** l'utilisateur recherche un mot qui n'apparaît que dans la note d'un article gardé
-- **THEN** cet article figure dans les résultats
+#### Scenario: Search in a note
+- **WHEN** the user searches for a word that only appears in the note of a kept article
+- **THEN** that article appears in the results
 
-#### Scenario: Recherche sans accent
-- **WHEN** l'utilisateur recherche « deploiement » et qu'un article de la liste contient « Déploiement »
-- **THEN** cet article figure dans les résultats
+#### Scenario: Accent-free search
+- **WHEN** the user searches for "deploiement" and an article in the list contains "Déploiement"
+- **THEN** that article appears in the results
 
-#### Scenario: Recherche et filtre « Non lus »
-- **WHEN** le filtre « Non lus » est actif et que l'utilisateur recherche un mot
-- **THEN** seuls les articles non lus qui contiennent ce mot sont listés
+#### Scenario: Search and "Unread" filter
+- **WHEN** the "Unread" filter is active and the user searches for a word
+- **THEN** only the unread articles that contain this word are listed
 
-#### Scenario: Raccourci ⌘F
-- **WHEN** l'utilisateur appuie sur ⌘F, quelle que soit la vue affichée
-- **THEN** le curseur est placé dans le champ de recherche de cette vue, sans changer de vue
+#### Scenario: ⌘F shortcut
+- **WHEN** the user presses ⌘F, whatever the displayed view
+- **THEN** the cursor is placed in that view's search field, without changing view
 
-#### Scenario: Changement d'entrée
-- **WHEN** l'utilisateur change d'entrée dans la barre latérale après une recherche
-- **THEN** le champ de recherche est vide et la nouvelle liste est complète
+#### Scenario: Entry change
+- **WHEN** the user changes entry in the sidebar after a search
+- **THEN** the search field is empty and the new list is complete

@@ -2,24 +2,24 @@
 
 ## Why
 
-Les sites et les navigateurs proposent des liens `feed:` (« S'abonner »). Aujourd'hui ils n'ouvrent rien dans Cairn : il faut copier l'adresse et la coller dans « Ajouter un abonnement ».
+Sites and browsers offer `feed:` links ("Subscribe"). Today they open nothing in Cairn: you have to copy the address and paste it into "Add Subscription".
 
 ## What Changes
 
-- Cairn se déclare comme application du schéma `feed:`.
-- Ouvrir un lien `feed:https://…` ou `feed://…` amène Cairn au premier plan avec « Ajouter un abonnement » pré-rempli de l'adresse ; l'utilisateur confirme, et la découverte de flux habituelle s'applique.
-- Pas d'extension Safari.
+- Cairn declares itself as an application for the `feed:` scheme.
+- Opening a `feed:https://…` or `feed://…` link brings Cairn to the foreground with "Add Subscription" pre-filled with the address; the user confirms, and the usual feed discovery applies.
+- No Safari extension.
 
 ## Capabilities
 
 ### New Capabilities
 
-Aucune.
+None.
 
 ### Modified Capabilities
 
-- `feed-subscriptions` : s'abonner depuis un lien `feed:`.
+- `feed-subscriptions`: subscribing from a `feed:` link.
 
 ## Impact
 
-- `project.yml` (`CFBundleURLTypes`), `CairnCore` (`Library.address(fromFeedLink:)`, testé), `App/ContentView.swift` (`onOpenURL`).
+- `project.yml` (`CFBundleURLTypes`), `CairnCore` (`Library.address(fromFeedLink:)`, tested), `App/ContentView.swift` (`onOpenURL`).

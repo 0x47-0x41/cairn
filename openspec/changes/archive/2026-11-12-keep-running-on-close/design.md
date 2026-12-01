@@ -2,23 +2,23 @@
 
 ## Context
 
-L'app déclare une seule scène `Window("Cairn", id: "main")` (plus `Settings`). Avec une scène `Window` unique, SwiftUI termine l'application à la fermeture de cette fenêtre. Le démarrage est lancé par `.task { await state.launch() }` sur le contenu de la fenêtre : il se rejoue à chaque apparition de la fenêtre, et `launch()` démarre une tâche non structurée qui vérifie le résumé quotidien chaque minute.
+The app declares a single scene `Window("Cairn", id: "main")` (plus `Settings`). With a single `Window` scene, SwiftUI terminates the application when this window is closed. Startup is launched by `.task { await state.launch() }` on the window's content: it replays each time the window appears, and `launch()` starts an unstructured task that checks the daily digest every minute.
 
 ## Goals / Non-Goals
 
 **Goals:**
-- Garder l'app active sans fenêtre, sans changer la structure des scènes.
-- Garantir une seule boucle de résumé quotidien par lancement.
+- Keep the app active without a window, without changing the scene structure.
+- Guarantee a single daily digest loop per launch.
 
 **Non-Goals:**
-- Plusieurs fenêtres principales, icône dans la barre des menus.
+- Several main windows, menu bar icon.
 
 ## Decisions
 
-- **Délégué d'application** (`@NSApplicationDelegateAdaptor`) qui renvoie `false` à `applicationShouldTerminateAfterLastWindowClosed`. C'est le mécanisme AppKit standard. Alternative écartée : passer à `WindowGroup`, qui ne quitte pas à la fermeture mais autorise plusieurs fenêtres principales (⌘N) partageant le même état, hors besoin. La réouverture par le Dock reste gérée par SwiftUI pour la scène `Window`.
-- **Garde `launched` dans `AppState.launch()`** plutôt que de déplacer l'appel hors de la fenêtre. `AppState` vit aussi longtemps que l'app, donc un booléen suffit. Alternative écartée : lancer `launch()` depuis le délégué (`applicationDidFinishLaunching`), qui demande de faire passer l'état au délégué, pour le même résultat.
+- **Application delegate** (`@NSApplicationDelegateAdaptor`) that returns `false` from `applicationShouldTerminateAfterLastWindowClosed`. This is the standard AppKit mechanism. Alternative rejected: switching to `WindowGroup`, which does not quit on close but allows several main windows (⌘N) sharing the same state, which is not needed. Reopening through the Dock remains handled by SwiftUI for the `Window` scene.
+- **`launched` guard in `AppState.launch()`** rather than moving the call out of the window. `AppState` lives as long as the app, so a boolean is enough. Alternative rejected: launching `launch()` from the delegate (`applicationDidFinishLaunching`), which requires passing the state to the delegate, for the same result.
 
 ## Risks / Trade-offs
 
-- [Rouvrir la fenêtre n'actualise plus les flux] → l'actualisation manuelle (⌘R) reste disponible ; acceptable car le résumé quotidien actualise lui-même avant de résumer.
-- [Le délégué SwiftUI pourrait ne pas rouvrir la fenêtre sur clic Dock] → vérifié manuellement (relance de l'app : la fenêtre réapparaît).
+- [Reopening the window no longer refreshes the feeds] → manual refresh (⌘R) remains available; acceptable because the daily digest refreshes by itself before summarizing.
+- [The SwiftUI delegate might not reopen the window on a Dock click] → verified manually (relaunching the app: the window reappears).

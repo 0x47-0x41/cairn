@@ -2,32 +2,32 @@
 
 ## Why
 
-Cairn se concentre sur l'app Mac. L'app iPhone/iPad demande un compte Apple Developer payant pour être utilisable au quotidien (avec un Apple ID gratuit, l'app installée expire au bout de 7 jours), et chaque fonction doit aujourd'hui être pensée, codée et vérifiée pour deux plateformes. Retirer iOS allège le code et la maintenance.
+Cairn is focusing on the Mac app. The iPhone/iPad app requires a paid Apple Developer account to be usable day to day (with a free Apple ID, the installed app expires after 7 days), and every feature currently has to be designed, coded and verified for two platforms. Removing iOS lightens the code and the maintenance.
 
 ## What Changes
 
-- **BREAKING** Suppression de l'app iPhone/iPad : la cible Xcode `Cairn iOS` disparaît de `project.yml`, avec `iOS/Info.plist` et la configuration de signature iOS (`Config/Signing.xcconfig`, l'entrée `Config/Local.xcconfig` du `.gitignore`).
-- Suppression du code propre à iOS dans `App/` : branches `#if os(iOS)` / `#else` (UIKit, `horizontalSizeClass`, navigation empilée, popover de partage iPad, tirer pour rafraîchir, cycle de vie `scenePhase`), et `App/BackgroundRefresh.swift` (tâches d'arrière-plan iOS). Les gardes `#if os(macOS)` deviennent inutiles et sont retirées : le code Mac reste tel quel.
-- Les fonctions livrées depuis (partage, découverte de flux, article complet, résumé quotidien en arrière-plan quand la fenêtre est fermée) restent inchangées sur Mac.
-- README : retrait des prérequis, commandes, instructions d'installation et remarques iPhone/iPad.
-- Specs : retrait de la capacité `ios-app` ; `article-reading` ne mentionne plus l'iPhone ni l'iPad.
+- **BREAKING** Removal of the iPhone/iPad app: the `Cairn iOS` Xcode target disappears from `project.yml`, along with `iOS/Info.plist` and the iOS signing configuration (`Config/Signing.xcconfig`, the `Config/Local.xcconfig` entry in `.gitignore`).
+- Removal of the iOS-specific code in `App/`: `#if os(iOS)` / `#else` branches (UIKit, `horizontalSizeClass`, stacked navigation, iPad sharing popover, pull to refresh, `scenePhase` lifecycle), and `App/BackgroundRefresh.swift` (iOS background tasks). The `#if os(macOS)` guards become useless and are removed: the Mac code stays as is.
+- The features delivered since (sharing, feed discovery, full article, daily digest in the background when the window is closed) remain unchanged on Mac.
+- README: removal of the prerequisites, commands, installation instructions and notes about iPhone/iPad.
+- Specs: removal of the `ios-app` capability; `article-reading` no longer mentions iPhone or iPad.
 
-Hors périmètre : réécrire l'historique (`CHANGELOG.md`, changements archivés), toute évolution fonctionnelle de l'app Mac.
+Out of scope: rewriting the history (`CHANGELOG.md`, archived changes), any functional evolution of the Mac app.
 
 ## Capabilities
 
 ### New Capabilities
 
-Aucune.
+None.
 
 ### Modified Capabilities
 
-- `ios-app`: toutes ses exigences sont retirées (plus d'app iPhone/iPad).
-- `article-reading`: l'exigence « Titre et actions d'une sélection » ne vise plus que le Mac.
+- `ios-app`: all its requirements are removed (no more iPhone/iPad app).
+- `article-reading`: the "Title and actions of a selection" requirement now only targets the Mac.
 
 ## Impact
 
-- `project.yml` (cible `Cairn iOS`), `iOS/`, `Config/`, `.gitignore`.
-- `App/` : `AppState`, `ArticleDetailView`, `BackgroundRefresh` (supprimé), `CairnApp`, `ContentView`, `DigestNotifications`, `DigestViews`, `HTMLView`, `SidebarView`, `SourceIcon`.
+- `project.yml` (`Cairn iOS` target), `iOS/`, `Config/`, `.gitignore`.
+- `App/`: `AppState`, `ArticleDetailView`, `BackgroundRefresh` (deleted), `CairnApp`, `ContentView`, `DigestNotifications`, `DigestViews`, `HTMLView`, `SidebarView`, `SourceIcon`.
 - `README.md`, `openspec/specs/ios-app`, `openspec/specs/article-reading`.
-- Aucun impact sur `CairnCore`, ni sur les données ou l'identifiant `dev.cairn.Cairn` de l'app Mac.
+- No impact on `CairnCore`, nor on the data or the `dev.cairn.Cairn` identifier of the Mac app.

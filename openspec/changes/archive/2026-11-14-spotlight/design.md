@@ -2,21 +2,21 @@
 
 ## Context
 
-Les articles gardés sont en SwiftData ; `AppState` enregistre le contexte principal (`save()` et autosave). La vue d'un cairn est l'entrée `SidebarItem.cairn`, l'article affiché celui de `SelectionMemory.articles`. Voir proposal.md.
+Kept articles are in SwiftData; `AppState` saves the main context (`save()` and autosave). A cairn's view is the `SidebarItem.cairn` entry, the displayed article is that of `SelectionMemory.articles`. See proposal.md.
 
 ## Goals / Non-Goals
 
-**Goals:** retrouver un article gardé depuis Spotlight et l'ouvrir dans Cairn.
+**Goals:** find a kept article from Spotlight and open it in Cairn.
 
-**Non-Goals:** indexer les articles non gardés ou le texte complet ; réglage d'activation ; mise à jour incrémentale.
+**Non-Goals:** indexing unkept articles or the full text; activation setting; incremental update.
 
 ## Decisions
 
-- **Réindexation complète, après chaque enregistrement, seulement si les articles gardés ont changé.** On écoute `ModelContext.didSave`, on attend 2 s (les enregistrements arrivent en rafale), on calcule une empreinte des champs indexés et on remplace tout l'index si elle a changé. Quelques centaines d'articles : simple et sans état à synchroniser. Alternative écartée : suivre chaque garde, retrait, note et tag, au risque d'en oublier un.
-- **Identifiant Spotlight = lien de l'article.** Il survit à une restauration (contrairement à l'identifiant SwiftData) et suffit à retrouver l'article gardé.
-- **Ouverture par le délégué de l'app (`application(_:continue:)`)**, qui transmet le lien à `AppState` ; `ContentView` sélectionne le cairn et l'article, comme l'ouverture d'un résumé depuis une notification. `onContinueUserActivity` de SwiftUI n'est pas appelé pour une scène `Window`.
+- **Full reindex, after each save, only if the kept articles changed.** We listen to `ModelContext.didSave`, wait 2 s (saves arrive in bursts), compute a fingerprint of the indexed fields and replace the whole index if it changed. A few hundred articles: simple and with no state to synchronize. Rejected alternative: tracking each keep, removal, note and tag, at the risk of forgetting one.
+- **Spotlight identifier = the article's link.** It survives a restore (unlike the SwiftData identifier) and is enough to find the kept article.
+- **Opening through the app delegate (`application(_:continue:)`)**, which passes the link to `AppState`; `ContentView` selects the cairn and the article, like opening a digest from a notification. SwiftUI's `onContinueUserActivity` is not called for a `Window` scene.
 
 ## Risks / Trade-offs
 
-- [Deux articles gardés avec le même lien] → un seul résultat ; rare (deux abonnements au même site).
-- [Cairn Dev et Cairn ont chacun leur index] → normal, identifiants d'app différents.
+- [Two kept articles with the same link] → a single result; rare (two subscriptions to the same site).
+- [Cairn Dev and Cairn each have their own index] → normal, different app identifiers.

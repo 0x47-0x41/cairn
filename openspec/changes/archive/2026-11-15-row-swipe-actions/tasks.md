@@ -1,11 +1,11 @@
 # Tasks
 
-## 1. Balayage
+## 1. Swipe
 
-- [x] 1.1 `ContentView` : `.swipeActions(edge: .leading)` sur la ligne avec le bouton lu / non lu (mêmes libellés et symboles que le menu de l'article), sur l'article de la ligne seul ; vérifier dans Cairn Dev au trackpad que la sélection ne change pas et que le compteur de non lus suit
-- [x] 1.2 `.swipeActions(edge: .trailing)` : `ReadLaterButton`, puis le bouton garder / retirer seulement pour un article gardé ou s'il n'existe qu'un cairn (bouton simple, jamais le menu des cairns, que le balayage ne peut pas ouvrir) ; retrait par `articlesToUnkeep` pour la confirmation ; vérifier dans Cairn Dev avec un et deux cairns, et le retrait d'un article annoté
-- [x] 1.3 Couleurs des actions (lu : accent, Lire plus tard : orange, retirer : destructive) et `allowsFullSwipe` seulement pour lu / non lu ; vérifier que le balayage complet vers la gauche ne retire rien d'un cairn
+- [x] 1.1 `ContentView`: `.swipeActions(edge: .leading)` on the row with the read / unread button (same labels and symbols as the article menu), on the row's article alone; check in Cairn Dev with the trackpad that the selection does not change and that the unread counter follows
+- [x] 1.2 `.swipeActions(edge: .trailing)`: `ReadLaterButton`, then the keep / remove button only for a kept article or if there is only one cairn (simple button, never the cairns menu, which a swipe cannot open); removal through `articlesToUnkeep` for the confirmation; check in Cairn Dev with one and two cairns, and the removal of an annotated article
+- [x] 1.3 Action colors (read: accent, Read later: orange, remove: destructive) and `allowsFullSwipe` only for read / unread; check that a full swipe to the left removes nothing from a cairn
 
-## 2. Vérification
+## 2. Verification
 
-- [x] 2.1 Scénarios de la spec dans Cairn Dev, en mode sélection aussi (le balayage reste sans effet sur les cases cochées) ; `swift test` vert et `BUILD SUCCEEDED`
+- [x] 2.1 Spec scenarios in Cairn Dev, in selection mode too (the swipe stays without effect on the checked boxes); `swift test` green and `BUILD SUCCEEDED`

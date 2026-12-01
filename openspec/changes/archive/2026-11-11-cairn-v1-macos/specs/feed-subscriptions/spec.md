@@ -2,57 +2,57 @@
 
 ## Purpose
 
-Permet à l'utilisateur de choisir les sources de sa veille : s'abonner à des flux RSS/Atom, les gérer, et les échanger avec d'autres lecteurs via OPML.
+Lets the user choose the sources of their news watch: subscribe to RSS/Atom feeds, manage them, and exchange them with other readers via OPML.
 
 ## ADDED Requirements
 
-### Requirement: Ajouter un abonnement par URL
-Le système SHALL permettre d'ajouter un abonnement à partir de l'URL d'un flux RSS ou Atom. Le système MUST vérifier que l'URL renvoie un flux lisible avant d'enregistrer l'abonnement, et utiliser le titre du flux comme nom de l'abonnement.
+### Requirement: Add a subscription by URL
+The system SHALL allow adding a subscription from the URL of an RSS or Atom feed. The system MUST verify that the URL returns a readable feed before saving the subscription, and use the feed's title as the subscription's name.
 
-#### Scenario: Flux valide
-- **WHEN** l'utilisateur saisit l'URL d'un flux RSS ou Atom valide
-- **THEN** l'abonnement est enregistré avec le titre du flux et ses articles apparaissent
+#### Scenario: Valid feed
+- **WHEN** the user enters the URL of a valid RSS or Atom feed
+- **THEN** the subscription is saved with the feed's title and its articles appear
 
-#### Scenario: URL invalide ou injoignable
-- **WHEN** l'utilisateur saisit une URL qui ne renvoie pas un flux lisible
-- **THEN** aucun abonnement n'est créé et un message d'erreur explique le problème
+#### Scenario: Invalid or unreachable URL
+- **WHEN** the user enters a URL that does not return a readable feed
+- **THEN** no subscription is created and an error message explains the problem
 
-#### Scenario: Flux déjà suivi
-- **WHEN** l'utilisateur saisit l'URL d'un flux auquel il est déjà abonné
-- **THEN** aucun doublon n'est créé et l'utilisateur en est informé
+#### Scenario: Feed already followed
+- **WHEN** the user enters the URL of a feed they are already subscribed to
+- **THEN** no duplicate is created and the user is informed
 
-### Requirement: Lister les abonnements
-Le système SHALL afficher la liste des abonnements avec, pour chacun, son nom et le nombre d'articles non lus.
+### Requirement: List subscriptions
+The system SHALL display the list of subscriptions with, for each one, its name and the number of unread articles.
 
-#### Scenario: Affichage de la liste
-- **WHEN** l'utilisateur ouvre l'application avec au moins un abonnement
-- **THEN** chaque abonnement apparaît avec son nom et son nombre d'articles non lus
+#### Scenario: Displaying the list
+- **WHEN** the user opens the application with at least one subscription
+- **THEN** each subscription appears with its name and its number of unread articles
 
-### Requirement: Supprimer un abonnement
-Le système SHALL permettre de supprimer un abonnement. Ses articles non gardés MUST être supprimés ; ses articles gardés dans le cairn MUST être conservés.
+### Requirement: Delete a subscription
+The system SHALL allow deleting a subscription. Its unkept articles MUST be deleted; its articles kept in the cairn MUST be preserved.
 
-#### Scenario: Suppression avec articles gardés
-- **WHEN** l'utilisateur supprime un abonnement dont un article est gardé
-- **THEN** l'abonnement et ses articles non gardés disparaissent, l'article gardé reste dans le cairn
+#### Scenario: Deletion with kept articles
+- **WHEN** the user deletes a subscription one of whose articles is kept
+- **THEN** the subscription and its unkept articles disappear, the kept article stays in the cairn
 
-### Requirement: Importer un fichier OPML
-Le système SHALL permettre d'importer un fichier OPML et de créer un abonnement pour chaque flux qu'il contient, y compris les flux imbriqués dans des dossiers. Les dossiers MUST être ignorés (import à plat) et les flux déjà suivis MUST être ignorés.
+### Requirement: Import an OPML file
+The system SHALL allow importing an OPML file and creating a subscription for each feed it contains, including feeds nested in folders. Folders MUST be ignored (flat import) and already followed feeds MUST be skipped.
 
-#### Scenario: Import d'un OPML avec dossiers
-- **WHEN** l'utilisateur importe un OPML contenant des flux répartis dans des dossiers
-- **THEN** un abonnement est créé pour chaque flux, sans structure de dossiers
+#### Scenario: Importing an OPML with folders
+- **WHEN** the user imports an OPML containing feeds spread across folders
+- **THEN** a subscription is created for each feed, without any folder structure
 
-#### Scenario: Réimport du même fichier
-- **WHEN** l'utilisateur importe un OPML dont tous les flux sont déjà suivis
-- **THEN** aucun abonnement n'est ajouté et l'utilisateur voit le nombre de flux ignorés
+#### Scenario: Reimporting the same file
+- **WHEN** the user imports an OPML whose feeds are all already followed
+- **THEN** no subscription is added and the user sees the number of skipped feeds
 
-#### Scenario: Fichier OPML illisible
-- **WHEN** l'utilisateur importe un fichier qui n'est pas un OPML valide
-- **THEN** aucun abonnement n'est créé et un message d'erreur est affiché
+#### Scenario: Unreadable OPML file
+- **WHEN** the user imports a file that is not a valid OPML
+- **THEN** no subscription is created and an error message is displayed
 
-### Requirement: Exporter les abonnements en OPML
-Le système SHALL permettre d'exporter tous les abonnements dans un fichier OPML 2.0 que l'utilisateur enregistre où il le souhaite. Chaque flux MUST y figurer avec son nom et son URL.
+### Requirement: Export subscriptions as OPML
+The system SHALL allow exporting all subscriptions to an OPML 2.0 file that the user saves wherever they wish. Each feed MUST appear in it with its name and URL.
 
-#### Scenario: Export puis réimport
-- **WHEN** l'utilisateur exporte ses abonnements puis réimporte le fichier dans une base vide
-- **THEN** les mêmes abonnements sont recréés
+#### Scenario: Export then reimport
+- **WHEN** the user exports their subscriptions then reimports the file into an empty database
+- **THEN** the same subscriptions are recreated

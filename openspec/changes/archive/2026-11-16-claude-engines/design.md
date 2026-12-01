@@ -2,73 +2,73 @@
 
 ## Context
 
-Les moteurs partagent le protocole `Summarizer` (`CairnCore/Sources/CairnCore/Summarizer.swift`). `DigestSettings.summarizer()` (`App/DigestViews.swift`) choisit le moteur d'après `UserDefaults` et renvoie aussi son nom affiché. Résumé quotidien et résumé d'article passent tous les deux par là, donc un moteur ajouté sert aux deux.
+The engines share the `Summarizer` protocol (`CairnCore/Sources/CairnCore/Summarizer.swift`). `DigestSettings.summarizer()` (`App/DigestViews.swift`) picks the engine from `UserDefaults` and also returns its display name. The daily digest and the article summary both go through it, so an added engine serves both.
 
-Cairn est sandboxée et signée ad hoc. Le sandbox empêche deux choses : exécuter `~/.local/bin/claude`, et laisser ce processus lire son login (dans `~/.claude` et le trousseau). Un enfant lancé par une app sandboxée hérite de son sandbox. La base SwiftData et les réglages vivent dans `~/Library/Containers/<bundle id>/Data/…`. Hors sandbox, l'app ne les voit plus.
+Cairn is sandboxed and ad hoc signed. The sandbox prevents two things: running `~/.local/bin/claude`, and letting that process read its login (in `~/.claude` and the keychain). A child launched by a sandboxed app inherits its sandbox. The SwiftData database and the settings live in `~/Library/Containers/<bundle id>/Data/…`. Outside the sandbox, the app no longer sees them.
 
 ## Goals / Non-Goals
 
 **Goals:**
-- Deux moteurs Claude interchangeables avec les deux moteurs locaux, sans toucher aux appelants.
-- Aucun outil côté Claude Code : le contenu d'un article ne doit pas pouvoir déclencher d'action sur le Mac.
-- Sortie du sandbox sans perte de données, et retour possible à l'ancienne version.
+- Two Claude engines interchangeable with the two local engines, without touching the callers.
+- No tools on the Claude Code side: the content of an article must not be able to trigger an action on the Mac.
+- Leave the sandbox without losing data, with a way back to the previous version.
 
 **Non-Goals:**
-- Streaming du résumé : l'interface attend déjà le texte complet.
-- Réutiliser le token OAuth du forfait directement depuis Cairn. Les conditions d'Anthropic l'interdisent, d'où le passage par la CLI.
-- Gestion de plusieurs clés API ou de plusieurs comptes.
+- Streaming the summary: the interface already waits for the full text.
+- Reusing the plan's OAuth token directly from Cairn. Anthropic's terms forbid it, hence going through the CLI.
+- Managing several API keys or several accounts.
 
 ## Decisions
 
-**1. Claude Code : lancer la CLI avec `Process`, tous les outils coupés.**
-Commande : `claude -p --output-format json --tools "" --strict-mcp-config --disable-slash-commands --no-session-persistence --setting-sources ""`, plus `--model <m>` si un modèle est réglé. Le prompt passe sur stdin (pas de limite de taille d'argument). Le répertoire courant est un dossier temporaire vide.
-- `--tools ""` et `--strict-mcp-config` sans config : aucun outil intégré ni MCP. Ça répond au scénario « article qui tente de détourner Claude Code ».
-- `--setting-sources ""` : ni les hooks ni les réglages de l'utilisateur ne s'appliquent (par exemple les hooks qui réécrivent les commandes).
-- Pas de `--bare` : ce mode saute la lecture du trousseau et n'accepte qu'`ANTHROPIC_API_KEY`, donc il ne marcherait pas avec le forfait.
-- `ANTHROPIC_API_KEY` est retirée de l'environnement de l'enfant, pour qu'il utilise forcément le compte connecté.
-- On lit la réponse JSON : `result` si `is_error` vaut false. Sinon, un message qui parle de login donne l'erreur « non connecté », et tout autre échec donne le texte de l'erreur. Délai de 300 s, puis `terminate()`.
-- Le chemin de la CLI se règle. Par défaut, c'est le premier qui existe parmi `~/.local/bin/claude`, `/opt/homebrew/bin/claude` et `/usr/local/bin/claude`. Une app graphique n'hérite pas du `PATH` du shell.
-- Alternative écartée : le Claude Agent SDK. Il n'existe pas en Swift et ajouterait Node ou Python.
+**1. Claude Code: launch the CLI with `Process`, all tools turned off.**
+Command: `claude -p --output-format json --tools "" --strict-mcp-config --disable-slash-commands --no-session-persistence --setting-sources ""`, plus `--model <m>` if a model is set. The prompt goes through stdin (no argument size limit). The working directory is an empty temporary folder.
+- `--tools ""` and `--strict-mcp-config` with no config: no built-in tools and no MCP. This answers the "article that tries to hijack Claude Code" scenario.
+- `--setting-sources ""`: neither the user's hooks nor settings apply (for example hooks that rewrite commands).
+- No `--bare`: this mode skips reading the keychain and only accepts `ANTHROPIC_API_KEY`, so it would not work with the plan.
+- `ANTHROPIC_API_KEY` is removed from the child's environment, so that it necessarily uses the signed-in account.
+- We read the JSON response: `result` if `is_error` is false. Otherwise, a message that mentions login gives the "not signed in" error, and any other failure gives the error text. 300 s timeout, then `terminate()`.
+- The CLI path is configurable. By default it is the first that exists among `~/.local/bin/claude`, `/opt/homebrew/bin/claude` and `/usr/local/bin/claude`. A GUI app does not inherit the shell's `PATH`.
+- Rejected alternative: the Claude Agent SDK. It does not exist in Swift and would add Node or Python.
 
-**2. Claude API : HTTP brut avec `URLSession`.**
-Il n'y a pas de SDK Anthropic officiel en Swift, donc HTTP brut, sur le modèle d'`OllamaSummarizer`. La requête : `POST https://api.anthropic.com/v1/messages` avec les en-têtes `x-api-key`, `anthropic-version: 2026-10-21` et `content-type: application/json`. Le corps contient `model`, `max_tokens: 16000` et un seul message `user`.
-- Le modèle se règle, par défaut `claude-haiku-5-5` (résumer est une tâche légère et l'API est facturée au token). L'utilisateur peut choisir `claude-sonnet-5-5` ou `claude-opus-5-5`.
-- Repli serveur en cas de refus : en-tête `anthropic-beta: server-side-fallback-2026-07-01` et `fallbacks: "default"`. On vérifie `stop_reason` : `refusal` devient une erreur explicite.
-- Le texte est la concaténation des blocs `type == "text"`.
-- Les erreurs HTTP correspondent aux messages des Réglages : 401 → clé invalide, 402 → facturation, 404 → modèle introuvable, 429 et 529 → limite atteinte ou service surchargé, le reste → `httpStatus`.
+**2. Claude API: plain HTTP with `URLSession`.**
+There is no official Anthropic SDK in Swift, so plain HTTP, modeled on `OllamaSummarizer`. The request: `POST https://api.anthropic.com/v1/messages` with the `x-api-key`, `anthropic-version: 2026-10-21` and `content-type: application/json` headers. The body contains `model`, `max_tokens: 16000` and a single `user` message.
+- The model is configurable, `claude-haiku-5-5` by default (summarizing is a light task and the API is billed per token). The user can choose `claude-sonnet-5-5` or `claude-opus-5-5`.
+- Server fallback on refusal: `anthropic-beta: server-side-fallback-2026-07-01` header and `fallbacks: "default"`. We check `stop_reason`: `refusal` becomes an explicit error.
+- The text is the concatenation of the `type == "text"` blocks.
+- HTTP errors match the Settings messages: 401 → invalid key, 402 → billing, 404 → model not found, 429 and 529 → limit reached or service overloaded, anything else → `httpStatus`.
 
-**3. Clé API dans le trousseau, avec `Credentials`.**
-On réutilise `Credentials.save/login/remove` avec l'hôte `api.anthropic.com` (service « Cairn — api.anthropic.com »). C'est le même mécanisme que les logins de sites, sans nouveau code de trousseau. La clé n'entre jamais dans `UserDefaults`, donc jamais dans `Backups.settingKeys`.
+**3. API key in the keychain, with `Credentials`.**
+We reuse `Credentials.save/login/remove` with the host `api.anthropic.com` (service "Cairn — api.anthropic.com"). This is the same mechanism as site logins, with no new keychain code. The key never enters `UserDefaults`, so never `Backups.settingKeys`.
 
-**4. Sortie du sandbox.**
-- `project.yml` : on retire `app-sandbox`, `network.client`, `files.user-selected.read-write`, `files.bookmarks.app-scope` et l'exception `mach-lookup`, qui n'ont de sens que sous sandbox. On garde `cs.disable-library-validation`, nécessaire pour Sparkle en signature ad hoc. Dans l'Info.plist, on retire `SUEnableInstallerLauncherService`.
-- La base a un emplacement explicite : `~/Library/Application Support/<bundle id>/default.store`. Le dossier par défaut hors sandbox serait `~/Library/Application Support/default.store`, partagé avec d'autres apps et commun à Cairn et Cairn Dev. Le bundle id garde la séparation Dev/prod que les conteneurs assuraient. `CairnStore.container` prend une URL optionnelle, et les tests restent en mémoire.
+**4. Leaving the sandbox.**
+- `project.yml`: we remove `app-sandbox`, `network.client`, `files.user-selected.read-write`, `files.bookmarks.app-scope` and the `mach-lookup` exception, which only make sense under the sandbox. We keep `cs.disable-library-validation`, needed for Sparkle with ad hoc signing. In the Info.plist, we remove `SUEnableInstallerLauncherService`.
+- The database has an explicit location: `~/Library/Application Support/<bundle id>/default.store`. The default folder outside the sandbox would be `~/Library/Application Support/default.store`, shared with other apps and common to Cairn and Cairn Dev. The bundle id keeps the Dev/prod separation that containers provided. `CairnStore.container` takes an optional URL, and tests stay in memory.
 
-**5. Reprise depuis le conteneur, au lancement, avant d'ouvrir la base.**
-Une fonction de CairnCore, testable avec deux dossiers temporaires, fait ceci : si la nouvelle base n'existe pas et que `~/Library/Containers/<bundle id>/Data/Library/Application Support/default.store` existe, elle copie `default.store`, `-wal` et `-shm`. Elle copie sans déplacer : l'ancien conteneur reste intact, et une rétrogradation retrouve ses données.
-Pour les réglages : si `UserDefaults` n'a pas encore la clé `sandboxDataImported`, on lit `…/Containers/<bundle id>/Data/Library/Preferences/<bundle id>.plist` et on recopie chaque clé absente, puis on pose `sandboxDataImported`. Le signet du dossier de sauvegarde en fait partie. Un signet à portée de sécurité se résout aussi hors sandbox (`startAccessingSecurityScopedResource` renvoie alors false, ce qui ne pose pas de problème).
+**5. Carry-over from the container, at launch, before opening the database.**
+A CairnCore function, testable with two temporary folders, does this: if the new database does not exist and `~/Library/Containers/<bundle id>/Data/Library/Application Support/default.store` exists, it copies `default.store`, `-wal` and `-shm`. It copies without moving: the old container stays intact, and a downgrade finds its data again.
+For the settings: if `UserDefaults` does not yet have the `sandboxDataImported` key, we read `…/Containers/<bundle id>/Data/Library/Preferences/<bundle id>.plist` and copy over each absent key, then set `sandboxDataImported`. The backup folder bookmark is part of it. A security-scoped bookmark also resolves outside the sandbox (`startAccessingSecurityScopedResource` then returns false, which is not a problem).
 
-**6. Réglages.**
-`DigestSettings.Engine` gagne `claudeCode` et `claudeAPI`. Comme pour Ollama, seuls les champs du moteur choisi s'affichent :
-- Claude Code : chemin de la CLI, modèle.
-- Claude API : `SecureField` de clé (enregistrée dans le trousseau à la validation), modèle.
+**6. Settings.**
+`DigestSettings.Engine` gains `claudeCode` and `claudeAPI`. As with Ollama, only the chosen engine's fields are shown:
+- Claude Code: CLI path, model.
+- Claude API: key `SecureField` (saved to the keychain on validation), model.
 
-Les deux menus de modèle sont identiques : Haiku (par défaut), Sonnet, Opus. Claude Code stocke l'alias (`haiku`, `sonnet`, `opus`), l'API l'identifiant complet.
+The two model menus are identical: Haiku (default), Sonnet, Opus. Claude Code stores the alias (`haiku`, `sonnet`, `opus`), the API the full identifier.
 
-Le pied de section dit que le contenu des articles résumés est envoyé à Anthropic. Les noms affichés sont « Claude Code (<modèle>) » et « Claude API (<modèle>) ». Les nouvelles clés de `UserDefaults` (chemin CLI, modèles) vont dans `Backups.settingKeys`.
+The section footer says that the content of summarized articles is sent to Anthropic. The display names are "Claude Code (<model>)" and "Claude API (<model>)". The new `UserDefaults` keys (CLI path, models) go in `Backups.settingKeys`.
 
 ## Risks / Trade-offs
 
-- [Sortie du sandbox : Cairn peut tout lire dans le compte utilisateur] → C'est un choix explicite de l'utilisateur. Les outils de Claude Code restent coupés, donc un article ne peut rien déclencher.
-- [Le format JSON ou les options de la CLI changent d'une version à l'autre] → Si l'analyse échoue, on affiche le message brut au lieu d'échouer en silence. Les options utilisées sont documentées dans `claude --help`.
-- [La détection de « non connecté » repose sur le texte de l'erreur] → shortcut. Au pire, le message brut de la CLI s'affiche, ce qui reste compréhensible.
-- [Le signet de sauvegarde ne se résout pas hors sandbox] → La section Sauvegarde affiche déjà le dossier comme introuvable, et l'utilisateur le choisit de nouveau.
-- [Coût : Opus 5.5 reste choisissable sur l'API, 40 fois plus cher que Haiku 5.5] → Haiku est le défaut, et le modèle se règle.
-- [Les articles partent chez Anthropic] → L'avertissement est dans les Réglages, et aucun moteur Claude n'est choisi par défaut.
+- [Leaving the sandbox: Cairn can read everything in the user account] → This is an explicit user choice. Claude Code's tools stay turned off, so an article cannot trigger anything.
+- [The JSON format or the CLI options change between versions] → If parsing fails, we show the raw message instead of failing silently. The options used are documented in `claude --help`.
+- ["Not signed in" detection relies on the error text] → shortcut. At worst, the CLI's raw message is shown, which remains understandable.
+- [The backup bookmark does not resolve outside the sandbox] → The Backup section already shows the folder as not found, and the user chooses it again.
+- [Cost: Opus 5.5 remains selectable on the API, 40 times more expensive than Haiku 5.5] → Haiku is the default, and the model is configurable.
+- [Articles go to Anthropic] → The warning is in Settings, and no Claude engine is chosen by default.
 
 ## Migration Plan
 
-1. La version hors sandbox se publie avec la release habituelle. Sparkle installe sans le launcher service, puisque l'app n'est plus sandboxée.
-2. Au premier lancement, la reprise copie la base et les réglages.
-3. Retour arrière : réinstaller la version précédente. Elle relit son conteneur, qui n'a pas été touché, mais perd ce qui a été fait depuis.
-4. Avant la release, vérifier sur Cairn Dev (`dev.cairn.Cairn.debug`, données jetables) que la reprise fonctionne avec un vrai conteneur.
+1. The non-sandboxed version ships with the usual release. Sparkle installs without the launcher service, since the app is no longer sandboxed.
+2. At first launch, the carry-over copies the database and the settings.
+3. Rollback: reinstall the previous version. It reads its container again, which was not touched, but loses what was done since.
+4. Before the release, verify on Cairn Dev (`dev.cairn.Cairn.debug`, disposable data) that the carry-over works with a real container.

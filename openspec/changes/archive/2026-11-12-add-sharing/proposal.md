@@ -2,27 +2,27 @@
 
 ## Why
 
-Pour envoyer un article à quelqu'un ou le passer à une autre app (Notes, Messages, Mail), il faut aujourd'hui l'ouvrir dans le navigateur puis le partager depuis là. Le bouton Partager du système devrait être disponible directement dans Cairn.
+To send an article to someone or pass it to another app (Notes, Messages, Mail), you currently have to open it in the browser and then share it from there. The system Share button should be available directly in Cairn.
 
 ## What Changes
 
-- Action « Partager » sur un article, dans la barre d'outils du panneau de lecture et dans son menu contextuel. Elle ouvre la feuille de partage du système avec le titre et le lien de l'article.
-- Le bouton grisé correspondant rejoint les boutons de lecture affichés quand le panneau n'a pas d'article.
-- Mac, iPhone et iPad.
-- Pas d'extension de partage : on ne peut pas s'abonner ni garder une page depuis Safari.
+- "Share" action on an article, in the reading pane toolbar and in its context menu. It opens the system share sheet with the article's title and link.
+- The corresponding greyed-out button joins the reading buttons displayed when the pane has no article.
+- Mac, iPhone and iPad.
+- No share extension: you cannot subscribe to or keep a page from Safari.
 
 ## Capabilities
 
 ### New Capabilities
 
-- `sharing` : partager un article de Cairn vers d'autres apps.
+- `sharing`: share a Cairn article to other apps.
 
 ### Modified Capabilities
 
-- `article-reading` : la liste des boutons grisés du panneau sans article comprend « Partager ».
+- `article-reading`: the list of greyed-out buttons of the pane without an article includes "Share".
 
 ## Impact
 
-- `App/ArticleDetailView.swift` : `ShareLink` dans la barre d'outils, et un bouton grisé dans `DisabledReaderToolbar`.
-- Menu contextuel d'un article (`ArticleMenuItems`).
-- Aucune nouvelle cible ni dépendance, et aucun changement de données.
+- `App/ArticleDetailView.swift`: `ShareLink` in the toolbar, and a greyed-out button in `DisabledReaderToolbar`.
+- Article context menu (`ArticleMenuItems`).
+- No new target or dependency, and no data change.

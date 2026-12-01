@@ -2,25 +2,25 @@
 
 ## MODIFIED Requirements
 
-### Requirement: Heure du résumé quotidien
-Le système SHALL produire un résumé par jour à l'heure réglée par l'utilisateur, 8 h par défaut. Le réglage MUST être conservé sur ce Mac entre les lancements. Le résumé est produit tant que l'app tourne, même sans fenêtre ouverte ; aucun processus ne tourne quand elle est quittée.
+### Requirement: Daily digest time
+The system SHALL produce one digest per day at the time set by the user, 8 am by default. The setting MUST be kept on this Mac between launches. The digest is produced as long as the app is running, even with no window open; no process runs when it is quit.
 
-#### Scenario: Heure atteinte app ouverte
-- **GIVEN** l'heure du résumé est 8 h et aucun résumé n'a encore été tenté aujourd'hui
-- **WHEN** l'app est ouverte et il devient 8 h
-- **THEN** un résumé est produit dans la minute
+#### Scenario: Time reached with the app open
+- **GIVEN** the digest time is 8 am and no digest has been attempted yet today
+- **WHEN** the app is open and it becomes 8 am
+- **THEN** a digest is produced within the minute
 
-#### Scenario: Heure atteinte sans fenêtre
-- **GIVEN** l'heure du résumé est 8 h, aucun résumé n'a encore été tenté aujourd'hui, et la fenêtre a été fermée sans quitter l'app
-- **WHEN** il devient 8 h
-- **THEN** un résumé est produit dans la minute et apparaît à la réouverture de la fenêtre
+#### Scenario: Time reached with no window
+- **GIVEN** the digest time is 8 am, no digest has been attempted yet today, and the window has been closed without quitting the app
+- **WHEN** it becomes 8 am
+- **THEN** a digest is produced within the minute and appears when the window is reopened
 
-#### Scenario: Changement de l'heure
-- **GIVEN** le résumé d'aujourd'hui n'a pas encore été tenté
-- **WHEN** l'utilisateur règle l'heure sur un moment déjà passé aujourd'hui
-- **THEN** le résumé d'aujourd'hui est produit sans attendre le lendemain
+#### Scenario: Time change
+- **GIVEN** today's digest has not been attempted yet
+- **WHEN** the user sets the time to a moment already past today
+- **THEN** today's digest is produced without waiting for the next day
 
-#### Scenario: Une seule tentative automatique par jour
-- **GIVEN** le résumé d'aujourd'hui a déjà été tenté, avec succès ou non
-- **WHEN** l'app reste ouverte le reste de la journée
-- **THEN** aucun autre résumé automatique n'est lancé avant le lendemain
+#### Scenario: A single automatic attempt per day
+- **GIVEN** today's digest has already been attempted, successfully or not
+- **WHEN** the app stays open for the rest of the day
+- **THEN** no other automatic digest is launched before the next day

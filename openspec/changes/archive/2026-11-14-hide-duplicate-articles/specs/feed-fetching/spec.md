@@ -1,17 +1,17 @@
 ## ADDED Requirements
 
-### Requirement: Doublons entre abonnements
-Le système SHALL créer comme lu un nouvel article dont le lien, une fois normalisé, est déjà celui d'un article existant d'un autre abonnement. La normalisation MUST ignorer le schéma http/https, la casse de l'hôte, un préfixe `www.`, le fragment, la barre oblique finale et les paramètres `utm_*`. Un article sans lien MUST NOT être considéré comme un doublon.
+### Requirement: Duplicates across subscriptions
+The system SHALL create as read a new article whose link, once normalized, is already that of an existing article of another subscription. The normalization MUST ignore the http/https scheme, the host case, a `www.` prefix, the fragment, the trailing slash and the `utm_*` parameters. An article without a link MUST NOT be considered a duplicate.
 
-#### Scenario: Même article via deux abonnements
-- **GIVEN** l'abonnement « Blog » contient un article non lu de lien `https://exemple.fr/post`
-- **WHEN** l'abonnement « Agrégateur » reçoit un article de lien `http://www.exemple.fr/post/?utm_source=rss`
-- **THEN** cet article est enregistré dans « Agrégateur », déjà lu, et le nombre de non lus de « Tous les articles » ne change pas
+#### Scenario: Same article via two subscriptions
+- **GIVEN** the "Blog" subscription contains an unread article with link `https://example.fr/post`
+- **WHEN** the "Aggregator" subscription receives an article with link `http://www.example.fr/post/?utm_source=rss`
+- **THEN** that article is saved in "Aggregator", already read, and the unread count of "All articles" does not change
 
-#### Scenario: Doublons dans un même rafraîchissement
-- **WHEN** deux abonnements apportent le même lien inconnu lors du même rafraîchissement
-- **THEN** le premier article enregistré est non lu et le second est lu
+#### Scenario: Duplicates in the same refresh
+- **WHEN** two subscriptions bring the same unknown link during the same refresh
+- **THEN** the first article saved is unread and the second is read
 
-#### Scenario: Article sans lien
-- **WHEN** deux abonnements apportent chacun un article sans lien
-- **THEN** les deux sont enregistrés non lus
+#### Scenario: Article without a link
+- **WHEN** two subscriptions each bring an article without a link
+- **THEN** both are saved unread

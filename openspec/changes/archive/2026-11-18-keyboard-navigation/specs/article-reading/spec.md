@@ -2,57 +2,57 @@
 
 ## ADDED Requirements
 
-### Requirement: Article suivant et précédent au clavier
-Le système SHALL ouvrir, quand la liste d'articles a le focus, l'article qui suit l'article courant dans la liste affichée (plus bas) avec `k`, et celui qui le précède (plus haut) avec `j`, comme un clic : l'article s'affiche, marqué comme lu, et la liste défile jusqu'à lui. Au bout de la liste, le système MUST émettre le son d'alerte et ne rien changer. En mode sélection, ces touches MUST NOT agir.
+### Requirement: Next and previous article by keyboard
+The system SHALL open, when the article list has focus, the article that follows the current article in the displayed list (lower) with `k`, and the one that precedes it (higher) with `j`, like a click: the article is displayed, marked as read, and the list scrolls to it. At the end of the list, the system MUST play the alert sound and change nothing. In selection mode, these keys MUST NOT act.
 
-#### Scenario: Article suivant
-- **GIVEN** l'article courant est le deuxième de la liste
-- **WHEN** l'utilisateur appuie sur `k`
-- **THEN** le troisième article s'affiche, marqué comme lu, et la liste défile jusqu'à lui
+#### Scenario: Next article
+- **GIVEN** the current article is the second of the list
+- **WHEN** the user presses `k`
+- **THEN** the third article is displayed, marked as read, and the list scrolls to it
 
-#### Scenario: Article précédent
-- **GIVEN** l'article courant est le deuxième de la liste
-- **WHEN** l'utilisateur appuie sur `j`
-- **THEN** le premier article s'affiche
+#### Scenario: Previous article
+- **GIVEN** the current article is the second of the list
+- **WHEN** the user presses `j`
+- **THEN** the first article is displayed
 
-#### Scenario: Bout de la liste
-- **GIVEN** l'article courant est le dernier de la liste
-- **WHEN** l'utilisateur appuie sur `k`
-- **THEN** le son d'alerte retentit et l'article courant reste affiché
+#### Scenario: End of the list
+- **GIVEN** the current article is the last of the list
+- **WHEN** the user presses `k`
+- **THEN** the alert sound plays and the current article stays displayed
 
-#### Scenario: Aucun article courant
-- **GIVEN** aucun article n'est sélectionné dans une liste non vide
-- **WHEN** l'utilisateur appuie sur `j` ou sur `k`
-- **THEN** le premier article de la liste s'affiche
+#### Scenario: No current article
+- **GIVEN** no article is selected in a non-empty list
+- **WHEN** the user presses `j` or `k`
+- **THEN** the first article of the list is displayed
 
-#### Scenario: Mode sélection
-- **WHEN** la liste est en mode sélection et que l'utilisateur appuie sur `j`
-- **THEN** rien ne change
+#### Scenario: Selection mode
+- **WHEN** the list is in selection mode and the user presses `j`
+- **THEN** nothing changes
 
-### Requirement: Garder au clavier
-Le système SHALL, quand la liste d'articles a le focus et qu'un seul article est affiché, garder cet article avec `s`, ou le retirer de son cairn s'il est déjà gardé, avec la même confirmation que « Retirer du cairn » pour un article qui a une note ou des tags. Avec plusieurs cairns, l'article MUST être gardé dans le dernier cairn utilisé, celui de l'article gardé le plus récemment, et à défaut dans le premier cairn par ordre alphabétique.
+### Requirement: Keep by keyboard
+The system SHALL, when the article list has focus and a single article is displayed, keep this article with `s`, or remove it from its cairn if it is already kept, with the same confirmation as "Remove from cairn" for an article that has a note or tags. With several cairns, the article MUST be kept in the last used cairn, that of the most recently kept article, and failing that in the first cairn in alphabetical order.
 
-#### Scenario: Garder avec un seul cairn
-- **GIVEN** un seul cairn et un article affiché non gardé
-- **WHEN** l'utilisateur appuie sur `s`
-- **THEN** l'article est gardé dans ce cairn
+#### Scenario: Keep with a single cairn
+- **GIVEN** a single cairn and a displayed article that is not kept
+- **WHEN** the user presses `s`
+- **THEN** the article is kept in this cairn
 
-#### Scenario: Dernier cairn utilisé
-- **GIVEN** deux cairns « Veille » et « Lectures », et l'article gardé le plus récemment est dans « Lectures »
-- **WHEN** l'utilisateur appuie sur `s` sur un article non gardé
-- **THEN** l'article est gardé dans « Lectures »
+#### Scenario: Last used cairn
+- **GIVEN** two cairns "Watchlist" and "Readings", and the most recently kept article is in "Readings"
+- **WHEN** the user presses `s` on an article that is not kept
+- **THEN** the article is kept in "Readings"
 
-#### Scenario: Aucun article encore gardé
-- **GIVEN** deux cairns « Veille » et « Lectures » et aucun article gardé
-- **WHEN** l'utilisateur appuie sur `s`
-- **THEN** l'article est gardé dans « Lectures », premier par ordre alphabétique
+#### Scenario: No article kept yet
+- **GIVEN** two cairns "Watchlist" and "Readings" and no kept article
+- **WHEN** the user presses `s`
+- **THEN** the article is kept in "Readings", first in alphabetical order
 
-#### Scenario: Retirer un article gardé
-- **GIVEN** l'article affiché est gardé, sans note ni tag
-- **WHEN** l'utilisateur appuie sur `s`
-- **THEN** l'article est retiré de son cairn
+#### Scenario: Remove a kept article
+- **GIVEN** the displayed article is kept, with no note or tag
+- **WHEN** the user presses `s`
+- **THEN** the article is removed from its cairn
 
-#### Scenario: Retirer un article annoté
-- **GIVEN** l'article affiché est gardé et a une note
-- **WHEN** l'utilisateur appuie sur `s`
-- **THEN** une confirmation annonce que ses notes et ses tags seront perdus, et l'article reste gardé tant qu'elle n'est pas acceptée
+#### Scenario: Remove an annotated article
+- **GIVEN** the displayed article is kept and has a note
+- **WHEN** the user presses `s`
+- **THEN** a confirmation announces that its notes and tags will be lost, and the article stays kept until it is accepted

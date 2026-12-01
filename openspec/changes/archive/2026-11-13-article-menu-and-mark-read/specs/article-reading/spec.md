@@ -2,36 +2,36 @@
 
 ## ADDED Requirements
 
-### Requirement: Marquer un abonnement ou un dossier comme lu
-Le système SHALL proposer « Marquer tout comme lu » dans le menu contextuel d'un ou plusieurs abonnements et dans celui d'un dossier de la barre latérale. L'action MUST marquer comme lus tous les articles de ces abonnements, ou de tous les abonnements du dossier, sans changer l'entrée affichée. Elle MUST être grisée quand ils n'ont aucun article non lu.
+### Requirement: Mark a subscription or a folder as read
+The system SHALL offer "Mark all as read" in the context menu of one or several subscriptions and in that of a folder in the sidebar. The action MUST mark as read all the articles of those subscriptions, or of all the subscriptions in the folder, without changing the displayed entry. It MUST be grayed out when they have no unread article.
 
-#### Scenario: Abonnement avec des non lus
-- **GIVEN** un abonnement a trois articles non lus
-- **WHEN** l'utilisateur choisit « Marquer tout comme lu » dans son menu contextuel
-- **THEN** ses trois articles sont lus et son compteur de non lus disparaît, ainsi que leur part dans les autres compteurs
+#### Scenario: Subscription with unread articles
+- **GIVEN** a subscription has three unread articles
+- **WHEN** the user chooses "Mark all as read" in its context menu
+- **THEN** its three articles are read and its unread counter disappears, as does their share in the other counters
 
-#### Scenario: Dossier
-- **GIVEN** un dossier contient deux abonnements ayant chacun des articles non lus
-- **WHEN** l'utilisateur choisit « Marquer tout comme lu » dans le menu contextuel du dossier
-- **THEN** tous les articles des deux abonnements sont lus
+#### Scenario: Folder
+- **GIVEN** a folder contains two subscriptions each having unread articles
+- **WHEN** the user chooses "Mark all as read" in the folder's context menu
+- **THEN** all the articles of both subscriptions are read
 
-#### Scenario: Rien à marquer
-- **WHEN** l'utilisateur ouvre le menu contextuel d'un abonnement sans article non lu
-- **THEN** « Marquer tout comme lu » est grisé
+#### Scenario: Nothing to mark
+- **WHEN** the user opens the context menu of a subscription without unread articles
+- **THEN** "Mark all as read" is grayed out
 
-### Requirement: Menu Article
-Le système SHALL proposer dans la barre des menus un menu « Article » avec les mêmes actions, dans le même ordre, que le menu contextuel d'un article. Elles MUST porter sur l'article affiché ou sur les articles sélectionnés, et être grisées sans liste d'articles affichée. Garder MUST avoir le raccourci ⇧⌘L, Marquer comme lu ou non lu ⇧⌘U, et Ouvrir dans le navigateur ⌘↩.
+### Requirement: Article menu
+The system SHALL offer in the menu bar an "Article" menu with the same actions, in the same order, as an article's context menu. They MUST apply to the displayed article or the selected articles, and be grayed out without a displayed article list. Keep MUST have the shortcut ⇧⌘L, Mark as read or unread ⇧⌘U, and Open in browser ⌘↩.
 
-#### Scenario: Basculer au clavier
-- **GIVEN** un article lu est affiché
-- **WHEN** l'utilisateur appuie sur ⇧⌘U, puis de nouveau sur ⇧⌘U
-- **THEN** l'article redevient non lu, puis de nouveau lu
+#### Scenario: Toggling by keyboard
+- **GIVEN** a read article is displayed
+- **WHEN** the user presses ⇧⌘U, then ⇧⌘U again
+- **THEN** the article becomes unread again, then read again
 
-#### Scenario: Sélection multiple
-- **GIVEN** trois articles non lus sont sélectionnés
-- **WHEN** l'utilisateur choisit Article > Marquer comme lu
-- **THEN** les trois articles sont lus
+#### Scenario: Multiple selection
+- **GIVEN** three unread articles are selected
+- **WHEN** the user chooses Article > Mark as read
+- **THEN** the three articles are read
 
-#### Scenario: Pas de liste d'articles
-- **WHEN** « Résumés quotidiens » est affiché
-- **THEN** les actions du menu « Article » sont grisées
+#### Scenario: No article list
+- **WHEN** "Daily digests" is displayed
+- **THEN** the actions of the "Article" menu are grayed out

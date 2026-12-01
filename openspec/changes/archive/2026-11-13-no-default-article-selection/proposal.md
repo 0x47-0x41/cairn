@@ -2,26 +2,26 @@
 
 ## Why
 
-Cairn sélectionne automatiquement le premier article d'une entrée de la barre latérale quand aucun article n'y est mémorisé. Ce choix évitait surtout que la barre d'outils change de disposition quand le volet de lecture est vide. Depuis que ce volet garde ses boutons grisés (exigence « Barre d'outils du volet sans article »), il n'a plus de raison d'être, et il affiche un article que l'utilisateur n'a pas choisi.
+Cairn automatically selects the first article of a sidebar entry when no article is remembered there. This choice mostly kept the toolbar from changing layout when the reading pane is empty. Since that pane keeps its buttons grayed out (requirement "Toolbar of the pane without an article"), it no longer has a reason to exist, and it displays an article the user did not choose.
 
 ## What Changes
 
-- Une entrée sans article mémorisé (premier lancement, entrée jamais ouverte, vue d'un dossier) n'affiche plus aucun article : le volet indique « Aucun article sélectionné », avec ses boutons grisés.
-- Quand l'article mémorisé n'est plus dans la liste (filtre « Non lus », recherche, purge, suppression, désabonnement), aucun article n'est sélectionné, au lieu du premier.
-- Inchangé : chaque entrée retient l'article que l'utilisateur a choisi, et le retrouve à son retour et au relancement ; un article affiché sans clic de l'utilisateur reste non lu.
-- Inchangé : « Résumés quotidiens » affiche toujours le résumé le plus récent quand aucun n'est mémorisé.
+- An entry without a remembered article (first launch, entry never opened, folder view) no longer displays any article: the pane says "No article selected", with its buttons grayed out.
+- When the remembered article is no longer in the list ("Unread" filter, search, purge, deletion, unsubscription), no article is selected, instead of the first one.
+- Unchanged: each entry remembers the article the user chose, and finds it again on return and on relaunch; an article displayed without a user click stays unread.
+- Unchanged: "Daily digests" always displays the most recent digest when none is remembered.
 
 ## Capabilities
 
 ### New Capabilities
 
-Aucune.
+None.
 
 ### Modified Capabilities
 
-- `article-reading`: plus de sélection d'article par défaut ; un article mémorisé absent de la liste ne laisse place à aucun article ; les exigences « Vue d'un dossier » et « État lu / non lu » ne parlent plus de sélection par défaut.
+- `article-reading`: no default article selection; a remembered article missing from the list leaves no article; the requirements "Folder view" and "Read / unread state" no longer mention default selection.
 
 ## Impact
 
-- `App/ContentView.swift` : l'article affiché d'une entrée et la remise à zéro de la mémoire à l'ouverture d'une entrée.
-- Aucun impact sur `CairnCore`, les données ni les résumés quotidiens.
+- `App/ContentView.swift`: an entry's displayed article and the reset of the memory when an entry is opened.
+- No impact on `CairnCore`, the data or the daily digests.

@@ -2,6 +2,6 @@
 
 ## REMOVED Requirements
 
-### Requirement: Recherche dans le cairn
-**Reason**: La recherche est étendue à toutes les vues de la barre latérale ; la vue Cairn et ses tags en font partie.
-**Migration**: Voir l'exigence « Rechercher dans la liste courante » de `article-reading`, qui reprend les mêmes champs (titre, contenu, note, tags) et l'insensibilité à la casse et aux accents.
+### Requirement: Search in the cairn
+**Reason**: Search is extended to all sidebar views; the Cairn view and its tags are part of them.
+**Migration**: See the requirement "Search the current list" of `article-reading`, which reuses the same fields (title, content, note, tags) and the case and accent insensitivity.

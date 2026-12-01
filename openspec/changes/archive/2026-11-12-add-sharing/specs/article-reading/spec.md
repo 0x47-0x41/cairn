@@ -2,10 +2,10 @@
 
 ## MODIFIED Requirements
 
-### Requirement: Barre d'outils du volet sans article
-Le système SHALL, quand le volet de lecture n'affiche pas un article (aucun article sélectionné, sélection multiple ou mode sélection), y garder les boutons de lecture grisés, comme Mail, pour que la barre d'outils ne change pas de disposition. Ces boutons sont : Résumer, Garder, Marquer comme non lu, Partager et Ouvrir dans le navigateur.
+### Requirement: Pane toolbar without an article
+The system SHALL, when the reading pane does not display an article (no article selected, multiple selection or selection mode), keep the reading buttons greyed out there, like Mail, so that the toolbar does not change layout. These buttons are: Summarize, Keep, Mark as unread, Share and Open in browser.
 
-#### Scenario: Entrer en mode sélection
-- **GIVEN** un article est affiché dans le volet de lecture
-- **WHEN** l'utilisateur active le mode sélection
-- **THEN** les boutons de lecture restent à leur place, grisés, et ceux de la liste ne bougent pas
+#### Scenario: Entering selection mode
+- **GIVEN** an article is displayed in the reading pane
+- **WHEN** the user enables selection mode
+- **THEN** the reading buttons stay in place, greyed out, and those of the list do not move

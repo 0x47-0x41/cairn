@@ -1,28 +1,28 @@
 # Tasks
 
-## 1. Extraction dans CairnCore
+## 1. Extraction in CairnCore
 
-- [x] 1.1 Ajouter `Readability.js` (version épinglée de mozilla/readability) et sa licence en ressource du package CairnCore, et vérifier qu'il est chargé depuis `Bundle.module`
-- [x] 1.2 Implémenter `ArticleExtractor.extract(from url:)` : téléchargement éphémère sans cookies (limite 5 Mo, 20 s), `WebPage` sans JavaScript de page, `callJavaScript` de Readability dans un monde isolé ; tests avec des pages enregistrées dans `Fixtures/` (blog, site d'actualité, page sans article → erreur « aucun contenu »)
-- [x] 1.3 Ajouter `Article.fullContent`, `fullContentFetchedAt`, `showsFeedContent` et `Feed.loadsFullContentSince` ; vérifier qu'une base existante s'ouvre (base du simulateur créée par la version précédente du schéma, ouverte par la nouvelle)
-- [x] 1.4 `Library.readableContent(_:)`, et l'utiliser dans `articleSummaryPrompt`, `digestPrompt` et `isExcerpt` ; tests dans LibraryTests (texte intégral prioritaire, retour au flux)
+- [x] 1.1 Add `Readability.js` (pinned version of mozilla/readability) and its license as a resource of the CairnCore package, and verify that it is loaded from `Bundle.module`
+- [x] 1.2 Implement `ArticleExtractor.extract(from url:)`: ephemeral download without cookies (5 MB limit, 20 s), `WebPage` without page JavaScript, Readability's `callJavaScript` in an isolated world; tests with pages recorded in `Fixtures/` (blog, news site, page with no article → "no content" error)
+- [x] 1.3 Add `Article.fullContent`, `fullContentFetchedAt`, `showsFeedContent` and `Feed.loadsFullContentSince`; verify that an existing database opens (simulator database created by the previous schema version, opened by the new one)
+- [x] 1.4 `Library.readableContent(_:)`, and use it in `articleSummaryPrompt`, `digestPrompt` and `isExcerpt`; tests in LibraryTests (full text takes priority, fallback to the feed)
 
-## 2. Lecture à la demande
+## 2. Reading on demand
 
-- [x] 2.1 `AppState.loadFullContent(_:)` avec état « en cours » et erreur par article, sur le modèle de `summarize` ; vérifier qu'un changement d'article pendant le chargement range le texte au bon article
-- [x] 2.2 Panneau de lecture : action « Charger l'article complet » (indisponible sans lien web), progression, message d'échec avec « Réessayer » et « Ouvrir dans le navigateur », bascule « Afficher le contenu du flux » / « Afficher l'article complet » ; vérifier sur Mac et sur le simulateur iPhone avec un flux à extraits
-- [x] 2.3 Vérifier qu'une page avec scripts et iframes s'affiche sans les exécuter (fixture dédiée affichée dans l'app)
+- [x] 2.1 `AppState.loadFullContent(_:)` with an "in progress" state and a per-article error, modeled on `summarize`; verify that switching articles during loading stores the text on the right article
+- [x] 2.2 Reading pane: "Load the full article" action (unavailable without a web link), progress, failure message with "Try again" and "Open in browser", toggle "Show the feed content" / "Show the full article"; verify on Mac and on the iPhone simulator with an excerpt feed
+- [x] 2.3 Verify that a page with scripts and iframes is displayed without running them (dedicated fixture displayed in the app)
 
-## 3. Mode automatique par abonnement
+## 3. Automatic mode per subscription
 
-- [x] 3.1 Option « Toujours charger l'article complet » dans le menu contextuel d'un abonnement (case cochée), sur Mac et iOS
-- [x] 3.2 Après `refreshAll`, charger le texte intégral des nouveaux articles des abonnements concernés (3 à la fois, tâche séparée) ; test : un rafraîchissement n'attend pas les chargements et un échec laisse le contenu du flux
+- [x] 3.1 "Always load full articles" option in a subscription's context menu (checkmark), on Mac and iOS
+- [x] 3.2 After `refreshAll`, load the full text of the new articles of the affected subscriptions (3 at a time, separate task); test: a refresh does not wait for the loads and a failure leaves the feed content
 
-## 4. Documentation et vérification
+## 4. Documentation and verification
 
-- [x] 4.1 README : mentionner l'article complet et le fait que le site est contacté (sans cookies) ; vérifier le rendu
-- [x] 4.2 Résumer un article complet et vérifier que l'encadré ne parle plus d'extrait ; `openspec validate fetch-full-article --strict` passe
+- [x] 4.1 README: mention the full article and the fact that the site is contacted (without cookies); verify the rendering
+- [x] 4.2 Summarize a full article and verify that the panel no longer mentions an excerpt; `openspec validate fetch-full-article --strict` passes
 
 ## Workflow follow-up
 
-- Archiver le changement une fois la PR fusionnée, avec création de la spec `full-article` et synchronisation de `article-summary`.
+- Archive the change once the PR is merged, creating the `full-article` spec and syncing `article-summary`.

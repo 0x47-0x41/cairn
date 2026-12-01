@@ -2,34 +2,34 @@
 
 ## Why
 
-Faire sa veille tech au quotidien implique aujourd'hui de jongler entre onglets, lecteurs RSS génériques et notes éparpillées : on lit beaucoup, on garde peu, et ce qu'on garde est difficile à retrouver. Cairn réunit les sources, permet de survoler rapidement les nouveautés et de conserver uniquement les « pierres » qui valent la peine, annotées et retrouvables. Le repo est vierge : cette première version pose l'application macOS complète.
+Keeping up with tech news every day today means juggling tabs, generic RSS readers and scattered notes: you read a lot, keep little, and what you keep is hard to find again. Cairn brings sources together, lets you skim new items quickly and keep only the "stones" worth keeping, annotated and easy to find. The repo is empty: this first version lays down the complete macOS application.
 
 ## What Changes
 
-- Création d'une application macOS native (première plateforme ; iOS/iPadOS visés ensuite).
-- Abonnement à des flux RSS / Atom (ajout par URL, suppression, liste), import et export OPML.
-- Récupération des flux au lancement et à la demande, avec dédoublonnage des articles.
-- Lecture : liste des articles, état lu / non lu, affichage du contenu fourni par le flux, ouverture de l'article dans le navigateur.
-- Purge automatique des articles non gardés après 30 jours.
-- Le « cairn » : garder un article, lui ajouter une note personnelle et des tags, retrouver les articles gardés par recherche plein texte.
-- Hors périmètre V1 : agrégateurs (HN, Reddit), newsletters e-mail, réseaux sociaux, WebView ou mode lecture extrait, rafraîchissement en arrière-plan, synchronisation iCloud, fonctionnalités IA, application iOS.
+- Creation of a native macOS application (first platform; iOS/iPadOS targeted next).
+- Subscription to RSS / Atom feeds (add by URL, remove, list), OPML import and export.
+- Feed fetching at launch and on demand, with article deduplication.
+- Reading: article list, read / unread state, display of the content provided by the feed, opening the article in the browser.
+- Automatic purge of unkept articles after 30 days.
+- The "cairn": keep an article, add a personal note and tags to it, find kept articles through full-text search.
+- Out of scope for V1: aggregators (HN, Reddit), email newsletters, social networks, WebView or extracted reader mode, background refresh, iCloud sync, AI features, iOS app.
 
 ## Capabilities
 
 ### New Capabilities
 
-- `feed-subscriptions`: gestion des abonnements aux flux RSS/Atom, y compris import et export OPML.
-- `feed-fetching`: récupération des flux abonnés, extraction des articles et dédoublonnage.
-- `article-reading`: consultation des articles reçus, état lu/non lu, ouverture dans le navigateur et purge des articles anciens non gardés.
-- `cairn`: conservation des articles choisis avec note, tags et recherche plein texte.
+- `feed-subscriptions`: management of RSS/Atom feed subscriptions, including OPML import and export.
+- `feed-fetching`: fetching of subscribed feeds, article extraction and deduplication.
+- `article-reading`: browsing received articles, read/unread state, opening in the browser and purging of old unkept articles.
+- `cairn`: keeping chosen articles with a note, tags and full-text search.
 
 ### Modified Capabilities
 
-<!-- Aucune : le projet n'a pas encore de spec. -->
+<!-- None: the project has no spec yet. -->
 
 ## Impact
 
-- Nouveau code : application SwiftUI macOS et module cœur testable (aucun code existant).
-- Nouvelle dépendance : FeedKit (parsing RSS/Atom/JSON Feed) via Swift Package Manager.
-- Outillage : Xcode est requis pour construire et lancer l'application (absent de la machine à ce jour) ; XcodeGen pour générer le projet.
-- Données stockées localement sur le Mac ; aucun service distant.
+- New code: macOS SwiftUI application and testable core module (no existing code).
+- New dependency: FeedKit (RSS/Atom/JSON Feed parsing) via Swift Package Manager.
+- Tooling: Xcode is required to build and run the application (absent from the machine to date); XcodeGen to generate the project.
+- Data stored locally on the Mac; no remote service.

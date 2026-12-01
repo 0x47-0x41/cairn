@@ -1,10 +1,10 @@
 # Tasks
 
-## 1. Barre de progression
+## 1. Progress bar
 
-- [x] 1.1 `HTMLView` : lire la fraction défilée avec `webViewOnScrollGeometryChange` (contentOffset / (contentSize − hauteur visible)), nil quand le contenu tient dans le volet ; ne pas passer par un script, le JS du flux reste désactivé ; vérifier dans Cairn Dev qu'une valeur suit le défilement
-- [x] 1.2 Afficher un trait de 2 points couleur d'accent, sans piste, sur le séparateur sous l'en-tête (au-dessus du résumé), la progression remontant d'`HTMLView` à `ArticleDetailView` par un binding, masqué pour nil, sans intercepter les clics ni être lue par VoiceOver à chaque défilement ; vérifier dans Cairn Dev : vide en haut, moitié, pleine en bas, absente sur un article court, vide à la réouverture
+- [x] 1.1 `HTMLView`: read the scrolled fraction with `webViewOnScrollGeometryChange` (contentOffset / (contentSize − visible height)), nil when the content fits in the pane; do not use a script, the feed's JS stays disabled; check in Cairn Dev that a value follows the scrolling
+- [x] 1.2 Display a 2-point accent-colored line, with no track, on the separator under the header (above the summary), the progress going up from `HTMLView` to `ArticleDetailView` through a binding, hidden for nil, without intercepting clicks nor being read by VoiceOver at each scroll; check in Cairn Dev: empty at the top, half, full at the bottom, absent on a short article, empty on reopening
 
-## 2. Vérification
+## 2. Verification
 
-- [x] 2.1 Scénarios de la spec dans Cairn Dev, en clair et en sombre, et avec la recherche (le défilement vers le terme fait avancer la barre) ; `swift test` vert et `BUILD SUCCEEDED`
+- [x] 2.1 Spec scenarios in Cairn Dev, in light and dark, and with search (scrolling to the term advances the bar); `swift test` green and `BUILD SUCCEEDED`

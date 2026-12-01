@@ -1,10 +1,10 @@
 # Tasks
 
-## 1. Adresses des images
+## 1. Image addresses
 
-- [x] 1.1 Ajouter `Library.quickLookImages(_:)` dans CairnCore et vérifier avec des tests : `https:` et `data:image` gardés dans l'ordre, `http:`, `javascript:` et `file:` rejetés, doublons retirés, limite de 50, noms de fichier sûrs avec l'extension du type MIME ou de l'adresse (`swift test --only-use-versions-from-resolved-file`)
+- [x] 1.1 Add `Library.quickLookImages(_:)` in CairnCore and check with tests: `https:` and `data:image` kept in order, `http:`, `javascript:` and `file:` rejected, duplicates removed, limit of 50, safe file names with the extension of the MIME type or the address (`swift test --only-use-versions-from-resolved-file`)
 
-## 2. Coup d'œil dans le lecteur
+## 2. Quick Look in the reader
 
-- [x] 2.1 Dans `HTMLView`, ajouter le script utilisateur (monde `.defaultClient`) et le gestionnaire de messages, télécharger les images dans le dossier temporaire et ouvrir `.quickLookPreview` ; effacer le dossier au changement d'article ; vérifier que le build passe
-- [x] 2.2 Vérifier dans Cairn Dev avec `cairn-run` : clic sur une image ouvre Coup d'œil sur elle, les flèches passent aux autres, une image-lien ouvre le navigateur, changer d'article ferme Coup d'œil et vide le dossier temporaire
+- [x] 2.1 In `HTMLView`, add the user script (`.defaultClient` world) and the message handler, download the images into the temporary folder and open `.quickLookPreview`; erase the folder when the article changes; check that the build passes
+- [x] 2.2 Check in Cairn Dev with `cairn-run`: a click on an image opens Quick Look on it, the arrows go to the others, an image-link opens the browser, changing article closes Quick Look and empties the temporary folder

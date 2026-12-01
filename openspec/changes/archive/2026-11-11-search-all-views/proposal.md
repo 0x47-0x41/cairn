@@ -2,27 +2,27 @@
 
 ## Why
 
-La recherche n'existe que dans la vue Cairn et ses tags. Pour retrouver un article reçu mais pas gardé, il faut parcourir « Tous les articles » ou un abonnement à l'œil.
+Search only exists in the Cairn view and its tags. To find an article that was received but not kept, you have to scan "All articles" or a subscription by eye.
 
 ## What Changes
 
-- Toutes les vues de la barre latérale ont un champ de recherche : « Tous les articles », chaque abonnement, Cairn et chaque tag. Il filtre la liste de la vue courante.
-- La recherche porte sur le titre, le contenu, la note et les tags. Elle ne tient compte ni de la casse ni des accents, comme la recherche actuelle du cairn.
-- La recherche se combine avec le filtre « Non lus ».
-- Le texte recherché est effacé quand on change d'entrée dans la barre latérale, comme aujourd'hui.
-- **BREAKING (comportement)** : ⌘F place le curseur dans le champ de recherche de la vue courante au lieu de basculer sur la vue Cairn. La commande de menu « Rechercher dans le cairn » devient « Rechercher ». Pour chercher dans le cairn, on ouvre Cairn puis ⌘F.
+- All sidebar views have a search field: "All articles", each subscription, Cairn and each tag. It filters the current view's list.
+- Search covers the title, content, note and tags. It ignores case and accents, like the current cairn search.
+- Search combines with the "Unread" filter.
+- The searched text is cleared when changing entry in the sidebar, as today.
+- **BREAKING (behavior)**: ⌘F puts the cursor in the current view's search field instead of switching to the Cairn view. The menu command "Search in the cairn" becomes "Search". To search in the cairn, open Cairn then ⌘F.
 
 ## Capabilities
 
 ### New Capabilities
-<!-- Aucune. -->
+<!-- None. -->
 
 ### Modified Capabilities
-- `article-reading` : ajout d'une exigence de recherche dans la liste courante, toutes vues confondues, avec le raccourci ⌘F.
-- `cairn` : retrait de l'exigence « Recherche dans le cairn », couverte désormais par la recherche de `article-reading` (la vue Cairn est une liste comme les autres).
+- `article-reading`: addition of a requirement to search the current list, across all views, with the ⌘F shortcut.
+- `cairn`: removal of the requirement "Search in the cairn", now covered by the search of `article-reading` (the Cairn view is a list like the others).
 
 ## Impact
 
-- **Code** : `App/ContentView.swift` (champ de recherche sur toutes les listes, focus ⌘F) ; `App/CairnApp.swift` (libellé de la commande ⌘F). `Library.search` est réutilisé tel quel.
-- **Performance** : la recherche parcourt désormais tous les articles reçus, pas seulement les gardés. La purge à 30 jours en limite le nombre ; le parcours linéaire existant reste suffisant.
-- **Dépendances** : aucune nouvelle.
+- **Code**: `App/ContentView.swift` (search field on all lists, ⌘F focus); `App/CairnApp.swift` (label of the ⌘F command). `Library.search` is reused as is.
+- **Performance**: search now walks all received articles, not only kept ones. The 30-day purge limits their number; the existing linear scan remains sufficient.
+- **Dependencies**: none new.

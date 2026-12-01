@@ -1,9 +1,9 @@
 ## MODIFIED Requirements
 
-### Requirement: Ignorer les articles déjà expirés
-Le système MUST NOT réimporter un article dont la date de publication dépasse la durée de conservation réglée des articles non gardés.
+### Requirement: Ignore already expired articles
+The system MUST NOT re-import an article whose publication date exceeds the configured retention period of unkept articles.
 
-#### Scenario: Ancien article toujours présent dans le flux
-- **GIVEN** la durée de conservation est de 30 jours
-- **WHEN** un flux contient un article publié il y a plus de 30 jours et absent de la base
-- **THEN** cet article n'est pas ajouté
+#### Scenario: Old article still in the feed
+- **GIVEN** the retention period is 30 days
+- **WHEN** a feed contains an article published more than 30 days ago and absent from the database
+- **THEN** that article is not added

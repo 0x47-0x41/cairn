@@ -2,21 +2,21 @@
 
 ## Context
 
-`Retention.days` (30) dans `CairnCore` fixe la purge (`Library.purge`, au lancement) et l'âge maximal à l'import (`Library.ingest`). La liste affichée (`ContentView.visibleArticles`) suit l'ordre des requêtes : publication décroissante, ou date de garde décroissante pour un cairn. Voir proposal.md.
+`Retention.days` (30) in `CairnCore` sets the purge (`Library.purge`, at launch) and the maximum age at import (`Library.ingest`). The displayed list (`ContentView.visibleArticles`) follows the order of the queries: publication descending, or keep date descending for a cairn. See proposal.md.
 
 ## Goals / Non-Goals
 
-**Goals:** deux réglages simples, sans toucher aux signatures de `Library`.
+**Goals:** two simple settings, without touching the `Library` signatures.
 
-**Non-Goals:** « Ne jamais purger » (la base grossirait sans fin) ; tri par source ou par titre ; ordre propre à chaque vue.
+**Non-Goals:** "Never purge" (the database would grow endlessly); sorting by source or by title; a per-view order.
 
 ## Decisions
 
-- **`Retention.days` lit `UserDefaults` (clé `articleRetentionDays`, 30 par défaut).** `ingest` et `purge` l'utilisent déjà : rien d'autre ne change, et les tests gardent 30 jours. Alternative écartée : passer la durée en paramètre de `refreshAll`, `ingest` et `purge`, plus de diff pour le même résultat.
-- **Réglages : `Picker` « Conserver les articles non gardés »** dans la section Abonnements (valeurs 7, 14, 30, 60, 90, 180, 365). Le pied de section rappelle que les articles gardés ne sont jamais supprimés.
-- **Ordre : clé `oldestFirst`**, `Picker` dans le menu Présentation ; `visibleArticles` est inversé quand elle est vraie, ce qui couvre les cairns (date de garde) comme les flux (date de publication). Le prochain non lu suit l'ordre affiché.
-- **Sauvegarde :** les deux clés rejoignent `BackupSettings.settingKeys`.
+- **`Retention.days` reads `UserDefaults` (key `articleRetentionDays`, 30 by default).** `ingest` and `purge` already use it: nothing else changes, and the tests keep 30 days. Alternative rejected: passing the duration as a parameter of `refreshAll`, `ingest` and `purge`, more diff for the same result.
+- **Settings: "Retain unkept articles" `Picker`** in the Subscriptions section (values 7, 14, 30, 60, 90, 180, 365). The section footer reminds that kept articles are never deleted.
+- **Order: `oldestFirst` key**, `Picker` in the View menu; `visibleArticles` is reversed when it is true, which covers cairns (keep date) as well as feeds (publication date). The next unread follows the displayed order.
+- **Backup:** both keys join `BackupSettings.settingKeys`.
 
 ## Risks / Trade-offs
 
-- [Raccourcir la durée supprime des articles au lancement suivant, sans confirmation] → c'est le rôle du réglage ; le pied de section le dit.
+- [Shortening the duration deletes articles at the next launch, without confirmation] → that is the purpose of the setting; the section footer says so.

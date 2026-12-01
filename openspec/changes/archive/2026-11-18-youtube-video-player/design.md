@@ -2,29 +2,29 @@
 
 ## Context
 
-Le contenu d'un article est rendu par `HTMLView` dans une `WebPage` où le JavaScript est désactivé, avec une CSP `default-src 'none'` ; la spec « Afficher un article » exige de ne charger que des images. Un embed YouTube a besoin de JavaScript et d'un `iframe`, ce qui est incompatible avec cette page. `ArticleDetailView` affiche déjà, sous l'en-tête, un lecteur natif pour l'audio des podcasts (`EpisodePlayer`) au-dessus de la vue web : c'est le modèle à suivre. Voir proposal.md pour la motivation.
+An article's content is rendered by `HTMLView` in a `WebPage` where JavaScript is disabled, with a `default-src 'none'` CSP; the "Display an article" spec requires loading only images. A YouTube embed needs JavaScript and an `iframe`, which is incompatible with this page. `ArticleDetailView` already displays, below the header, a native player for podcast audio (`EpisodePlayer`) above the web view: this is the model to follow. See proposal.md for the motivation.
 
 ## Goals / Non-Goals
 
 **Goals:**
-- Regarder une vidéo YouTube sans quitter Cairn, sans affaiblir l'isolation du contenu des flux.
+- Watch a YouTube video without leaving Cairn, without weakening the isolation of feed content.
 
 **Non-Goals:**
-- Détecter côté app l'erreur 150/153 de YouTube, gérer Shorts, playlists, ou d'autres plateformes.
+- Detecting YouTube's error 150/153 on the app side, handling Shorts, playlists, or other platforms.
 
 ## Decisions
 
-- **Lecteur à part, pas d'iframe dans le contenu.** Une seconde `WebPage` (`VideoPlayer`), insérée comme `EpisodePlayer`, charge l'URL d'embed `https://www.youtube-nocookie.com/embed/<ID>`. Le contenu de l'article, la CSP et le test `dropsScriptsAndIframes` ne changent pas. Alternative écartée : injecter l'iframe dans le HTML de l'article, ce qui obligerait à activer JavaScript pour tout le contenu des flux et à ouvrir la CSP.
-- **Extraction de l'identifiant dans CairnCore** : `Library.youtubeVideoID(in link: String?) -> String?`, fonction pure testable. Accepte `youtube.com`/`www.`/`m.` avec `/watch?v=ID` et `youtu.be/ID` ; l'identifiant doit correspondre à `[A-Za-z0-9_-]{11}`, ce qui évite d'injecter autre chose dans l'URL d'embed. Le reste (chaîne, playlist, Shorts) renvoie nil.
-- **Isolation de la `WebPage` du lecteur** : JavaScript actif (nécessaire), magasin de données non persistant comme `HTMLView`, et un `NavigationDeciding` qui n'autorise que les hôtes `youtube-nocookie.com` et `youtube.com` ; tout lien cliqué s'ouvre dans le navigateur, tout le reste est annulé. Lecture inline autorisée, plein écran laissé au lecteur YouTube.
-- **Arrêt à la sélection d'un autre article** : la vue est recréée par identifiant d'article (`.id(videoID)`), donc l'ancienne `WebPage` est détruite et la lecture s'arrête, comme `dismantleNSView` pour l'audio.
-- **Repli sans détection** : l'erreur d'intégration se produit dans l'iframe de YouTube, hors de portée de l'app sans API IFrame. Un bouton « Ouvrir sur YouTube » est donc toujours affiché sous le lecteur, en plus du bouton « Ouvrir dans le navigateur » de la barre d'outils.
-- **La vidéo tient lieu de contenu** : quand `Library.displayedContent` est nil et qu'il y a une vidéo, `ArticleDetailView` n'affiche pas `ContentUnavailableView` et le lecteur n'est plus plafonné en hauteur (il garde son ratio 16/9 sur la largeur du panneau). Avec un contenu, le plafond de 360 pt reste. `displayedContent` lui-même ne change pas : il alimente aussi les citations, la progression et le résumé, qui n'ont rien à lire dans une vidéo.
-- **Pas de réglage** : « Ouvrir dans le navigateur » reste une action explicite de l'utilisateur et ne remplace pas le lecteur.
+- **Separate player, no iframe in the content.** A second `WebPage` (`VideoPlayer`), inserted like `EpisodePlayer`, loads the embed URL `https://www.youtube-nocookie.com/embed/<ID>`. The article's content, the CSP and the `dropsScriptsAndIframes` test do not change. Alternative rejected: injecting the iframe into the article's HTML, which would force enabling JavaScript for all feed content and opening the CSP.
+- **Identifier extraction in CairnCore**: `Library.youtubeVideoID(in link: String?) -> String?`, a pure testable function. Accepts `youtube.com`/`www.`/`m.` with `/watch?v=ID` and `youtu.be/ID`; the identifier must match `[A-Za-z0-9_-]{11}`, which avoids injecting anything else into the embed URL. The rest (channel, playlist, Shorts) returns nil.
+- **Isolation of the player's `WebPage`**: JavaScript enabled (necessary), non-persistent data store like `HTMLView`, and a `NavigationDeciding` that only allows the hosts `youtube-nocookie.com` and `youtube.com`; any clicked link opens in the browser, everything else is cancelled. Inline playback allowed, full screen left to the YouTube player.
+- **Stop when another article is selected**: the view is recreated per article identifier (`.id(videoID)`), so the old `WebPage` is destroyed and playback stops, like `dismantleNSView` for audio.
+- **Fallback without detection**: the embedding error occurs inside YouTube's iframe, out of the app's reach without the IFrame API. An "Open on YouTube" button is therefore always displayed below the player, in addition to the toolbar's "Open in browser" button.
+- **The video stands in for content**: when `Library.displayedContent` is nil and there is a video, `ArticleDetailView` does not display `ContentUnavailableView` and the player is no longer capped in height (it keeps its 16/9 ratio over the pane width). With content, the 360 pt cap stays. `displayedContent` itself does not change: it also feeds quotes, progress and the summary, which have nothing to read in a video.
+- **No setting**: "Open in browser" remains an explicit user action and does not replace the player.
 
 ## Risks / Trade-offs
 
-- [YouTube refuse l'embed sans référent (erreur 153), constaté dans Cairn Dev] → la requête de l'embed envoie `Referer: https://www.youtube-nocookie.com/`, ce qui corrige l'erreur. Repli si cela cesse de marcher : page HTML minimale avec `baseURL` `youtube-nocookie.com`.
-- [JavaScript actif dans une vue web, avec du contenu tiers] → domaines limités par le décideur de navigation, magasin non persistant, aucun accès au contenu des flux.
-- [Consommation et pistage] → `youtube-nocookie.com` et magasin non persistant ; le trafic vers YouTube n'a lieu que si l'utilisateur ouvre l'article.
-- [Les articles ouverts automatiquement chargent le lecteur] → il ne démarre pas la lecture tant que l'utilisateur ne clique pas (pas d'autoplay).
+- [YouTube refuses the embed without a referrer (error 153), observed in Cairn Dev] → the embed request sends `Referer: https://www.youtube-nocookie.com/`, which fixes the error. Fallback if this stops working: a minimal HTML page with `baseURL` `youtube-nocookie.com`.
+- [JavaScript enabled in a web view, with third-party content] → domains limited by the navigation decider, non-persistent store, no access to feed content.
+- [Consumption and tracking] → `youtube-nocookie.com` and non-persistent store; traffic to YouTube only occurs if the user opens the article.
+- [Automatically opened articles load the player] → it does not start playback until the user clicks (no autoplay).

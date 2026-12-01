@@ -2,28 +2,28 @@
 
 ## Why
 
-Le résumé quotidien est produit automatiquement chaque jour, sans moyen de l'arrêter : un utilisateur qui ne s'en sert pas paie quand même un appel au moteur d'IA par jour, local ou Ollama, et voit sa liste de résumés se remplir.
+The daily digest is produced automatically every day, with no way to stop it: a user who does not use it still pays one call to the AI engine per day, local or Ollama, and sees their digest list fill up.
 
 ## What Changes
 
-- Un interrupteur « Résumé automatique » dans la section Résumé quotidien des Réglages, activé par défaut (comportement actuel).
-- Désactivé : aucun résumé n'est produit automatiquement, ni à l'heure réglée, ni en rattrapage au lancement, donc aucune notification « résumé prêt ».
-- Inchangé quand il est désactivé : la génération à la demande (bouton « Générer un résumé », menu « Générer le résumé maintenant »), l'entrée « Résumés quotidiens » de la barre latérale, les résumés déjà produits et leur conservation.
-- Désactivé, l'heure du résumé et l'interrupteur de notification sont grisés dans les Réglages, et le volet des résumés vides n'annonce plus d'heure de prochain résumé.
-- Réactivé après l'heure réglée, sans tentative ce jour-là, le résumé du jour est produit tout de suite, comme quand on avance l'heure.
+- An "Automatic digest" switch in the Daily digest section of Settings, enabled by default (current behavior).
+- Disabled: no digest is produced automatically, neither at the set time nor as a catch-up at launch, hence no "digest ready" notification.
+- Unchanged when it is disabled: on-demand generation ("Generate a digest" button, "Generate Digest Now" menu), the "Daily digests" sidebar entry, the digests already produced and their retention.
+- When disabled, the digest time and the notification switch are greyed out in Settings, and the empty digests pane no longer announces a time for the next digest.
+- Re-enabled after the set time, with no attempt that day, today's digest is produced right away, as when the time is moved earlier.
 
 ## Capabilities
 
 ### New Capabilities
 
-Aucune.
+None.
 
 ### Modified Capabilities
 
-- `daily-digest` : nouvel interrupteur du résumé automatique ; l'heure réglée et le rattrapage au lancement ne s'appliquent que lorsqu'il est activé ; Réglages et volet sans résumé reflètent son état.
+- `daily-digest`: new automatic digest switch; the set time and the launch catch-up only apply when it is enabled; Settings and the pane without a digest reflect its state.
 
 ## Impact
 
-- `App/DigestViews.swift` : clé et valeur par défaut du réglage (`DigestSettings`), interrupteur et grisage dans `SettingsView`, texte du volet vide (`DigestDetail`).
-- `App/AppState.swift` : aucune modification attendue, la boucle de planification passant par `DigestSettings.isDue`.
-- Aucun impact sur `CairnCore`, les données ni la génération manuelle.
+- `App/DigestViews.swift`: setting key and default value (`DigestSettings`), switch and greying out in `SettingsView`, empty pane text (`DigestDetail`).
+- `App/AppState.swift`: no change expected, the scheduling loop going through `DigestSettings.isDue`.
+- No impact on `CairnCore`, the data or manual generation.

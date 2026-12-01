@@ -2,44 +2,44 @@
 
 ## Context
 
-Voir proposal.md pour le pourquoi. Aujourd'hui « garder » est porté par `Article.isKept`/`keptAt`/`cairn`, la purge (`Library.purge`) épargne `isKept`, et l'état lu est écrit directement (`article.isRead = …`) à une dizaine d'endroits de l'app (sélection, menus, « Tout marquer comme lu », marquer un abonnement ou un dossier comme lu). Le schéma doit rester compatible CloudKit : propriétés avec valeur par défaut ou optionnelles.
+See proposal.md for the why. Today "keep" is carried by `Article.isKept`/`keptAt`/`cairn`, the purge (`Library.purge`) spares `isKept`, and the read state is written directly (`article.isRead = …`) in about ten places in the app (selection, menus, "Mark all as read", marking a subscription or a folder as read). The schema must stay CloudKit-compatible: properties with a default value or optional.
 
 ## Goals / Non-Goals
 
 **Goals:**
-- Une file distincte des cairns, qui se vide d'elle-même à la lecture, sans toucher aux nombreux endroits qui écrivent `isRead`.
+- A queue separate from cairns, which empties itself on reading, without touching the many places that write `isRead`.
 
 **Non-Goals:**
-- Expiration automatique de la file après N jours.
-- Indexation Spotlight et export Markdown de la file (seuls les articles gardés y vont).
-- Réordonner la file à la main.
+- Automatic expiry of the queue after N days.
+- Spotlight indexing and Markdown export of the queue (only kept articles go there).
+- Manually reordering the queue.
 
 ## Decisions
 
-### Une date `readLaterAt: Date?`, appartenance dérivée de l'état lu
-`Article.readLaterAt` (nil par défaut, donc compatible CloudKit, sans migration). Un article est **dans la file** quand `readLaterAt != nil && !isRead`. La sortie à la lecture est donc gratuite : aucun des points qui écrivent `isRead` n'a à changer, y compris la synchronisation iCloud d'un autre Mac.
-- Ajouter : `readLaterAt = now`, `isRead = false`. Retirer : `readLaterAt = nil`.
-- Conséquence assumée (spec « Remettre en non lu ») : un article lu puis remis en non lu revient dans la file, à sa place (la date est conservée). C'est cohérent : « non lu » veut dire « encore à lire ».
-- Alternative écartée : un booléen effacé à chaque passage en lu. Il faudrait intercepter toutes les écritures de `isRead` (ou un `didSet`, non fiable avec `@Model` et la synchro), pour un gain nul.
-- `Library.readLater(_:now:)` et `Library.removeFromReadLater(_:)` comme pour `keep`/`unkeep`, et `Article.isQueued` (calculé, `@Transient` inutile) pour l'UI.
+### A `readLaterAt: Date?` date, membership derived from the read state
+`Article.readLaterAt` (nil by default, hence CloudKit-compatible, no migration). An article is **in the queue** when `readLaterAt != nil && !isRead`. Leaving the queue on reading is therefore free: none of the places that write `isRead` has to change, including iCloud sync from another Mac.
+- Add: `readLaterAt = now`, `isRead = false`. Remove: `readLaterAt = nil`.
+- Accepted consequence (spec "Mark as unread again"): an article read then put back to unread returns to the queue, at its place (the date is kept). This is consistent: "unread" means "still to read".
+- Rejected alternative: a boolean cleared each time it goes to read. All writes of `isRead` would have to be intercepted (or a `didSet`, unreliable with `@Model` and sync), for no gain.
+- `Library.readLater(_:now:)` and `Library.removeFromReadLater(_:)` like `keep`/`unkeep`, and `Article.isQueued` (computed, `@Transient` unnecessary) for the UI.
 
-### Indépendant de « garder »
-La file ne touche ni `isKept`, ni `cairn`, ni note, ni tags. Un article gardé peut aussi être dans la file ; garder un article de la file ne l'en retire pas (les deux intentions sont différentes : « à lire » vs « à conserver »).
+### Independent of "keep"
+The queue touches neither `isKept`, nor `cairn`, nor note, nor tags. A kept article can also be in the queue; keeping an article of the queue does not remove it from it (the two intents are different: "to read" vs "to keep").
 
 ### Purge
-Le prédicat devient `!$0.isKept && ($0.readLaterAt == nil || $0.isRead) && $0.publishedAt < cutoff`. Un article lu de la file redevient purgeable normalement. À vérifier : `#Predicate` SwiftData accepte la comparaison d'un optionnel à `nil` (sinon filtrer les candidats en mémoire après le fetch, la liste est petite).
+The predicate becomes `!$0.isKept && ($0.readLaterAt == nil || $0.isRead) && $0.publishedAt < cutoff`. A read article of the queue becomes purgeable normally again. To verify: SwiftData's `#Predicate` accepts comparing an optional to `nil` (otherwise filter the candidates in memory after the fetch, the list is small).
 
-### Vue et liste
-`SidebarItem.readLater`, entrée sous « Aujourd'hui » (icône `eyeglasses`, comme la liste de lecture de Safari), compteur = nombre d'articles dans la file. Liste : articles `isQueued` **ou sélectionnés**, triés par `readLaterAt` décroissant. Inclure la sélection garde la ligne de l'article qu'on lit jusqu'à ce qu'on en choisisse un autre ; le filtre « Non lus » n'est pas changé.
+### View and list
+`SidebarItem.readLater`, entry under "Today" (`eyeglasses` icon, like Safari's reading list), counter = number of articles in the queue. List: articles that are `isQueued` **or selected**, sorted by `readLaterAt` descending. Including the selection keeps the row of the article being read until another one is chosen; the "Unread only" filter is not changed.
 
 ### Action
-Un `ReadLaterButton(articles:)` à côté de `KeepButton` dans `ArticleMenuItems` (donc menu contextuel et menu Article, même ordre) et dans la barre d'outils du volet de lecture. Bascule : « Retirer de Lire plus tard » si tous sont dans la file, sinon « Lire plus tard ». Raccourci ⇧⌘D (liste de lecture de Safari), libre dans l'app.
+A `ReadLaterButton(articles:)` next to `KeepButton` in `ArticleMenuItems` (hence context menu and Article menu, same order) and in the reading pane toolbar. Toggle: "Remove from Read later" if all are in the queue, otherwise "Read later". Shortcut ⇧⌘D (Safari's reading list), free in the app.
 
-### Sauvegarde
-`ArticleEntry.readLaterAt: Date?` optionnel : les anciennes sauvegardes se décodent (nil) et la restauration recopie la date.
+### Backup
+`ArticleEntry.readLaterAt: Date?` optional: old backups decode (nil) and the restore copies the date back.
 
 ## Risks / Trade-offs
 
-- [Article remis en non lu par erreur revient dans la file] → voulu, et « Retirer de Lire plus tard » reste à un raccourci.
-- [`readLaterAt` reste posé sur des articles lus] → sans effet visible ; il est purgé avec l'article. Pas de nettoyage.
-- [Prédicat avec optionnel refusé par SwiftData à l'exécution] → test de purge dans `LibraryTests` ; repli en filtrage mémoire.
+- [Article put back to unread by mistake returns to the queue] → intended, and "Remove from Read later" is one shortcut away.
+- [`readLaterAt` stays set on read articles] → no visible effect; it is purged with the article. No cleanup.
+- [Predicate with an optional rejected by SwiftData at runtime] → purge test in `LibraryTests`; fallback to in-memory filtering.

@@ -2,26 +2,26 @@
 
 ## Why
 
-La taille du texte des articles est fixe (15 px pour le contenu), ce qui fatigue la lecture sur grand écran ou à distance. Et l'icône de la source sur chaque ligne de la liste d'articles prend de la place qu'on peut préférer donner aux titres, alors qu'elle n'est pas désactivable.
+The article text size is fixed (15 px for the content), which tires reading on a large screen or from a distance. And the source icon on each row of the article list takes up space you may prefer to give to titles, yet it cannot be turned off.
 
 ## What Changes
 
-- Le menu Présentation propose « Agrandir le texte » (⌘+), « Réduire le texte » (⌘−) et « Taille normale » (⌘0). La taille s'applique à tout le panneau de lecture : titre, ligne source et date, contenu. Elle est bornée par un minimum et un maximum.
-- Le menu Présentation propose une case « Icônes dans la liste d'articles », cochée par défaut. Décochée, les lignes de la liste d'articles n'affichent plus l'icône de la source. La barre latérale et l'en-tête de l'article gardent leurs icônes, et la pastille bleue des non lus reste.
-- Les deux réglages sont conservés d'un lancement à l'autre, sur ce Mac.
-- Pas de fenêtre Réglages : le menu Présentation suffit pour deux réglages.
+- The View menu offers "Increase Text Size" (⌘+), "Decrease Text Size" (⌘−) and "Actual Size" (⌘0). The size applies to the whole reading pane: title, source and date line, content. It is bounded by a minimum and a maximum.
+- The View menu offers an "Icons in the Article List" checkbox, checked by default. Unchecked, the article list rows no longer show the source icon. The sidebar and the article header keep their icons, and the blue unread dot stays.
+- Both settings are kept from one launch to the next, on this Mac.
+- No Settings window: the View menu is enough for two settings.
 
 ## Capabilities
 
 ### New Capabilities
-<!-- Aucune. -->
+<!-- None. -->
 
 ### Modified Capabilities
-- `article-reading` : ajout d'une exigence de taille du texte du panneau de lecture, réglable et conservée.
-- `feed-icons` : l'icône sur les lignes de la liste d'articles devient désactivable ; la barre latérale et l'en-tête de l'article restent inchangés.
+- `article-reading`: addition of a requirement for the reading pane text size, adjustable and kept.
+- `feed-icons`: the icon on the article list rows can be turned off; the sidebar and the article header remain unchanged.
 
 ## Impact
 
-- **Code** : `App/CairnApp.swift` (commandes du menu Présentation) ; `App/ArticleDetailView.swift` (taille du titre et de la ligne source) ; `App/HTMLView.swift` (taille du contenu) ; `App/ContentView.swift` (icône des lignes de la liste).
-- **Données** : deux préférences locales (UserDefaults), pas de changement du modèle ni de la synchro.
-- **Dépendances** : aucune nouvelle.
+- **Code**: `App/CairnApp.swift` (View menu commands); `App/ArticleDetailView.swift` (title and source line size); `App/HTMLView.swift` (content size); `App/ContentView.swift` (list row icon).
+- **Data**: two local preferences (UserDefaults), no change to the model or to sync.
+- **Dependencies**: none new.

@@ -317,7 +317,7 @@ public enum Library {
         return words == 0 ? nil : max(1, Int((Double(words) / Double(wordsPerMinute)).rounded()))
     }
 
-    /// Articles of feeds set to "Toujours charger les articles complets", published since it was turned on, whose full
+    /// Articles of feeds set to "Always load full articles", published since it was turned on, whose full
     /// text was never attempted. Newest first.
     public static func articlesAwaitingFullContent(context: ModelContext) throws -> [Article] {
         try context.fetch(FetchDescriptor<Feed>()).flatMap { feed -> [Article] in
@@ -630,7 +630,7 @@ public enum Library {
     }
 
     /// Case- and diacritic-insensitive search over title, content, note and tag names.
-    // shortcut: linear in-memory scan over the listed articles (all received ones in "Tous les articles"), replace with
+    // shortcut: linear in-memory scan over the listed articles (all received ones in "All articles"), replace with
     // an index if a list grows past ~10k articles or typing lags.
     public static func search(_ query: String, in articles: [Article]) -> [Article] {
         let query = query.trimmingCharacters(in: .whitespacesAndNewlines)

@@ -1,12 +1,12 @@
 ## ADDED Requirements
 
-### Requirement: S'abonner depuis un lien feed:
-Le système SHALL ouvrir les liens `feed:`, sous la forme `feed:` suivi d'une adresse complète ou `feed://` suivi d'une adresse sans schéma, en affichant « Ajouter un abonnement » pré-rempli de l'adresse du flux. L'abonnement MUST n'être ajouté qu'après confirmation de l'utilisateur, comme une adresse saisie.
+### Requirement: Subscribe from a feed: link
+The system SHALL open `feed:` links, in the form `feed:` followed by a full address or `feed://` followed by an address without a scheme, by showing "Add Subscription" pre-filled with the feed's address. The subscription MUST be added only after the user's confirmation, like a typed address.
 
-#### Scenario: Lien avec adresse complète
-- **WHEN** l'utilisateur ouvre le lien `feed:https://exemple.com/rss`
-- **THEN** Cairn passe au premier plan et propose d'ajouter `https://exemple.com/rss`
+#### Scenario: Link with a full address
+- **WHEN** the user opens the link `feed:https://example.com/rss`
+- **THEN** Cairn comes to the foreground and offers to add `https://example.com/rss`
 
-#### Scenario: Lien sans schéma
-- **WHEN** l'utilisateur ouvre le lien `feed://exemple.com/rss`
-- **THEN** Cairn propose d'ajouter `exemple.com/rss`, complété en https comme une adresse saisie
+#### Scenario: Link without a scheme
+- **WHEN** the user opens the link `feed://example.com/rss`
+- **THEN** Cairn offers to add `example.com/rss`, completed to https like a typed address

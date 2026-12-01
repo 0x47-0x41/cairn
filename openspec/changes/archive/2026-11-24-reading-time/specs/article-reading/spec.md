@@ -2,33 +2,33 @@
 
 ## ADDED Requirements
 
-### Requirement: Temps de lecture estimé
-Le système SHALL afficher le temps de lecture estimé d'un article dans son en-tête et dans sa ligne de la liste, calculé depuis son texte lisible (le texte intégral s'il est chargé, sinon le contenu du flux) à 230 mots par minute, arrondi à la minute la plus proche et d'au moins 1 minute. Un article sans texte MUST NOT afficher de temps.
+### Requirement: Estimated reading time
+The system SHALL show the estimated reading time of an article in its header and in its list row, computed from its readable text (the full text if loaded, otherwise the feed content) at 230 words per minute, rounded to the nearest minute and at least 1 minute. An article without text MUST NOT show a time.
 
-#### Scenario: Article de quatorze minutes
-- **GIVEN** un article de 3 200 mots
-- **WHEN** l'utilisateur le sélectionne
-- **THEN** son en-tête affiche « · 14 min read » après la date, et sa ligne de la liste affiche « 14 min » avec l'icône de chronomètre à côté de la source
+#### Scenario: Fourteen-minute article
+- **GIVEN** an article of 3,200 words
+- **WHEN** the user selects it
+- **THEN** its header shows "· 14 min read" after the date, and its list row shows "14 min" with the stopwatch icon next to the source
 
-#### Scenario: Place dans la liste
-- **WHEN** la ligne d'un article affiche son temps de lecture
-- **THEN** il suit le nom de la source, avec une icône de chronomètre, et la date relative reste seule à droite
+#### Scenario: Place in the list
+- **WHEN** an article's row shows its reading time
+- **THEN** it follows the source name, with a stopwatch icon, and the relative date stays alone on the right
 
-#### Scenario: Article très court
-- **GIVEN** un article de quelques mots
-- **WHEN** il est affiché
-- **THEN** son temps de lecture est de 1 minute
+#### Scenario: Very short article
+- **GIVEN** an article of a few words
+- **WHEN** it is displayed
+- **THEN** its reading time is 1 minute
 
-#### Scenario: Article sans contenu
-- **GIVEN** un article dont le flux ne fournit aucun texte
-- **WHEN** il est affiché
-- **THEN** ni l'en-tête ni la ligne de la liste n'affichent de temps de lecture
+#### Scenario: Article without content
+- **GIVEN** an article for which the feed provides no text
+- **WHEN** it is displayed
+- **THEN** neither the header nor the list row shows a reading time
 
-#### Scenario: Texte intégral chargé
-- **GIVEN** un article dont le flux ne donne qu'un extrait
-- **WHEN** l'utilisateur charge le texte intégral
-- **THEN** le temps de lecture est recalculé sur le texte intégral
+#### Scenario: Full text loaded
+- **GIVEN** an article for which the feed gives only an excerpt
+- **WHEN** the user loads the full text
+- **THEN** the reading time is recomputed on the full text
 
-#### Scenario: Libellé localisé
-- **WHEN** l'application est en français
-- **THEN** l'en-tête affiche « min de lecture » au lieu de « min read »
+#### Scenario: Localized label
+- **WHEN** the application is in French
+- **THEN** the header shows "min de lecture" instead of "min read"

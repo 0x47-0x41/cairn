@@ -2,76 +2,76 @@
 
 ## Context
 
-- `FeedParser` ne lit aujourd'hui que le titre du flux et ses items ; FeedKit expose pourtant les champs utiles : Atom `icon`, JSON Feed `favicon`, `icon` et `home_page_url`, RSS/RDF `channel.link` (lien du site). Atom n'a pas de lien de site direct : le lien `alternate` du flux en tient lieu.
-- `FeedFetcher` télécharge et parse les flux en parallèle (6 à la fois) ; `Library.refreshAll` applique les résultats sur le contexte principal. Les articles sont ingérés sans jamais être modifiés ensuite.
-- Le schéma SwiftData doit rester compatible CloudKit : propriétés optionnelles ou avec valeur par défaut, pas de `.unique`.
-- L'app est sandboxée avec `network.client` : les requêtes vers les sites sont déjà autorisées.
-- Un article garde `sourceTitle` pour survivre à la suppression de son abonnement (`Library.delete(_ feed:)` supprime les non gardés et laisse `nullify` détacher les gardés).
+- `FeedParser` currently reads only the feed title and its items; yet FeedKit exposes the useful fields: Atom `icon`, JSON Feed `favicon`, `icon` and `home_page_url`, RSS/RDF `channel.link` (site link). Atom has no direct site link: the feed's `alternate` link stands in for it.
+- `FeedFetcher` downloads and parses feeds in parallel (6 at a time); `Library.refreshAll` applies the results on the main context. Articles are ingested and never modified afterwards.
+- The SwiftData schema must stay CloudKit-compatible: optional properties or properties with a default value, no `.unique`.
+- The app is sandboxed with `network.client`: requests to sites are already allowed.
+- An article keeps `sourceTitle` to survive the deletion of its subscription (`Library.delete(_ feed:)` deletes the unkept ones and lets `nullify` detach the kept ones).
 
 ## Goals / Non-Goals
 
 **Goals:**
-- Une recherche d'icône testable sans réseau, avec le `StubProtocol` existant.
-- Aucune requête d'icône sur le chemin critique de l'affichage des articles.
+- An icon lookup testable without network, with the existing `StubProtocol`.
+- No icon request on the critical path of displaying articles.
 
 **Non-Goals:**
-- Icône par article (seule la source compte).
-- Retour visuel pendant la recherche (l'icône générique en tient lieu).
-- Réglage de la fréquence de revérification.
+- Icon per article (only the source matters).
+- Visual feedback during the lookup (the generic icon stands in for it).
+- Setting for the recheck frequency.
 
 ## Decisions
 
-### Ordre de recherche : flux, page d'accueil, emplacements conventionnels
-1. **Flux** : Atom `icon`, JSON Feed `icon` puis `favicon` (`icon` fait 512 px selon la spécification JSON Feed, `favicon` 64 px). On ignore volontairement RSS `<image>` et Atom `logo` : ce sont des logos souvent larges et rectangulaires, illisibles à 16 pt.
-2. **Page d'accueil** : URL du site = lien de site du flux (RSS `channel.link`, Atom `alternate`, JSON `home_page_url`), sinon l'origine de l'URL du flux. On y cherche le premier `<link rel>` contenant le jeton `icon` (`icon`, `shortcut icon`, `apple-touch-icon`) et on résout son `href` par rapport à l'URL finale de la page (après redirections).
-3. **Conventionnel** : `/apple-touch-icon.png`, puis `/favicon.ico`, à l'origine du site.
+### Lookup order: feed, home page, conventional locations
+1. **Feed**: Atom `icon`, JSON Feed `icon` then `favicon` (`icon` is 512 px according to the JSON Feed specification, `favicon` 64 px). RSS `<image>` and Atom `logo` are deliberately ignored: they are often wide, rectangular logos, unreadable at 16 pt.
+2. **Home page**: site URL = the feed's site link (RSS `channel.link`, Atom `alternate`, JSON `home_page_url`), otherwise the origin of the feed URL. There we look for the first `<link rel>` containing the token `icon` (`icon`, `shortcut icon`, `apple-touch-icon`) and resolve its `href` against the final URL of the page (after redirects).
+3. **Conventional**: `/apple-touch-icon.png`, then `/favicon.ico`, at the origin of the site.
 
-Les icônes déclarées par la page sont essayées de la meilleure à la moins bonne : `apple-touch-icon` d'abord (180 px en général, opaque, conçue pour être découpée en forme arrondie), puis selon l'attribut `sizes`, le plus grand d'abord (`any`, vectoriel, avant toute taille ; sans `sizes`, en dernier) ; à égalité, l'ordre du document. Une favicon de 16 px agrandie dans le cercle de la liste (environ 58 px) est floue : la résolution compte plus que l'ordre de déclaration.
+The icons declared by the page are tried from best to worst: `apple-touch-icon` first (usually 180 px, opaque, designed to be cut into a rounded shape), then by the `sizes` attribute, largest first (`any`, vector, before any size; without `sizes`, last); on a tie, document order. A 16 px favicon enlarged in the list circle (about 58 px) is blurry: resolution matters more than declaration order.
 
-Chaque candidat n'est retenu que si les données se décodent en image (`NSImage(data:)`, qui lit PNG, ICO, GIF, JPEG et SVG). Sinon on passe au suivant. Il doit aussi être visible : au moins un pixel à moitié opaque une fois réduit à 64 px. Certains sites servent une icône « fantôme » quasi transparente, invisible sur n'importe quel fond.
+Each candidate is kept only if the data decodes as an image (`NSImage(data:)`, which reads PNG, ICO, GIF, JPEG and SVG). Otherwise we move on to the next one. It must also be visible: at least one pixel half opaque once reduced to 64 px. Some sites serve a nearly transparent "ghost" icon, invisible on any background.
 
-- Alternative écartée : un service tiers de favicons (Google, DuckDuckGo). Plus simple et plus fiable, mais il révèle la liste des abonnements à un tiers.
-- Alternative écartée : uniquement `/favicon.ico`. Beaucoup de sites récents ne servent leur icône qu'au chemin déclaré dans leur HTML.
+- Rejected alternative: a third-party favicon service (Google, DuckDuckGo). Simpler and more reliable, but it reveals the list of subscriptions to a third party.
+- Rejected alternative: `/favicon.ico` only. Many recent sites serve their icon only at the path declared in their HTML.
 
-### Lecture du HTML par expression régulière bornée
-Pas de parseur HTML dans le projet, et en ajouter un pour une seule balise ne vaut pas une dépendance. On lit au plus les 256 Ko premiers octets de la page, on s'arrête à `</head>` et on extrait les balises `<link …>` par expression régulière, insensible à la casse et à l'ordre des attributs.
-- `shortcut: pas de vrai parseur HTML, balises <link> mal formées ou générées en JavaScript ignorées ; passer à un parseur si des sites courants échouent.` Ce commentaire ira dans le code.
+### HTML reading by bounded regular expression
+There is no HTML parser in the project, and adding one for a single tag is not worth a dependency. We read at most the first 256 KB of the page, stop at `</head>` and extract the `<link …>` tags by regular expression, case-insensitive and independent of attribute order.
+- `shortcut: no real HTML parser, malformed <link> tags or ones generated in JavaScript are ignored; switch to a parser if common sites fail.` This comment will go in the code.
 
-### Stockage : données de l'icône sur le `Feed`, en stockage externe
-- `Feed.iconData: Data?` avec `@Attribute(.externalStorage)` (compatible CloudKit, gardé hors de la ligne SQLite).
-- `Feed.iconCheckedAt: Date?` : date de la dernière recherche, réussie ou non.
-- `Article.sourceIconData: Data?` (stockage externe) : rempli uniquement par `Library.delete(_ feed:)` sur les articles gardés, juste avant de supprimer l'abonnement. Pas de copie à l'ingestion : elle dupliquerait l'icône sur chaque article alors que seuls les orphelins en ont besoin.
-- L'affichage lit `article.feed?.iconData ?? article.sourceIconData`.
-- Taille maximale acceptée : 512 Ko. Au-delà, le candidat est ignoré (protection contre une « icône » qui serait un gros fichier).
-- Alternative écartée : un cache de fichiers dans `Caches/`. Le système peut le purger à tout moment, il faudrait le resynchroniser avec la base, et il ne suivrait pas une future synchronisation CloudKit.
+### Storage: icon data on the `Feed`, in external storage
+- `Feed.iconData: Data?` with `@Attribute(.externalStorage)` (CloudKit-compatible, kept out of the SQLite row).
+- `Feed.iconCheckedAt: Date?`: date of the last lookup, successful or not.
+- `Article.sourceIconData: Data?` (external storage): filled only by `Library.delete(_ feed:)` on kept articles, just before deleting the subscription. No copy at ingestion: it would duplicate the icon on every article while only orphans need it.
+- Display reads `article.feed?.iconData ?? article.sourceIconData`.
+- Maximum accepted size: 512 KB. Beyond that, the candidate is ignored (protection against an "icon" that is actually a big file).
+- Rejected alternative: a file cache in `Caches/`. The system can purge it at any time, it would have to be resynchronized with the database, and it would not follow a future CloudKit sync.
 
-### Déclenchement : après le rafraîchissement, au plus tous les 7 jours
-- `Library.refreshIcons(context:fetcher:now:)` sélectionne les abonnements dont `iconCheckedAt` est nul ou date de plus de 7 jours, lance les recherches en parallèle (même limite de 6 que les flux) et applique les résultats sur le contexte principal : `iconData` n'est remplacé que par une nouvelle icône trouvée, `iconCheckedAt` est mis à jour dans tous les cas.
-- Appelé à la fin de `AppState.refresh()`, une fois les articles ingérés et enregistrés, et après l'ajout d'un abonnement. L'indicateur de rafraîchissement couvre aussi cette étape. La règle des 7 jours la rend rare.
-- Les champs d'icône déclarés par le flux sont connus au moment du parse : `ParsedFeed` gagne `siteURL` et `iconURL`, transmis à la recherche pour éviter un second téléchargement du flux. L'ingestion les recopie sur le `Feed` dans deux propriétés `@Transient` (`siteURLHint`, `iconURLHint`) : en mémoire seulement, elles ne touchent pas au schéma et `refreshIcons` les relit sur les mêmes objets du contexte principal sans changer de signature. Pour les abonnements qui ne sont pas rafraîchis avec succès dans la session (flux en erreur), la recherche part de l'origine de l'URL du flux.
-  - Alternative écartée : enregistrer ces URL dans la base. Deux colonnes de plus pour une information qui se relit à chaque rafraîchissement.
-- Un intervalle unique de 7 jours, que la recherche ait abouti ou non : il espace les nouvelles tentatives après un échec et suit les changements d'icône, sans deux règles à maintenir.
+### Triggering: after the refresh, at most every 7 days
+- `Library.refreshIcons(context:fetcher:now:)` selects the subscriptions whose `iconCheckedAt` is nil or more than 7 days old, runs the lookups in parallel (same limit of 6 as feeds) and applies the results on the main context: `iconData` is replaced only by a newly found icon, `iconCheckedAt` is updated in all cases.
+- Called at the end of `AppState.refresh()`, once the articles are ingested and saved, and after a subscription is added. The refresh indicator also covers this step. The 7-day rule makes it rare.
+- The icon fields declared by the feed are known at parse time: `ParsedFeed` gains `siteURL` and `iconURL`, passed to the lookup to avoid a second download of the feed. Ingestion copies them onto the `Feed` in two `@Transient` properties (`siteURLHint`, `iconURLHint`): in memory only, they do not touch the schema and `refreshIcons` rereads them on the same objects of the main context without changing signature. For subscriptions that are not refreshed successfully in the session (feed in error), the lookup starts from the origin of the feed URL.
+  - Rejected alternative: storing these URLs in the database. Two more columns for information that is reread at each refresh.
+- A single 7-day interval, whether the lookup succeeded or not: it spaces out retries after a failure and follows icon changes, without two rules to maintain.
 
-### Affichage : une vue `SourceIcon` partagée
-- Une seule vue SwiftUI dans `App` prend des `Data?` et affiche l'image redimensionnée (`resizable`, `scaledToFit`), ou le symbole générique `dot.radiowaves.up.forward` si les données sont absentes ou illisibles. Les deux sont posés en surimpression d'un symbole `circle` masqué, qui fixe le cadre : l'icône prend ainsi la taille et la ligne de base qu'aurait un symbole dans le texte courant, y compris le réglage de taille des icônes de la barre latérale.
-  - Alternative écartée : `@ScaledMetric`, qui ne suit pas la taille du texte sur macOS ; et un calcul à partir de `NSFont`, qui ignorerait le réglage de la barre latérale.
-- Le décodage `NSImage(data:)` étant coûteux dans une liste, l'image décodée est mise en cache en mémoire par identité de données (`NSCache` clé = hash des données). `shortcut: cache sans éviction fine ; à revoir si la mémoire devient un sujet avec des centaines d'abonnements.`
-- L'icône est posée sur un cercle `glassEffect(.regular, in: .circle)` (Liquid Glass), toujours avec une marge, selon sa forme lue une fois au décodage (quatre coins opaques ou non) :
-  - **carrée pleine** : rognée en rond à 80 % du diamètre, comme une icône d'app ; l'anneau de verre visible autour évite qu'une photo touche le bord ;
-  - **détourée**, et le repli générique : centrée à 62 % du diamètre.
-  - Alternatives écartées : remplir tout le cercle (la photo touche le bord) ; limiter l'agrandissement des petits logos à 2× et teinter le verre de leur couleur (petits logos perdus dans le cercle, et la teinte noyait certains logos dans leur propre couleur).
-- Emplacements : ligne d'abonnement de `SidebarView` et en-tête de `ArticleDetailView`, à la taille du texte ; à gauche de chaque ligne de `ArticleListView`, à un diamètre fixe.
-- Diamètre fixe de la liste : hauteur d'une ligne dont le titre occupe ses deux lignes autorisées (2 lignes `body` + 1 ligne `caption` + l'espacement de 2 pt), calculée une fois à partir des polices système (`NSLayoutManager.defaultLineHeight`). Toutes les lignes ont ainsi le même cercle, et une ligne au titre court prend cette hauteur.
-  - Alternative écartée : mesurer chaque ligne (`GeometryReader`) ; les cercles varieraient d'une ligne à l'autre.
+### Display: a shared `SourceIcon` view
+- A single SwiftUI view in `App` takes `Data?` and displays the resized image (`resizable`, `scaledToFit`), or the generic symbol `dot.radiowaves.up.forward` if the data is missing or unreadable. Both are overlaid on a hidden `circle` symbol, which sets the frame: the icon thus takes the size and baseline a symbol would have in body text, including the sidebar icon size setting.
+  - Rejected alternative: `@ScaledMetric`, which does not follow text size on macOS; and a computation from `NSFont`, which would ignore the sidebar setting.
+- Since `NSImage(data:)` decoding is costly in a list, the decoded image is cached in memory by data identity (`NSCache`, key = hash of the data). `shortcut: cache without fine-grained eviction; revisit if memory becomes an issue with hundreds of subscriptions.`
+- The icon is placed on a `glassEffect(.regular, in: .circle)` circle (Liquid Glass), always with a margin, according to its shape read once at decoding (four corners opaque or not):
+  - **full square**: cropped to a circle at 80% of the diameter, like an app icon; the visible glass ring around it keeps a photo from touching the edge;
+  - **cut out**, and the generic fallback: centered at 62% of the diameter.
+  - Rejected alternatives: filling the whole circle (the photo touches the edge); limiting the enlargement of small logos to 2× and tinting the glass with their color (small logos lost in the circle, and the tint drowned some logos in their own color).
+- Locations: subscription row of `SidebarView` and header of `ArticleDetailView`, at text size; on the left of each row of `ArticleListView`, at a fixed diameter.
+- Fixed diameter of the list: height of a row whose title takes its two allowed lines (2 `body` lines + 1 `caption` line + the 2 pt spacing), computed once from the system fonts (`NSLayoutManager.defaultLineHeight`). All rows thus have the same circle, and a row with a short title takes that height.
+  - Rejected alternative: measuring each row (`GeometryReader`); circles would vary from row to row.
 
 ## Risks / Trade-offs
 
-- [Contenu hostile servi comme icône] → Taille plafonnée à 512 Ko, décodage par `NSImage` uniquement, aucune exécution ; les SVG sont rendus par AppKit comme image statique.
-- [Page d'accueil lourde ou lente] → Lecture limitée à 256 Ko, délai de 20 s comme pour les flux, échec silencieux.
-- [Icône déclarée en HTML générée côté client] → Non trouvée ; repli sur `/apple-touch-icon.png` et `/favicon.ico`, puis icône générique.
-- [Requêtes supplémentaires vers les sites] → Au plus deux à trois par abonnement tous les 7 jours, vers des sites déjà contactés pour leurs flux.
-- [Migration du schéma] → Propriétés optionnelles uniquement : migration légère automatique de SwiftData, aucune donnée existante touchée.
+- [Hostile content served as an icon] → Size capped at 512 KB, decoding by `NSImage` only, no execution; SVGs are rendered by AppKit as a static image.
+- [Heavy or slow home page] → Reading limited to 256 KB, 20 s timeout as for feeds, silent failure.
+- [Icon declared in client-side generated HTML] → Not found; fallback to `/apple-touch-icon.png` and `/favicon.ico`, then generic icon.
+- [Additional requests to sites] → At most two to three per subscription every 7 days, to sites already contacted for their feeds.
+- [Schema migration] → Optional properties only: automatic lightweight SwiftData migration, no existing data touched.
 
 ## Migration Plan
 
-Aucune étape manuelle : la migration légère s'applique au premier lancement, puis le premier rafraîchissement recherche l'icône de tous les abonnements (aucun n'a encore de `iconCheckedAt`). Retour arrière : une version antérieure ne sait pas ouvrir la base migrée ; acceptable pour une app locale non distribuée, sinon repartir d'une base vide et réimporter l'OPML.
+No manual step: the lightweight migration applies at first launch, then the first refresh looks up the icon of all subscriptions (none has an `iconCheckedAt` yet). Rollback: an earlier version cannot open the migrated database; acceptable for a local, undistributed app, otherwise start from an empty database and reimport the OPML.

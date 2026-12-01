@@ -2,89 +2,89 @@
 
 ## ADDED Requirements
 
-### Requirement: Activer ou désactiver le résumé automatique
-Le système SHALL proposer dans la section Résumé quotidien des Réglages un interrupteur « Résumé automatique », activé par défaut et conservé sur ce Mac entre les lancements. Désactivé, le système MUST NOT produire de résumé automatiquement ; la génération à la demande, l'entrée « Résumés quotidiens » et les résumés déjà produits restent disponibles.
+### Requirement: Enable or disable the automatic digest
+The system SHALL offer in the Daily digest section of the Settings an "Automatic digest" switch, enabled by default and kept on this Mac between launches. When disabled, the system MUST NOT produce a digest automatically; on-demand generation, the "Daily digests" entry and the digests already produced stay available.
 
-#### Scenario: Désactiver
-- **GIVEN** l'interrupteur « Résumé automatique » est désactivé et l'heure du résumé est 8 h
-- **WHEN** l'app est ouverte et il devient 8 h
-- **THEN** aucun résumé n'est produit et aucune notification n'est envoyée
+#### Scenario: Disable
+- **GIVEN** the "Automatic digest" switch is disabled and the digest time is 8 a.m.
+- **WHEN** the app is open and it becomes 8 a.m.
+- **THEN** no digest is produced and no notification is sent
 
-#### Scenario: Générer à la demande
-- **GIVEN** l'interrupteur « Résumé automatique » est désactivé
-- **WHEN** l'utilisateur clique sur « Générer un résumé »
-- **THEN** un résumé est produit comme d'habitude
+#### Scenario: Generate on demand
+- **GIVEN** the "Automatic digest" switch is disabled
+- **WHEN** the user clicks "Generate a digest"
+- **THEN** a digest is produced as usual
 
-#### Scenario: Réactiver après l'heure
-- **GIVEN** l'interrupteur est désactivé, l'heure du résumé est 8 h et aucun résumé n'a été tenté aujourd'hui
-- **WHEN** l'utilisateur l'active à 10 h
-- **THEN** le résumé d'aujourd'hui est produit sans attendre le lendemain
+#### Scenario: Re-enable after the time
+- **GIVEN** the switch is disabled, the digest time is 8 a.m. and no digest has been attempted today
+- **WHEN** the user enables it at 10 a.m.
+- **THEN** today's digest is produced without waiting for the next day
 
-#### Scenario: Réglages grisés
-- **WHEN** l'utilisateur désactive l'interrupteur
-- **THEN** l'heure du résumé et « Me prévenir quand le résumé est prêt » sont grisés, et la durée de conservation reste modifiable
+#### Scenario: Greyed-out settings
+- **WHEN** the user disables the switch
+- **THEN** the digest time and "Notify me when the digest is ready" are greyed out, and the retention duration stays editable
 
 ## MODIFIED Requirements
 
-### Requirement: Heure du résumé quotidien
-Le système SHALL, quand le résumé automatique est activé, produire un résumé par jour à l'heure réglée par l'utilisateur, 8 h par défaut. Le réglage MUST être conservé sur ce Mac entre les lancements. Le résumé est produit tant que l'app tourne, même sans fenêtre ouverte ; aucun processus ne tourne quand elle est quittée.
+### Requirement: Daily digest time
+The system SHALL, when the automatic digest is enabled, produce one digest per day at the time set by the user, 8 a.m. by default. The setting MUST be kept on this Mac between launches. The digest is produced as long as the app is running, even without an open window; no process runs when it is quit.
 
-#### Scenario: Heure atteinte app ouverte
-- **GIVEN** l'heure du résumé est 8 h et aucun résumé n'a encore été tenté aujourd'hui
-- **WHEN** l'app est ouverte et il devient 8 h
-- **THEN** un résumé est produit dans la minute
+#### Scenario: Time reached with the app open
+- **GIVEN** the digest time is 8 a.m. and no digest has been attempted yet today
+- **WHEN** the app is open and it becomes 8 a.m.
+- **THEN** a digest is produced within the minute
 
-#### Scenario: Heure atteinte sans fenêtre
-- **GIVEN** l'heure du résumé est 8 h, aucun résumé n'a encore été tenté aujourd'hui, et la fenêtre a été fermée sans quitter l'app
-- **WHEN** il devient 8 h
-- **THEN** un résumé est produit dans la minute et apparaît à la réouverture de la fenêtre
+#### Scenario: Time reached without a window
+- **GIVEN** the digest time is 8 a.m., no digest has been attempted yet today, and the window was closed without quitting the app
+- **WHEN** it becomes 8 a.m.
+- **THEN** a digest is produced within the minute and appears when the window is reopened
 
-#### Scenario: Changement de l'heure
-- **GIVEN** le résumé d'aujourd'hui n'a pas encore été tenté
-- **WHEN** l'utilisateur règle l'heure sur un moment déjà passé aujourd'hui
-- **THEN** le résumé d'aujourd'hui est produit sans attendre le lendemain
+#### Scenario: Time change
+- **GIVEN** today's digest has not been attempted yet
+- **WHEN** the user sets the time to a moment already past today
+- **THEN** today's digest is produced without waiting for the next day
 
-#### Scenario: Une seule tentative automatique par jour
-- **GIVEN** le résumé d'aujourd'hui a déjà été tenté, avec succès ou non
-- **WHEN** l'app reste ouverte le reste de la journée
-- **THEN** aucun autre résumé automatique n'est lancé avant le lendemain
+#### Scenario: Only one automatic attempt per day
+- **GIVEN** today's digest has already been attempted, successfully or not
+- **WHEN** the app stays open for the rest of the day
+- **THEN** no other automatic digest is started before the next day
 
-### Requirement: Rattrapage au lancement
-Le système SHALL, quand le résumé automatique est activé, produire au lancement le résumé du jour quand l'heure réglée est passée et qu'aucun résumé n'a été tenté depuis.
+### Requirement: Catch-up at launch
+The system SHALL, when the automatic digest is enabled, produce today's digest at launch when the set time has passed and no digest has been attempted since.
 
-#### Scenario: App fermée à l'heure prévue
-- **GIVEN** l'heure du résumé est 8 h et l'app était fermée à 8 h
-- **WHEN** l'utilisateur lance l'app à 10 h
-- **THEN** un résumé est produit après le rafraîchissement du lancement
+#### Scenario: App closed at the scheduled time
+- **GIVEN** the digest time is 8 a.m. and the app was closed at 8 a.m.
+- **WHEN** the user launches the app at 10 a.m.
+- **THEN** a digest is produced after the launch refresh
 
-#### Scenario: Lancement avant l'heure
-- **WHEN** l'utilisateur lance l'app à 7 h avec l'heure réglée à 8 h
-- **THEN** aucun résumé n'est produit au lancement
+#### Scenario: Launch before the time
+- **WHEN** the user launches the app at 7 a.m. with the time set to 8 a.m.
+- **THEN** no digest is produced at launch
 
-#### Scenario: Plusieurs jours manqués
-- **GIVEN** l'app est restée fermée trois jours
-- **WHEN** l'utilisateur la lance après l'heure du résumé
-- **THEN** un seul résumé est produit, celui du jour
+#### Scenario: Several missed days
+- **GIVEN** the app stayed closed for three days
+- **WHEN** the user launches it after the digest time
+- **THEN** a single digest is produced, today's
 
-#### Scenario: Résumé automatique désactivé
-- **GIVEN** le résumé automatique est désactivé et l'app était fermée à l'heure du résumé
-- **WHEN** l'utilisateur lance l'app après cette heure
-- **THEN** aucun résumé n'est produit au lancement
+#### Scenario: Automatic digest disabled
+- **GIVEN** the automatic digest is disabled and the app was closed at the digest time
+- **WHEN** the user launches the app after that time
+- **THEN** no digest is produced at launch
 
-### Requirement: Afficher les résumés
-Le système SHALL afficher, quand l'utilisateur sélectionne l'entrée « Résumés quotidiens » de la barre latérale, la liste des résumés du plus récent au plus ancien, chacun désigné par sa date et son heure ; le résumé sélectionné s'affiche dans le volet de lecture.
+### Requirement: Display the digests
+The system SHALL display, when the user selects the "Daily digests" sidebar entry, the list of digests from newest to oldest, each identified by its date and time; the selected digest is displayed in the reading pane.
 
-#### Scenario: Ouvrir un résumé
-- **WHEN** l'utilisateur sélectionne l'entrée « Résumés quotidiens » puis un résumé
-- **THEN** son texte et la liste de ses articles s'affichent dans le volet de lecture
+#### Scenario: Open a digest
+- **WHEN** the user selects the "Daily digests" entry then a digest
+- **THEN** its text and the list of its articles are displayed in the reading pane
 
-#### Scenario: Aucun résumé
-- **WHEN** l'utilisateur sélectionne l'entrée « Résumés quotidiens » alors qu'il n'y a aucun résumé
-- **THEN** la liste est vide et le volet indique l'heure du prochain résumé, ou que le résumé automatique est désactivé
+#### Scenario: No digest
+- **WHEN** the user selects the "Daily digests" entry while there is no digest
+- **THEN** the list is empty and the pane states the time of the next digest, or that the automatic digest is disabled
 
-### Requirement: Réglages du résumé
-Le système SHALL offrir une fenêtre Réglages (⌘,) qui permet d'activer ou de désactiver le résumé automatique et de régler l'heure du résumé, le moteur, l'adresse et le modèle Ollama, et la durée de conservation. Les réglages Ollama MUST n'être affichés que lorsque le moteur Ollama est choisi.
+### Requirement: Digest settings
+The system SHALL offer a Settings window (⌘,) that allows enabling or disabling the automatic digest and setting the digest time, the engine, the Ollama address and model, and the retention duration. The Ollama settings MUST be displayed only when the Ollama engine is chosen.
 
-#### Scenario: Choisir Ollama
-- **WHEN** l'utilisateur choisit le moteur Ollama dans les Réglages
-- **THEN** les champs adresse et modèle apparaissent, et le prochain résumé utilise Ollama
+#### Scenario: Choose Ollama
+- **WHEN** the user chooses the Ollama engine in the Settings
+- **THEN** the address and model fields appear, and the next digest uses Ollama

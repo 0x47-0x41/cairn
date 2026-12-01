@@ -2,28 +2,28 @@
 
 ## Why
 
-Chaque nouvelle version de Cairn s'installe à la main : télécharger le DMG de la release, remplacer l'app. On rate des versions, et les corrections arrivent tard.
+Each new version of Cairn is installed by hand: download the release's DMG, replace the app. Versions get missed, and fixes arrive late.
 
 ## What Changes
 
-- Cairn intègre Sparkle 2 : il vérifie les mises à jour automatiquement (une fois par jour) et propose « Rechercher les mises à jour… » dans le menu Cairn.
-- Une mise à jour trouvée s'affiche avec la fenêtre standard de Sparkle ; installée, Cairn redémarre sur la nouvelle version.
-- Chaque release publie, à côté du DMG, un `appcast.xml` signé (EdDSA) ; l'app lit `releases/latest/download/appcast.xml` du dépôt GitHub, qui doit être public.
-- Cairn Dev ne se met jamais à jour (il serait remplacé par l'app de release).
+- Cairn embeds Sparkle 2: it checks for updates automatically (once a day) and offers "Check for Updates…" in the Cairn menu.
+- An update found is shown with Sparkle's standard window; once installed, Cairn restarts on the new version.
+- Each release publishes, next to the DMG, a signed (EdDSA) `appcast.xml`; the app reads `releases/latest/download/appcast.xml` of the GitHub repository, which must be public.
+- Cairn Dev never updates itself (it would be replaced by the release app).
 
 ## Capabilities
 
 ### New Capabilities
 
-- `app-updates` : mises à jour de l'app par Sparkle.
+- `app-updates`: app updates through Sparkle.
 
 ### Modified Capabilities
 
-Aucune.
+None.
 
 ## Impact
 
-- `project.yml` : paquet Sparkle, clés `SUFeedURL`, `SUPublicEDKey`, `SUEnableInstallerLauncherService`, `SUEnableAutomaticChecks`, exceptions mach-lookup du sandbox.
-- `App/CairnApp.swift` : contrôleur Sparkle et commande de menu.
-- `scripts/release.sh` : signature du DMG et `appcast.xml` joint à la release.
-- Clé privée EdDSA dans le trousseau de la machine de release (à sauvegarder).
+- `project.yml`: Sparkle package, `SUFeedURL`, `SUPublicEDKey`, `SUEnableInstallerLauncherService`, `SUEnableAutomaticChecks` keys, sandbox mach-lookup exceptions.
+- `App/CairnApp.swift`: Sparkle controller and menu command.
+- `scripts/release.sh`: DMG signing and `appcast.xml` attached to the release.
+- EdDSA private key in the keychain of the release machine (to be backed up).

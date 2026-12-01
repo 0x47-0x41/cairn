@@ -20,7 +20,7 @@ gh issue edit 20 --body-file $S/ideas.md
 
 ## Add
 - Check it is not already there (or already shipped: grep `openspec/specs` and the README).
-- One line `- [ ] <idée>` under the fitting theme; a new `## theme` only if none fits. Show the line before saving.
+- One line `- [ ] <idea>` under the fitting theme; a new `## theme` only if none fits. Show the line before saving.
 
 ## List
 Show the open items by theme, priorities first. No edit.
@@ -40,5 +40,5 @@ than through the backlog. Say the verdict in one line and why.
 - Leave the box unticked; append ` — en cours : openspec/changes/<name>` to its line.
 
 ## Done (after `opsx:archive` and the `feat:` commit)
-- Tick it: `- [x] <idée> — <short sha> (vX.Y.Z if released)`, drop the "en cours" note.
+- Tick it: `- [x] <idea> — <short sha> (vX.Y.Z if released)`, drop the "in progress" note.
 - When every box is ticked, ask before closing the issue.

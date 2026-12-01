@@ -2,19 +2,19 @@
 
 ## Context
 
-L'export OPML passe par `Library.exportOPML` (données) et `OPMLDocument` + `fileExporter` (app). Les articles d'un cairn sont affichés par date de garde décroissante. Voir proposal.md.
+The OPML export goes through `Library.exportOPML` (data) and `OPMLDocument` + `fileExporter` (app). The articles of a cairn are displayed by decreasing keep date. See proposal.md.
 
 ## Goals / Non-Goals
 
-**Goals:** un fichier Markdown lisible tel quel, produit par `CairnCore` pour être testé.
+**Goals:** a Markdown file readable as is, produced by `CairnCore` so it can be tested.
 
-**Non-Goals:** export HTML ou PDF ; contenu complet des articles ; export d'un tag seul ou de plusieurs cairns à la fois ; réimport.
+**Non-Goals:** HTML or PDF export; full article content; export of a single tag or of several cairns at once; reimport.
 
 ## Decisions
 
-- **`Library.markdown(for:now:)` renvoie une `String`.** Dates en français (`fr_FR`), comme l'interface. Crochets du titre échappés pour ne pas casser le lien.
-- **`OPMLDocument` devient `ExportDocument`, qui accepte OPML et Markdown.** Un seul type de document pour les deux exports ; le `contentType` du `fileExporter` choisit l'extension. Alternative écartée : un second type de document identique.
+- **`Library.markdown(for:now:)` returns a `String`.** Dates in French (`fr_FR`), like the interface. Title brackets escaped so as not to break the link.
+- **`OPMLDocument` becomes `ExportDocument`, which accepts OPML and Markdown.** A single document type for both exports; the `fileExporter`'s `contentType` chooses the extension. Rejected alternative: a second, identical document type.
 
 ## Risks / Trade-offs
 
-- [Un titre ou une note contenant du Markdown est interprété par le lecteur] → acceptable : c'est du texte de l'utilisateur ou du flux, lisible même mal rendu.
+- [A title or note containing Markdown is interpreted by the reader] → acceptable: it is user or feed text, readable even if poorly rendered.

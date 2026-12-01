@@ -2,42 +2,42 @@
 
 ## ADDED Requirements
 
-### Requirement: Couleur d'un cairn
-Le système SHALL permettre de donner à un cairn une couleur parmi rouge, orange, jaune, vert, bleu, violet et gris, ou aucune, depuis son menu contextuel dans la barre latérale. Un cairn sans couleur MUST garder la couleur d'accent. Le symbole du cairn dans la barre latérale et la marque « gardé » d'une ligne d'article MUST prendre la couleur du cairn de l'article.
+### Requirement: Cairn color
+The system SHALL let the user give a cairn a color among red, orange, yellow, green, blue, purple and gray, or none, from its context menu in the sidebar. A cairn without a color MUST keep the accent color. The cairn symbol in the sidebar and the "kept" mark of an article row MUST take the color of the article's cairn.
 
-#### Scenario: Choisir une couleur
-- **GIVEN** un cairn « Pro » sans couleur
-- **WHEN** l'utilisateur choisit Couleur > Bleu dans le menu contextuel de « Pro »
-- **THEN** le symbole de « Pro » dans la barre latérale devient bleu, et la marque « gardé » des articles de « Pro » dans la liste aussi
+#### Scenario: Choose a color
+- **GIVEN** a cairn "Work" without a color
+- **WHEN** the user chooses Color > Blue in the context menu of "Work"
+- **THEN** the symbol of "Work" in the sidebar becomes blue, and so does the "kept" mark of the articles of "Work" in the list
 
-#### Scenario: Deux cairns
-- **GIVEN** « Pro » est bleu et « Recettes » est vert
-- **WHEN** la liste « Tous les articles » contient un article gardé de chacun
-- **THEN** la marque de l'un est bleue et celle de l'autre verte
+#### Scenario: Two cairns
+- **GIVEN** "Work" is blue and "Recipes" is green
+- **WHEN** the "All articles" list contains a kept article from each
+- **THEN** the mark of one is blue and that of the other green
 
-#### Scenario: Retirer la couleur
-- **WHEN** l'utilisateur choisit Couleur > Aucune pour « Pro »
-- **THEN** son symbole et ses marques reprennent la couleur d'accent
+#### Scenario: Remove the color
+- **WHEN** the user chooses Color > No color for "Work"
+- **THEN** its symbol and its marks go back to the accent color
 
-#### Scenario: Ligne sélectionnée
-- **GIVEN** un article gardé dans un cairn bleu
-- **WHEN** sa ligne est sélectionnée
-- **THEN** sa marque « gardé » est blanche, lisible sur la surbrillance
+#### Scenario: Selected row
+- **GIVEN** a kept article in a blue cairn
+- **WHEN** its row is selected
+- **THEN** its "kept" mark is white, readable on the highlight
 
-#### Scenario: Cairn sélectionné dans la barre latérale
-- **GIVEN** un cairn bleu
-- **WHEN** l'utilisateur sélectionne ce cairn dans la barre latérale
-- **THEN** son symbole est blanc, lisible sur la surbrillance
+#### Scenario: Cairn selected in the sidebar
+- **GIVEN** a blue cairn
+- **WHEN** the user selects that cairn in the sidebar
+- **THEN** its symbol is white, readable on the highlight
 
-#### Scenario: Pastilles du menu
-- **WHEN** l'utilisateur ouvre le sous-menu Couleur d'un cairn
-- **THEN** chaque couleur est précédée d'une pastille de cette couleur
+#### Scenario: Menu swatches
+- **WHEN** the user opens the Color submenu of a cairn
+- **THEN** each color is preceded by a swatch of that color
 
-#### Scenario: Article déplacé
-- **GIVEN** un article gardé dans « Pro », bleu
-- **WHEN** l'utilisateur le déplace dans « Recettes », vert
-- **THEN** sa marque devient verte
+#### Scenario: Moved article
+- **GIVEN** an article kept in "Work", blue
+- **WHEN** the user moves it to "Recipes", green
+- **THEN** its mark becomes green
 
-#### Scenario: Autre Mac
-- **WHEN** l'utilisateur colore un cairn sur un Mac synchronisé par iCloud
-- **THEN** le cairn prend la même couleur sur l'autre Mac
+#### Scenario: Other Mac
+- **WHEN** the user colors a cairn on a Mac synced through iCloud
+- **THEN** the cairn takes the same color on the other Mac

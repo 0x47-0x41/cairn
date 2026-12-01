@@ -2,26 +2,26 @@
 
 ## Why
 
-Aujourd'hui, changer d'entrée dans la barre latérale vide la sélection d'article : le panneau de lecture affiche « Aucun article sélectionné » et, en revenant sur une vue déjà parcourue, il faut retrouver à la main l'article où l'on en était. Au lancement, l'app s'ouvre aussi sans rien d'affiché.
+Today, changing the sidebar entry empties the article selection: the reading pane displays "No article selected" and, when coming back to an already-browsed view, you have to find by hand the article where you left off. At launch, the app also opens with nothing displayed.
 
 ## What Changes
 
-- À l'ouverture d'une entrée de la barre latérale (« Tous les articles », « Cairn », un tag, un abonnement) qui n'a pas d'article mémorisé, le premier article de la liste est sélectionné et affiché.
-- Chaque entrée retient le dernier article sélectionné ; en y revenant, cet article est de nouveau sélectionné.
-- Si l'article mémorisé n'est plus dans la liste (filtre « Non lus », recherche, purge, suppression, désabonnement), le premier article de la liste est sélectionné à la place.
-- L'entrée courante et les articles mémorisés sont conservés d'un lancement à l'autre.
-- **BREAKING (comportement)** : un article n'est plus marqué lu du seul fait d'être affiché. Il l'est quand l'utilisateur le choisit (clic, flèches du clavier). Une sélection automatique (premier article, restauration) l'affiche sans changer son état lu.
+- When opening a sidebar entry ("All articles", "Cairn", a tag, a subscription) that has no remembered article, the first article of the list is selected and displayed.
+- Each entry remembers the last selected article; when coming back to it, this article is selected again.
+- If the remembered article is no longer in the list ("Unread only" filter, search, purge, deletion, unsubscription), the first article of the list is selected instead.
+- The current entry and the remembered articles are kept from one launch to the next.
+- **BREAKING (behavior)**: an article is no longer marked read merely by being displayed. It is when the user chooses it (click, arrow keys). An automatic selection (first article, restoration) displays it without changing its read state.
 
 ## Capabilities
 
 ### New Capabilities
-<!-- Aucune : la sélection d'article relève de la lecture des articles. -->
+<!-- None: article selection falls under article reading. -->
 
 ### Modified Capabilities
-- `article-reading` : ajout d'une exigence de sélection par défaut et mémorisée par entrée ; l'exigence « État lu / non lu » ne marque plus lu qu'à la sélection explicite par l'utilisateur.
+- `article-reading`: addition of a requirement for default selection, remembered per entry; the "Read / unread state" requirement now marks read only on explicit selection by the user.
 
 ## Impact
 
-- **Code** : `App/ContentView.swift` (sélection d'entrée et d'article, mémoire par entrée, persistance) ; `App/ArticleDetailView.swift` (marquage lu conditionné au choix de l'utilisateur).
-- **Données** : préférences locales (UserDefaults) pour l'entrée courante et les articles mémorisés ; aucun changement du modèle SwiftData ni de la synchro CloudKit. La sélection reste propre à chaque Mac.
-- **Dépendances** : aucune nouvelle.
+- **Code**: `App/ContentView.swift` (entry and article selection, per-entry memory, persistence); `App/ArticleDetailView.swift` (read marking conditional on the user's choice).
+- **Data**: local preferences (UserDefaults) for the current entry and the remembered articles; no change to the SwiftData model or CloudKit sync. The selection stays specific to each Mac.
+- **Dependencies**: no new ones.

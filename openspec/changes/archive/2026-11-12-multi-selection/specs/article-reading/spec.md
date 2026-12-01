@@ -2,93 +2,93 @@
 
 ## ADDED Requirements
 
-### Requirement: Sélectionner plusieurs articles
-Le système SHALL permettre de sélectionner plusieurs articles dans toute liste d'articles avec les gestes standard du Mac : ⌘-clic pour ajouter ou retirer un article, ⇧-clic ou ⇧-flèche pour étendre la sélection, ⌘A pour tout sélectionner. Une action choisie dans le menu contextuel d'un article sélectionné MUST s'appliquer à toute la sélection ; sur un article non sélectionné, elle ne porte que sur lui.
+### Requirement: Select several articles
+The system SHALL allow selecting several articles in any article list with the standard Mac gestures: ⌘-click to add or remove an article, ⇧-click or ⇧-arrow to extend the selection, ⌘A to select all. An action chosen from the context menu of a selected article MUST apply to the whole selection; on an unselected article, it applies only to that article.
 
-#### Scenario: Sélection au ⌘-clic
-- **GIVEN** un article est sélectionné
-- **WHEN** l'utilisateur ⌘-clique sur deux autres articles
-- **THEN** les trois articles sont sélectionnés
+#### Scenario: Selection with ⌘-click
+- **GIVEN** an article is selected
+- **WHEN** the user ⌘-clicks two other articles
+- **THEN** the three articles are selected
 
-#### Scenario: Tout sélectionner
-- **WHEN** l'utilisateur appuie sur ⌘A dans une liste de vingt articles
-- **THEN** les vingt articles sont sélectionnés
+#### Scenario: Select all
+- **WHEN** the user presses ⌘A in a list of twenty articles
+- **THEN** the twenty articles are selected
 
-#### Scenario: Menu contextuel sur la sélection
-- **GIVEN** trois articles sont sélectionnés
-- **WHEN** l'utilisateur fait un clic droit sur l'un d'eux et choisit une action
-- **THEN** l'action s'applique aux trois articles
+#### Scenario: Context menu on the selection
+- **GIVEN** three articles are selected
+- **WHEN** the user right-clicks one of them and chooses an action
+- **THEN** the action applies to the three articles
 
-#### Scenario: Menu contextuel hors de la sélection
-- **GIVEN** trois articles sont sélectionnés
-- **WHEN** l'utilisateur fait un clic droit sur un quatrième article et choisit une action
-- **THEN** l'action ne s'applique qu'à ce quatrième article
+#### Scenario: Context menu outside the selection
+- **GIVEN** three articles are selected
+- **WHEN** the user right-clicks a fourth article and chooses an action
+- **THEN** the action applies only to that fourth article
 
-### Requirement: Volet de lecture d'une sélection multiple
-Le système SHALL, quand plusieurs articles sont sélectionnés, afficher dans le volet de lecture le nombre d'articles sélectionnés (« N articles sélectionnés ») au lieu d'un article, avec les actions qui s'appliquent à toute la sélection.
+### Requirement: Reading pane for a multiple selection
+The system SHALL, when several articles are selected, display in the reading pane the number of selected articles ("N articles selected") instead of an article, with the actions that apply to the whole selection.
 
-#### Scenario: Plusieurs articles sélectionnés
-- **WHEN** l'utilisateur sélectionne trois articles
-- **THEN** le volet de lecture affiche « 3 articles sélectionnés » et les actions sur la sélection
+#### Scenario: Several articles selected
+- **WHEN** the user selects three articles
+- **THEN** the reading pane displays "3 articles selected" and the actions on the selection
 
-#### Scenario: Retour à un seul article
-- **GIVEN** trois articles sont sélectionnés
-- **WHEN** l'utilisateur clique sur un seul article sans touche de modification
-- **THEN** cet article est affiché comme d'habitude
+#### Scenario: Back to a single article
+- **GIVEN** three articles are selected
+- **WHEN** the user clicks a single article without a modifier key
+- **THEN** that article is displayed as usual
 
-### Requirement: Marquer plusieurs articles comme lus ou non lus
-Le système SHALL permettre de marquer toute la sélection comme lue ou non lue. Quand au moins un article de la sélection est non lu, l'action proposée MUST être « Marquer comme lu » ; sinon « Marquer comme non lu ».
+### Requirement: Mark several articles as read or unread
+The system SHALL allow marking the whole selection as read or unread. When at least one article in the selection is unread, the offered action MUST be "Mark as read"; otherwise "Mark as unread".
 
-#### Scenario: Sélection en partie non lue
-- **GIVEN** deux articles lus et un non lu sont sélectionnés
-- **WHEN** l'utilisateur choisit « Marquer comme lu »
-- **THEN** les trois articles sont lus
+#### Scenario: Partly unread selection
+- **GIVEN** two read articles and one unread article are selected
+- **WHEN** the user chooses "Mark as read"
+- **THEN** the three articles are read
 
-#### Scenario: Sélection entièrement lue
-- **GIVEN** trois articles lus sont sélectionnés
-- **WHEN** l'utilisateur choisit « Marquer comme non lu »
-- **THEN** les trois articles redeviennent non lus et les compteurs augmentent de trois
+#### Scenario: Fully read selection
+- **GIVEN** three read articles are selected
+- **WHEN** the user chooses "Mark as unread"
+- **THEN** the three articles become unread again and the counters increase by three
 
-### Requirement: Ouvrir plusieurs articles dans le navigateur
-Le système SHALL permettre d'ouvrir le lien de chaque article sélectionné dans le navigateur par défaut. Au-delà de 10 articles, le système MUST demander confirmation avant de les ouvrir.
+### Requirement: Open several articles in the browser
+The system SHALL allow opening the link of each selected article in the default browser. Beyond 10 articles, the system MUST ask for confirmation before opening them.
 
-#### Scenario: Ouvrir trois articles
-- **WHEN** l'utilisateur choisit « Ouvrir dans le navigateur » avec trois articles sélectionnés
-- **THEN** les trois liens s'ouvrent dans le navigateur
+#### Scenario: Open three articles
+- **WHEN** the user chooses "Open in browser" with three articles selected
+- **THEN** the three links open in the browser
 
-#### Scenario: Ouvrir beaucoup d'articles
-- **WHEN** l'utilisateur choisit « Ouvrir dans le navigateur » avec quinze articles sélectionnés
-- **THEN** le système demande confirmation avant d'ouvrir les quinze liens
+#### Scenario: Open many articles
+- **WHEN** the user chooses "Open in browser" with fifteen articles selected
+- **THEN** the system asks for confirmation before opening the fifteen links
 
-### Requirement: Sélection multiple non mémorisée
-Le système MUST NOT retenir une sélection multiple, ni par entrée ni d'un lancement à l'autre : seule une sélection d'un article est mémorisée. Quitter une entrée avec plusieurs articles sélectionnés MUST laisser sa mémoire telle qu'elle était avant la sélection multiple.
+### Requirement: Multiple selection not remembered
+The system MUST NOT remember a multi-selection, neither per entry nor from one launch to the next: only a single-article selection is remembered. Leaving an entry with several articles selected MUST leave its memory as it was before the multi-selection.
 
-#### Scenario: Revenir sur l'entrée
-- **GIVEN** l'utilisateur avait l'article A sélectionné dans un abonnement, puis a sélectionné trois articles
-- **WHEN** il ouvre une autre entrée puis revient sur cet abonnement
-- **THEN** seul l'article A est sélectionné
+#### Scenario: Return to the entry
+- **GIVEN** the user had article A selected in a subscription, then selected three articles
+- **WHEN** they open another entry then come back to that subscription
+- **THEN** only article A is selected
 
 ## MODIFIED Requirements
 
-### Requirement: État lu / non lu
-Le système SHALL marquer un article comme lu quand l'utilisateur le sélectionne lui-même (clic ou clavier) et qu'il est le seul article sélectionné, et MUST permettre de le remettre manuellement en non lu ou de marquer tous les articles de la liste courante comme lus. Un article sélectionné automatiquement (sélection par défaut ou mémorisée) ou faisant partie d'une sélection de plusieurs articles MUST être affiché ou sélectionné sans que son état lu change.
+### Requirement: Read / unread state
+The system SHALL mark an article as read when the user selects it themselves (click or keyboard) and it is the only selected article, and MUST allow putting it back to unread manually or marking all articles in the current list as read. An article selected automatically (default or remembered selection) or part of a selection of several articles MUST be displayed or selected without its read state changing.
 
-#### Scenario: Lecture d'un article
-- **WHEN** l'utilisateur sélectionne lui-même un article non lu
-- **THEN** l'article est marqué lu et le compteur de non lus de son abonnement diminue
+#### Scenario: Reading an article
+- **WHEN** the user themselves selects an unread article
+- **THEN** the article is marked read and the unread counter of its subscription decreases
 
-#### Scenario: Sélection automatique
-- **WHEN** un article non lu est sélectionné automatiquement à l'ouverture d'une entrée ou au lancement
-- **THEN** il est affiché et reste non lu
+#### Scenario: Automatic selection
+- **WHEN** an unread article is selected automatically when an entry is opened or at launch
+- **THEN** it is displayed and stays unread
 
-#### Scenario: Filtre « Non lus » et sélection automatique
-- **WHEN** le filtre « Non lus » est actif et que le premier article est sélectionné automatiquement
-- **THEN** il reste non lu et visible dans la liste, et aucun autre article n'est marqué lu
+#### Scenario: "Unread only" filter and automatic selection
+- **WHEN** the "Unread only" filter is active and the first article is selected automatically
+- **THEN** it stays unread and visible in the list, and no other article is marked read
 
-#### Scenario: Tout marquer comme lu
-- **WHEN** l'utilisateur choisit « Tout marquer comme lu » sur la liste courante
-- **THEN** tous les articles de cette liste deviennent lus
+#### Scenario: Mark all as read
+- **WHEN** the user chooses "Mark all as read" on the current list
+- **THEN** all articles in that list become read
 
-#### Scenario: Sélection multiple
-- **WHEN** l'utilisateur sélectionne trois articles non lus au ⌘-clic
-- **THEN** les trois restent non lus
+#### Scenario: Multi-selection
+- **WHEN** the user selects three unread articles with ⌘-click
+- **THEN** the three stay unread

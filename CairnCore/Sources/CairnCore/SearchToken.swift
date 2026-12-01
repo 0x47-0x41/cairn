@@ -45,8 +45,8 @@ extension Library {
         }
     }
 
-    /// The tokens to offer while `text` is typed, among the sources and tags of `articles` plus « Non lus » and
-    /// « Gardés »: those whose name contains the text, ignoring case and accents. A `source:` or `tag:` prefix keeps
+    /// The tokens to offer while `text` is typed, among the sources and tags of `articles` plus "Unread" and
+    /// "Kept": those whose name contains the text, ignoring case and accents. A `source:` or `tag:` prefix keeps
     /// that kind only, and then offers every one when nothing follows it. Nothing for an empty text, and not the
     /// tokens already in the field.
     // shortcut: linear scan of the listed articles on each keystroke, like `search`; index them if typing lags.

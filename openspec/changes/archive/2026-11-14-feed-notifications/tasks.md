@@ -1,15 +1,15 @@
 # Tasks
 
-## 1. Données
+## 1. Data
 
-- [x] 1.1 `Feed.notifiesNewArticles` ; `refreshAll` renvoie les ajouts par abonnement ; test
-- [x] 1.2 Sauvegarde et restauration du réglage ; test
+- [x] 1.1 `Feed.notifiesNewArticles`; `refreshAll` returns the additions per subscription; test
+- [x] 1.2 Backup and restore of the setting; test
 
 ## 2. App
 
-- [x] 2.1 « Notifier les nouveaux articles » dans le menu des abonnements ; autorisation demandée à l'activation
-- [x] 2.2 Notification après rafraîchissement ; un clic ouvre l'abonnement ; vérifier dans Cairn Dev
+- [x] 2.1 "Notify of new articles" in the subscriptions menu; authorization requested on activation
+- [x] 2.2 Notification after refresh; a click opens the subscription; verify in Cairn Dev
 
-## 3. Intégration
+## 3. Integration
 
-- [x] 3.1 `swift test` vert et `BUILD SUCCEEDED`
+- [x] 3.1 `swift test` green and `BUILD SUCCEEDED`

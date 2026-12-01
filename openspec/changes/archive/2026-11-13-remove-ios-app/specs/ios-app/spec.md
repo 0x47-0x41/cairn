@@ -2,46 +2,46 @@
 
 ## REMOVED Requirements
 
-### Requirement: Application universelle iPhone et iPad
-**Reason**: Cairn se concentre sur l'app Mac ; l'app iOS exige un compte Apple Developer payant pour un usage durable.
-**Migration**: Utiliser l'app Mac. Les abonnements restent exportables en OPML (Fichier > Exporter OPML…).
+### Requirement: Universal iPhone and iPad app
+**Reason**: Cairn is focusing on the Mac app; the iOS app requires a paid Apple Developer account for lasting use.
+**Migration**: Use the Mac app. Subscriptions remain exportable as OPML (File > Export OPML…).
 
-### Requirement: Données propres à l'appareil
-**Reason**: Plus d'app iOS, donc plus de bibliothèque par appareil à distinguer.
-**Migration**: Aucune ; la bibliothèque du Mac n'est pas touchée.
+### Requirement: Device-specific data
+**Reason**: No more iOS app, so no more per-device library to distinguish.
+**Migration**: None; the Mac library is not touched.
 
-### Requirement: Mise en page selon l'appareil
-**Reason**: Plus d'iPhone ni d'iPad à mettre en page.
-**Migration**: Aucune.
+### Requirement: Layout depending on the device
+**Reason**: No more iPhone or iPad to lay out.
+**Migration**: None.
 
-### Requirement: Retour à la liste après « non lu » sur iPhone
-**Reason**: Comportement propre à la largeur compacte de l'iPhone.
-**Migration**: Aucune ; sur Mac l'article reste affiché.
+### Requirement: Return to the list after "unread" on iPhone
+**Reason**: Behavior specific to the compact width of the iPhone.
+**Migration**: None; on Mac the article stays displayed.
 
-### Requirement: Commandes accessibles sans barre des menus
-**Reason**: Le Mac garde ces commandes dans la barre des menus.
-**Migration**: Aucune.
+### Requirement: Commands accessible without a menu bar
+**Reason**: The Mac keeps these commands in the menu bar.
+**Migration**: None.
 
-### Requirement: Raccourcis clavier sur iPad
-**Reason**: Plus d'app iPad ; les raccourcis restent sur Mac.
-**Migration**: Aucune.
+### Requirement: Keyboard shortcuts on iPad
+**Reason**: No more iPad app; the shortcuts remain on Mac.
+**Migration**: None.
 
-### Requirement: Réglages sur iOS
-**Reason**: Les Réglages du Mac restent la seule présentation.
-**Migration**: Aucune.
+### Requirement: Settings on iOS
+**Reason**: The Mac Settings remain the only presentation.
+**Migration**: None.
 
-### Requirement: Cycle de vie sur iOS
-**Reason**: Le cycle de vie du Mac est couvert par `app-lifecycle`.
-**Migration**: Aucune.
+### Requirement: Lifecycle on iOS
+**Reason**: The Mac lifecycle is covered by `app-lifecycle`.
+**Migration**: None.
 
-### Requirement: Moteur Ollama sur le réseau local
-**Reason**: Propre à l'accès réseau local d'iOS ; sur Mac, l'adresse Ollama reste réglable.
-**Migration**: Aucune.
+### Requirement: Ollama engine on the local network
+**Reason**: Specific to iOS local network access; on Mac, the Ollama address remains configurable.
+**Migration**: None.
 
-### Requirement: Rafraîchissement en arrière-plan sur iOS
-**Reason**: Tâches d'arrière-plan iOS retirées ; le Mac rafraîchit tant que l'app tourne.
-**Migration**: Aucune.
+### Requirement: Background refresh on iOS
+**Reason**: iOS background tasks removed; the Mac refreshes as long as the app runs.
+**Migration**: None.
 
-### Requirement: Résumé quotidien en arrière-plan sur iOS
-**Reason**: Tâches d'arrière-plan iOS retirées ; le résumé en arrière-plan du Mac (fenêtre fermée) est inchangé.
-**Migration**: Aucune.
+### Requirement: Daily digest in the background on iOS
+**Reason**: iOS background tasks removed; the Mac's background digest (window closed) is unchanged.
+**Migration**: None.

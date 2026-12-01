@@ -2,28 +2,28 @@
 
 ## Why
 
-Pour s'abonner, il faut aujourd'hui connaître l'URL exacte du flux (`…/feed.xml`, `…/rss`…), que la plupart des sites n'affichent pas. On connaît en général l'adresse du site, pas celle de son flux. Cairn doit trouver le flux tout seul à partir de l'adresse du site.
+To subscribe, you currently need to know the exact URL of the feed (`…/feed.xml`, `…/rss`…), which most sites do not display. You generally know the site's address, not its feed's. Cairn must find the feed on its own from the site's address.
 
 ## What Changes
 
-- Le champ « Ajouter un abonnement » accepte l'adresse d'un site (ou d'une page) aussi bien que celle d'un flux.
-- Si l'adresse n'est pas un flux, Cairn cherche les flux déclarés par la page (balises `<link rel="alternate">` RSS, Atom ou JSON Feed), puis, à défaut, quelques emplacements usuels du site (`/feed`, `/rss`, `/atom.xml`…).
-- Un seul flux trouvé : l'abonnement est créé directement. Plusieurs : l'utilisateur choisit dans une liste (titre et adresse de chaque flux). Aucun : un message l'indique.
-- Une adresse saisie sans `https://` (« exemple.com ») est complétée.
-- Mac, iPhone et iPad.
+- The "Add Subscription" field accepts the address of a site (or a page) as well as that of a feed.
+- If the address is not a feed, Cairn looks for the feeds declared by the page (`<link rel="alternate">` tags for RSS, Atom or JSON Feed), then, failing that, a few usual locations of the site (`/feed`, `/rss`, `/atom.xml`…).
+- A single feed found: the subscription is created directly. Several: the user chooses from a list (title and address of each feed). None: a message says so.
+- An address entered without `https://` ("example.com") is completed.
+- Mac, iPhone and iPad.
 
 ## Capabilities
 
 ### New Capabilities
 
-_Aucune._
+_None._
 
 ### Modified Capabilities
 
-- `feed-subscriptions` : l'ajout par URL accepte une adresse de site et découvre son flux, avec choix entre plusieurs flux.
+- `feed-subscriptions`: adding by URL accepts a site address and discovers its feed, with a choice among several feeds.
 
 ## Impact
 
-- CairnCore : `Library.addFeed` (normalisation, découverte), nouvel analyseur de liens HTML partagé avec `FeedIcon.declaredIcons`, `CairnError` (aucun flux trouvé).
-- App : `AppState.addFeed` et la confirmation de choix entre plusieurs flux dans `ContentView`.
-- Aucune dépendance nouvelle, aucun changement de données.
+- CairnCore: `Library.addFeed` (normalization, discovery), new HTML link parser shared with `FeedIcon.declaredIcons`, `CairnError` (no feed found).
+- App: `AppState.addFeed` and the choice confirmation among several feeds in `ContentView`.
+- No new dependency, no data change.

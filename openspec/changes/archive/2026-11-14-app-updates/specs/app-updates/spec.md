@@ -1,24 +1,24 @@
 ## Purpose
 
-Garder Cairn à jour sans réinstallation manuelle, grâce à Sparkle et aux releases GitHub.
+Keep Cairn up to date without manual reinstallation, thanks to Sparkle and GitHub releases.
 
 ## ADDED Requirements
 
-### Requirement: Rechercher les mises à jour
-Le système SHALL vérifier automatiquement, une fois par jour, si une version plus récente de Cairn est publiée, et MUST proposer « Rechercher les mises à jour… » dans le menu Cairn pour vérifier aussitôt. Une version plus récente SHALL être proposée à l'installation, puis Cairn redémarre sur cette version. Cairn Dev MUST NOT rechercher de mises à jour.
+### Requirement: Check for updates
+The system SHALL automatically check, once a day, whether a newer version of Cairn is published, and MUST offer "Check for Updates…" in the Cairn menu to check right away. A newer version SHALL be offered for installation, then Cairn restarts on that version. Cairn Dev MUST NOT check for updates.
 
-#### Scenario: Nouvelle version publiée
-- **GIVEN** la version 2.3.0 est installée et la 2.4.0 est publiée
-- **WHEN** l'utilisateur choisit « Rechercher les mises à jour… »
-- **THEN** Cairn propose d'installer la 2.4.0
+#### Scenario: New version published
+- **GIVEN** version 2.3.0 is installed and 2.4.0 is published
+- **WHEN** the user chooses "Check for Updates…"
+- **THEN** Cairn offers to install 2.4.0
 
-#### Scenario: Déjà à jour
-- **WHEN** l'utilisateur recherche les mises à jour alors que la dernière version est installée
-- **THEN** Cairn indique qu'il est à jour
+#### Scenario: Already up to date
+- **WHEN** the user checks for updates while the latest version is installed
+- **THEN** Cairn says it is up to date
 
-### Requirement: Mises à jour signées
-Le système MUST n'installer qu'une mise à jour dont la signature EdDSA correspond à la clé publique intégrée à l'app. Chaque release SHALL publier, avec son DMG signé, un appcast décrivant cette version.
+### Requirement: Signed updates
+The system MUST only install an update whose EdDSA signature matches the public key embedded in the app. Each release SHALL publish, with its signed DMG, an appcast describing that version.
 
-#### Scenario: Archive altérée
-- **WHEN** le DMG téléchargé ne correspond pas à sa signature
-- **THEN** la mise à jour est refusée et l'app installée reste inchangée
+#### Scenario: Tampered archive
+- **WHEN** the downloaded DMG does not match its signature
+- **THEN** the update is refused and the installed app stays unchanged

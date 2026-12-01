@@ -2,69 +2,69 @@
 
 ## ADDED Requirements
 
-### Requirement: Sélection d'article par défaut
-Quand une entrée de la barre latérale (« Tous les articles », « Cairn », un tag ou un abonnement) est affichée sans article mémorisé visible dans sa liste, le système SHALL sélectionner et afficher le premier article de la liste. Si la liste est vide, aucun article n'est sélectionné.
+### Requirement: Default article selection
+When a sidebar entry ("All articles", "Cairn", a tag or a subscription) is displayed without a remembered article visible in its list, the system SHALL select and display the first article of the list. If the list is empty, no article is selected.
 
-#### Scenario: Premier lancement
-- **WHEN** l'utilisateur lance l'app pour la première fois et que « Tous les articles » contient des articles
-- **THEN** le premier article de la liste est sélectionné et affiché dans le panneau de lecture
+#### Scenario: First launch
+- **WHEN** the user launches the app for the first time and "All articles" contains articles
+- **THEN** the first article of the list is selected and displayed in the reading pane
 
-#### Scenario: Entrée jamais ouverte
-- **WHEN** l'utilisateur sélectionne un abonnement dont aucun article n'a encore été sélectionné
-- **THEN** le premier article de cet abonnement est sélectionné et affiché
+#### Scenario: Entry never opened
+- **WHEN** the user selects a subscription none of whose articles has been selected yet
+- **THEN** the first article of this subscription is selected and displayed
 
-#### Scenario: Liste vide
-- **WHEN** l'utilisateur sélectionne une entrée dont la liste ne contient aucun article
-- **THEN** aucun article n'est sélectionné et le panneau de lecture indique qu'aucun article n'est sélectionné
+#### Scenario: Empty list
+- **WHEN** the user selects an entry whose list contains no article
+- **THEN** no article is selected and the reading pane indicates that no article is selected
 
-### Requirement: Sélection mémorisée par entrée
-Le système SHALL retenir, pour chaque entrée de la barre latérale, le dernier article sélectionné, et le sélectionner de nouveau quand l'utilisateur revient sur cette entrée. Chaque abonnement et chaque tag a sa propre mémoire.
+### Requirement: Selection remembered per entry
+The system SHALL remember, for each sidebar entry, the last selected article, and select it again when the user comes back to that entry. Each subscription and each tag has its own memory.
 
-#### Scenario: Retour sur « Tous les articles »
-- **GIVEN** l'utilisateur a sélectionné le troisième article de « Tous les articles »
-- **WHEN** il ouvre « Cairn » ou un abonnement, puis revient sur « Tous les articles »
-- **THEN** le troisième article est de nouveau sélectionné et affiché
+#### Scenario: Back to "All articles"
+- **GIVEN** the user has selected the third article of "All articles"
+- **WHEN** they open "Cairn" or a subscription, then come back to "All articles"
+- **THEN** the third article is selected and displayed again
 
-#### Scenario: Mémoires indépendantes
-- **GIVEN** l'utilisateur a sélectionné l'article A dans l'abonnement X et l'article B dans l'abonnement Y
-- **WHEN** il revient sur l'abonnement X
-- **THEN** l'article A est sélectionné
+#### Scenario: Independent memories
+- **GIVEN** the user has selected article A in subscription X and article B in subscription Y
+- **WHEN** they come back to subscription X
+- **THEN** article A is selected
 
-#### Scenario: Article mémorisé absent de la liste
-- **GIVEN** l'article mémorisé d'une entrée n'est plus dans sa liste (filtre « Non lus », recherche, purge, suppression ou désabonnement)
-- **WHEN** l'utilisateur revient sur cette entrée
-- **THEN** le premier article de la liste est sélectionné
+#### Scenario: Remembered article absent from the list
+- **GIVEN** an entry's remembered article is no longer in its list ("Unread only" filter, search, purge, deletion or unsubscription)
+- **WHEN** the user comes back to this entry
+- **THEN** the first article of the list is selected
 
-### Requirement: Sélection conservée entre les lancements
-Le système SHALL conserver d'un lancement à l'autre l'entrée de la barre latérale affichée et l'article mémorisé de chaque entrée. Cette mémoire est propre à l'appareil.
+### Requirement: Selection kept between launches
+The system SHALL keep from one launch to the next the displayed sidebar entry and the remembered article of each entry. This memory is specific to the device.
 
-#### Scenario: Relancement
-- **GIVEN** l'utilisateur lisait l'article A de l'abonnement X
-- **WHEN** il quitte puis relance l'app
-- **THEN** l'abonnement X est affiché avec l'article A sélectionné
+#### Scenario: Relaunch
+- **GIVEN** the user was reading article A of subscription X
+- **WHEN** they quit then relaunch the app
+- **THEN** subscription X is displayed with article A selected
 
-#### Scenario: Entrée disparue
-- **GIVEN** l'entrée affichée au moment de quitter n'existe plus au relancement (abonnement supprimé, tag disparu)
-- **WHEN** l'utilisateur relance l'app
-- **THEN** « Tous les articles » est affiché
+#### Scenario: Entry gone
+- **GIVEN** the entry displayed when quitting no longer exists at relaunch (subscription deleted, tag gone)
+- **WHEN** the user relaunches the app
+- **THEN** "All articles" is displayed
 
 ## MODIFIED Requirements
 
-### Requirement: État lu / non lu
-Le système SHALL marquer un article comme lu quand l'utilisateur le sélectionne lui-même (clic ou clavier), et MUST permettre de le remettre manuellement en non lu ou de marquer tous les articles de la liste courante comme lus. Un article sélectionné automatiquement (sélection par défaut ou mémorisée) MUST être affiché sans que son état lu change.
+### Requirement: Read / unread state
+The system SHALL mark an article as read when the user selects it themselves (click or keyboard), and MUST allow putting it back to unread manually or marking all articles of the current list as read. An automatically selected article (default or remembered selection) MUST be displayed without its read state changing.
 
-#### Scenario: Lecture d'un article
-- **WHEN** l'utilisateur sélectionne lui-même un article non lu
-- **THEN** l'article est marqué lu et le compteur de non lus de son abonnement diminue
+#### Scenario: Reading an article
+- **WHEN** the user themselves selects an unread article
+- **THEN** the article is marked read and the unread counter of its subscription decreases
 
-#### Scenario: Sélection automatique
-- **WHEN** un article non lu est sélectionné automatiquement à l'ouverture d'une entrée ou au lancement
-- **THEN** il est affiché et reste non lu
+#### Scenario: Automatic selection
+- **WHEN** an unread article is automatically selected when opening an entry or at launch
+- **THEN** it is displayed and stays unread
 
-#### Scenario: Filtre « Non lus » et sélection automatique
-- **WHEN** le filtre « Non lus » est actif et que le premier article est sélectionné automatiquement
-- **THEN** il reste non lu et visible dans la liste, et aucun autre article n'est marqué lu
+#### Scenario: "Unread only" filter and automatic selection
+- **WHEN** the "Unread only" filter is active and the first article is automatically selected
+- **THEN** it stays unread and visible in the list, and no other article is marked read
 
-#### Scenario: Tout marquer comme lu
-- **WHEN** l'utilisateur choisit « Tout marquer comme lu » sur la liste courante
-- **THEN** tous les articles de cette liste deviennent lus
+#### Scenario: Mark all as read
+- **WHEN** the user chooses "Mark all as read" on the current list
+- **THEN** all articles of this list become read

@@ -2,29 +2,29 @@
 
 ## Why
 
-Un audit des menus a relevé trois manques par rapport aux lecteurs RSS et à Mail : on ne peut pas marquer un abonnement ou un dossier comme lu sans l'ouvrir, copier le lien d'un article oblige à passer par la feuille de partage, et les actions sur un article n'ont aucun raccourci clavier faute de menu dans la barre des menus.
+An audit of the menus found three gaps compared with RSS readers and Mail: you cannot mark a subscription or a folder as read without opening it, copying an article's link requires going through the share sheet, and actions on an article have no keyboard shortcut for lack of a menu in the menu bar.
 
 ## What Changes
 
-- Le menu contextuel d'un abonnement (ou de plusieurs) et celui d'un dossier proposent « Marquer tout comme lu », grisé quand il n'y a rien de non lu.
-- Le menu contextuel d'un article propose « Copier le lien » (« Copier les liens » pour plusieurs articles, un par ligne).
-- Un menu « Article » dans la barre des menus reprend les actions du menu contextuel d'un article, sur l'article affiché ou la sélection, avec des raccourcis : Garder ⇧⌘L, Marquer comme lu / non lu ⇧⌘U (comme Mail), Ouvrir dans le navigateur ⌘↩. Sans liste d'articles affichée, ses actions sont grisées.
+- The context menu of a subscription (or several) and that of a folder offer "Mark all as read", grayed out when nothing is unread.
+- The context menu of an article offers "Copy link" ("Copy links" for several articles, one per line).
+- An "Article" menu in the menu bar mirrors the actions of an article's context menu, on the displayed article or the selection, with shortcuts: Keep ⇧⌘L, Mark as read / unread ⇧⌘U (like Mail), Open in browser ⌘↩. Without a displayed article list, its actions are grayed out.
 
 ## Capabilities
 
 ### New Capabilities
 
-Aucune.
+None.
 
 ### Modified Capabilities
 
-- `article-reading` : marquer un abonnement ou un dossier comme lu depuis la barre latérale ; menu « Article » et ses raccourcis.
-- `sharing` : copier le lien d'un ou plusieurs articles.
+- `article-reading`: mark a subscription or a folder as read from the sidebar; "Article" menu and its shortcuts.
+- `sharing`: copy the link of one or several articles.
 
 ## Impact
 
-- `App/SidebarView.swift` : « Marquer tout comme lu » dans les menus d'un abonnement et d'un dossier.
-- `App/ArticleDetailView.swift` : `ArticleMenuItems` gagne « Copier le lien » et des raccourcis, et sert aussi au menu « Article » (`ArticleCommands`, `ArticleSelection`).
-- `App/ContentView.swift` : la liste d'articles publie sa sélection pour le menu.
-- `App/CairnApp.swift` : le menu « Article ».
-- Aucun impact sur `CairnCore` ni les données.
+- `App/SidebarView.swift`: "Mark all as read" in the menus of a subscription and of a folder.
+- `App/ArticleDetailView.swift`: `ArticleMenuItems` gains "Copy link" and shortcuts, and also serves the "Article" menu (`ArticleCommands`, `ArticleSelection`).
+- `App/ContentView.swift`: the article list publishes its selection for the menu.
+- `App/CairnApp.swift`: the "Article" menu.
+- No impact on `CairnCore` or the data.

@@ -2,24 +2,24 @@
 
 ## Context
 
-Le volet de lecture avait trois barres d'outils écrites séparément : celle d'un article (`ArticleDetailView`), celle d'une sélection (`ArticleSelectionView`) et celle d'un volet vide (`DisabledReaderToolbar`). Ajouter un bouton à l'une sans les autres faisait changer la disposition de la barre. Voir proposal.md pour la motivation.
+The reading pane had three separately written toolbars: that of an article (`ArticleDetailView`), that of a selection (`ArticleSelectionView`) and that of an empty pane (`DisabledReaderToolbar`). Adding a button to one without the others made the toolbar layout change. See proposal.md for the motivation.
 
 ## Goals / Non-Goals
 
 **Goals:**
-- Une seule définition des boutons du lecteur, dans le même ordre pour les trois états.
+- A single definition of the reader buttons, in the same order for the three states.
 
 **Non-Goals:**
-- Changer l'ordre ou les icônes des boutons.
+- Changing the order or icons of the buttons.
 
 ## Decisions
 
-- **`ReaderToolbar<Reading>`, générique sur les boutons de lecture.** Article complet et Résumer dépendent de l'état d'un seul article (chargement en cours, résumé existant) : `ArticleDetailView` les passe en `@ViewBuilder`. Pour une sélection ou un volet vide, une initialisation sans ce paramètre met `DisabledReadingButtons` (les deux boutons grisés). `ReaderToolbar.empty` remplace `DisabledReaderToolbar`.
-- **Une seule logique pour Marquer, quel que soit le nombre d'articles** : « lu » si au moins un est non lu, sinon « non lu ». Pour un article seul, c'est ce qui fait basculer le bouton. Alternative écartée : garder un cas particulier « toujours non lu » pour un article seul, qui ne permettait pas de le remettre en lu.
-- **Partager suit le nombre d'articles** : `ShareButton` pour un article, bouton grisé sinon. Un seul article coché en mode sélection a donc Partager actif. Alternative écartée : un paramètre pour griser Partager en mode sélection, qui aurait gardé une exception sans utilité.
-- **Ouvrir dans le navigateur passe par `OpenInBrowser.open`** dans les trois cas, grisé quand aucun article n'a de lien web. Les confirmations (`unkeepConfirmation`, `openConfirmation`) restent portées par chaque volet, une barre d'outils ne pouvant pas les présenter.
+- **`ReaderToolbar<Reading>`, generic over the reading buttons.** Full article and Summarize depend on the state of a single article (loading in progress, existing summary): `ArticleDetailView` passes them as a `@ViewBuilder`. For a selection or an empty pane, an initializer without this parameter puts in `DisabledReadingButtons` (the two buttons grayed out). `ReaderToolbar.empty` replaces `DisabledReaderToolbar`.
+- **A single logic for Mark, whatever the number of articles**: "read" if at least one is unread, otherwise "unread". For a single article, this is what makes the button toggle. Rejected alternative: keeping an "always unread" special case for a single article, which did not allow setting it back to read.
+- **Share follows the number of articles**: `ShareButton` for one article, grayed-out button otherwise. A single article checked in selection mode therefore has Share active. Rejected alternative: a parameter to gray out Share in selection mode, which would have kept a useless exception.
+- **Open in browser goes through `OpenInBrowser.open`** in all three cases, grayed out when no article has a web link. The confirmations (`unkeepConfirmation`, `openConfirmation`) stay carried by each pane, since a toolbar cannot present them.
 
 ## Risks / Trade-offs
 
-- [Le bouton Marquer d'un article seul change d'icône après un clic] → c'est le comportement de Mail, et l'infobulle indique l'action.
-- [Pas de test automatisé de l'interface] → vérification manuelle dans l'app, voir tasks.md.
+- [A single article's Mark button changes icon after a click] → this is Mail's behavior, and the tooltip indicates the action.
+- [No automated UI testing] → manual verification in the app, see tasks.md.

@@ -1,13 +1,13 @@
 ## ADDED Requirements
 
-### Requirement: Flux protégé par mot de passe
-Le système SHALL, quand le serveur d'une adresse ajoutée demande une authentification (HTTP 401), demander un identifiant et un mot de passe puis réessayer, et MUST proposer « Identifiants… » dans le menu d'un abonnement pour les changer ou les retirer. Les identifiants MUST être rangés dans le trousseau macOS, par site, envoyés en HTTP Basic à chaque requête vers ce site, et MUST NOT figurer dans la sauvegarde.
+### Requirement: Password-protected feed
+The system SHALL, when the server of an added address asks for authentication (HTTP 401), ask for a username and password then retry, and MUST offer "Credentials…" in a subscription's menu to change or remove them. Credentials MUST be stored in the macOS keychain, per site, sent as HTTP Basic with each request to that site, and MUST NOT appear in the backup.
 
-#### Scenario: Ajout d'un flux protégé
-- **WHEN** l'utilisateur ajoute un flux dont le serveur répond 401
-- **THEN** Cairn demande un identifiant et un mot de passe, puis s'abonne si le serveur les accepte
+#### Scenario: Add a protected feed
+- **WHEN** the user adds a feed whose server answers 401
+- **THEN** Cairn asks for a username and password, then subscribes if the server accepts them
 
-#### Scenario: Identifiants retirés
-- **GIVEN** un abonnement avec des identifiants
-- **WHEN** l'utilisateur vide l'identifiant dans « Identifiants… »
-- **THEN** les identifiants sont retirés du trousseau et le rafraîchissement suivant échoue avec « Ce site demande un identifiant et un mot de passe. »
+#### Scenario: Credentials removed
+- **GIVEN** a subscription with credentials
+- **WHEN** the user empties the username in "Credentials…"
+- **THEN** the credentials are removed from the keychain and the next refresh fails with "This site requires a username and password."

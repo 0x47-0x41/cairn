@@ -2,129 +2,129 @@
 
 ## Context
 
-Projet vierge (voir proposal.md - Why). Contraintes qui pèsent sur l'approche :
+Empty project (see proposal.md - Why). Constraints that weigh on the approach:
 
-- Écosystème Apple uniquement : macOS d'abord, iOS/iPadOS ensuite → le code métier doit être partageable.
-- Sync iCloud hors V1, mais à ne pas rendre impossible.
-- La machine de dev n'a que les Command Line Tools (Swift 6.4) : pas de Xcode, pas d'`xcodebuild`. Une app SwiftUI signée, sandboxée et lançable demande Xcode.
-- Données 100 % locales, un seul utilisateur, volume modeste (quelques centaines d'abonnements, quelques milliers d'articles gardés).
+- Apple ecosystem only: macOS first, iOS/iPadOS next → the business code must be shareable.
+- iCloud sync is out of V1, but must not be made impossible.
+- The dev machine only has the Command Line Tools (Swift 6.4): no Xcode, no `xcodebuild`. A signed, sandboxed, launchable SwiftUI app requires Xcode.
+- 100% local data, a single user, modest volume (a few hundred subscriptions, a few thousand kept articles).
 
 ## Goals / Non-Goals
 
 **Goals:**
 
-- Un module cœur sans UI, testable en ligne de commande, qui contient modèles, parsing, OPML, ingestion, purge et recherche.
-- Une app SwiftUI fine qui ne fait qu'afficher et déclencher.
-- Un schéma de données compatible avec une future sync CloudKit.
+- A UI-free core module, testable from the command line, containing models, parsing, OPML, ingestion, purge and search.
+- A thin SwiftUI app that only displays and triggers.
+- A data schema compatible with a future CloudKit sync.
 
 **Non-Goals:**
 
-- Abstraction de stockage ou de réseau « pour plus tard » (pas de protocoles Repository/Service sans second implémenteur).
-- Recherche indexée (FTS).
-- Distribution (notarisation, Mac App Store, mises à jour automatiques).
+- Storage or network abstraction "for later" (no Repository/Service protocols without a second implementer).
+- Indexed search (FTS).
+- Distribution (notarization, Mac App Store, automatic updates).
 
 ## Decisions
 
-### Structure : package `CairnCore` + projet XcodeGen
+### Structure: `CairnCore` package + XcodeGen project
 
 ```
 cairn/
-  project.yml              # XcodeGen -> Cairn.xcodeproj (non versionné)
-  App/                     # cible app SwiftUI (vues, commandes, entitlements)
-  CairnCore/               # Swift package local
-    Package.swift          # dépend de FeedKit
-    Sources/CairnCore/     # modèles SwiftData, FeedFetcher, OPML, Retention, Search
-    Tests/CairnCoreTests/  # Swift Testing + fixtures RSS/Atom/OPML
+  project.yml              # XcodeGen -> Cairn.xcodeproj (not versioned)
+  App/                     # SwiftUI app target (views, commands, entitlements)
+  CairnCore/               # local Swift package
+    Package.swift          # depends on FeedKit
+    Sources/CairnCore/     # SwiftData models, FeedFetcher, OPML, Retention, Search
+    Tests/CairnCoreTests/  # Swift Testing + RSS/Atom/OPML fixtures
 ```
 
-- `swift test` dans `CairnCore/` couvre toute la logique ; l'app ne contient que des vues.
-- XcodeGen garde un `project.yml` lisible et diffable au lieu d'un `.pbxproj`. Alternatives écartées : projet Xcode créé à la main (pbxproj illisible en revue) ; exécutable SwiftPM seul (pas de bundle, sandbox ni entitlements, donc pas une vraie app).
-- Le package est réutilisable tel quel par une future cible iOS.
+- `swift test` in `CairnCore/` covers all the logic; the app only contains views.
+- XcodeGen keeps a readable, diffable `project.yml` instead of a `.pbxproj`. Rejected alternatives: hand-made Xcode project (pbxproj unreadable in review); SwiftPM executable alone (no bundle, sandbox or entitlements, so not a real app).
+- The package is reusable as is by a future iOS target.
 
-### Persistance : SwiftData, schéma compatible CloudKit
+### Persistence: SwiftData, CloudKit-compatible schema
 
-Modèles (dans `CairnCore`) :
+Models (in `CairnCore`):
 
 ```
 Feed     : url, title, lastError?, articles -> [Article] (relation, delete rule nullify)
 Article  : externalID, link, title, publishedAt, content?, isRead, isKept, keptAt?,
            note, sourceTitle, feed? , tags -> [Tag]
-Tag      : name (affiché), key (minuscule, sans accent), articles -> [Article]
+Tag      : name (displayed), key (lowercase, no accents), articles -> [Article]
 ```
 
-- Pas de `@Attribute(.unique)` ni de relation obligatoire : CloudKit les interdit. L'unicité (flux par URL, article par `externalID` dans un flux, tag par `key`) est garantie dans le code d'ingestion, et c'est testé.
-- `sourceTitle` est dupliqué sur l'article pour qu'un article gardé garde sa source après la suppression de l'abonnement. Supprimer un abonnement : on supprime explicitement ses articles non gardés, et la relation `nullify` détache les articles gardés.
-- Alternative écartée : GRDB + SQLite FTS5 (meilleure recherche, mais sync CloudKit à écrire soi-même).
+- No `@Attribute(.unique)` and no mandatory relationship: CloudKit forbids them. Uniqueness (feed by URL, article by `externalID` within a feed, tag by `key`) is guaranteed in the ingestion code, and it is tested.
+- `sourceTitle` is duplicated on the article so that a kept article keeps its source after the subscription is deleted. Deleting a subscription: its unkept articles are explicitly deleted, and the `nullify` relationship detaches the kept articles.
+- Rejected alternative: GRDB + SQLite FTS5 (better search, but CloudKit sync would have to be written by hand).
 
-### Récupération : FeedKit + URLSession, fetch parallèle, écriture sur le contexte principal
+### Fetching: FeedKit + URLSession, parallel fetch, writes on the main context
 
-- `FeedFetcher` télécharge chaque flux avec `URLSession` et le parse avec `Feed(data:)` de FeedKit (RSS, RDF, Atom, JSON Feed), dans un `TaskGroup` limité à 6 requêtes simultanées. Il renvoie des valeurs simples (`ParsedFeed`, `ParsedItem`) ou une erreur par flux.
-- Les requêtes ignorent le cache HTTP local (`reloadIgnoringLocalCacheData`) : sans `Cache-Control`, URLSession applique une fraîcheur heuristique et un ⌘R pouvait renvoyer une copie périmée sans contacter le serveur. Les flux sont petits, le retéléchargement complet est acceptable.
-- L'ingestion (dédoublonnage, insertion, `lastError`) est une fonction du cœur appliquée sur le `ModelContext` principal. Elle est simple, testable avec un conteneur en mémoire, et le volume par rafraîchissement (quelques centaines d'items) ne justifie pas un `@ModelActor`.
-- Clé de dédoublonnage : `guid`/`id` du flux, à défaut le lien. Les articles existants ne sont jamais modifiés, ce qui préserve lu/gardé/note/tags.
-- Un drapeau `isRefreshing` côté app ignore un ⌘R pendant un rafraîchissement.
-- L'app sauvegarde explicitement le contexte après chaque opération qui insère des objets (ajout, rafraîchissement, import). Un modèle n'obtient son `persistentModelID` définitif qu'à la sauvegarde, et une `List` qui a mémorisé l'identifiant temporaire ne retrouve plus la sélection. Le reste des modifications (lu, note, tags) passe par l'autosave.
-- L'app garde son `ModelContainer` pour toute sa durée de vie : un `ModelContext` ne retient pas son conteneur.
+- `FeedFetcher` downloads each feed with `URLSession` and parses it with FeedKit's `Feed(data:)` (RSS, RDF, Atom, JSON Feed), in a `TaskGroup` limited to 6 simultaneous requests. It returns plain values (`ParsedFeed`, `ParsedItem`) or one error per feed.
+- Requests ignore the local HTTP cache (`reloadIgnoringLocalCacheData`): without `Cache-Control`, URLSession applies heuristic freshness and a ⌘R could return a stale copy without contacting the server. Feeds are small, a full re-download is acceptable.
+- Ingestion (deduplication, insertion, `lastError`) is a core function applied on the main `ModelContext`. It is simple, testable with an in-memory container, and the volume per refresh (a few hundred items) does not justify a `@ModelActor`.
+- Deduplication key: the feed's `guid`/`id`, otherwise the link. Existing articles are never modified, which preserves read/kept/note/tags.
+- An `isRefreshing` flag on the app side ignores a ⌘R during a refresh.
+- The app explicitly saves the context after every operation that inserts objects (add, refresh, import). A model only gets its final `persistentModelID` on save, and a `List` that memorized the temporary identifier no longer finds the selection. The rest of the changes (read, note, tags) go through autosave.
+- The app keeps its `ModelContainer` for its whole lifetime: a `ModelContext` does not retain its container.
 
-### OPML : parseur et générateur maison sur `XMLParser`
+### OPML: home-made parser and generator on `XMLParser`
 
-FeedKit ne gère pas l'OPML. Le format est trivial : on parcourt récursivement les `<outline>` portant un `xmlUrl` (les dossiers sont aplatis), et on écrit un OPML 2.0 avec `text`, `title`, `type="rss"`, `xmlUrl`. Import et export passent par `fileImporter`/`fileExporter` de SwiftUI.
+FeedKit does not handle OPML. The format is trivial: we recursively walk the `<outline>` elements carrying an `xmlUrl` (folders are flattened), and we write an OPML 2.0 with `text`, `title`, `type="rss"`, `xmlUrl`. Import and export go through SwiftUI's `fileImporter`/`fileExporter`.
 
-### Lecture : rendu HTML du flux dans un `WebView` SwiftUI verrouillé
+### Reading: feed HTML rendering in a locked-down SwiftUI `WebView`
 
-Le contenu des flux est du HTML. On l'affiche dans un `WebView` SwiftUI (WebKit, macOS 26+) piloté par un `WebPage` qui charge une chaîne HTML locale (pas la page web), avec :
+Feed content is HTML. It is displayed in a SwiftUI `WebView` (WebKit, macOS 26+) driven by a `WebPage` that loads a local HTML string (not the web page), with:
 
-- JavaScript désactivé (`defaultNavigationPreferences.allowsContentJavaScript = false`), magasin de données non persistant ;
-- un CSP `default-src 'none'; img-src https: data:; style-src 'unsafe-inline'` : seules les images distantes passent ;
-- tout clic sur un lien annulé et ouvert dans le navigateur par défaut (`NSWorkspace.open`) par un `WebPage.NavigationDeciding`.
+- JavaScript disabled (`defaultNavigationPreferences.allowsContentJavaScript = false`), non-persistent data store;
+- a CSP `default-src 'none'; img-src https: data:; style-src 'unsafe-inline'`: only remote images get through;
+- every link click cancelled and opened in the default browser (`NSWorkspace.open`) by a `WebPage.NavigationDeciding`.
 
-Alternative écartée : `NSAttributedString(html:)` (lent, sur le thread principal, rendu pauvre). Ce n'est pas la « WebView intégrée » exclue du périmètre : on n'affiche jamais la page d'origine.
+Rejected alternative: `NSAttributedString(html:)` (slow, on the main thread, poor rendering). This is not the "built-in WebView" excluded from the scope: the original page is never displayed.
 
-### Recherche : filtrage en mémoire des articles gardés
+### Search: in-memory filtering of kept articles
 
-On charge les articles gardés et on filtre en Swift avec `localizedStandardContains` (insensible à la casse et aux accents) sur titre, contenu, note et noms de tags. Un `#Predicate` ne traverse pas bien la relation vers les tags.
-shortcut: recherche linéaire en mémoire, à remplacer par un index si le cairn dépasse ~10 000 articles ou si la frappe devient lente.
+We load the kept articles and filter in Swift with `localizedStandardContains` (case- and accent-insensitive) on title, content, note and tag names. A `#Predicate` does not traverse the relationship to tags well.
+shortcut: linear in-memory search, to be replaced by an index if the cairn exceeds ~10,000 articles or if typing becomes slow.
 
-### Rétention : 30 jours, constante unique
+### Retention: 30 days, single constant
 
-`Retention.days = 30` dans le cœur sert à deux endroits : la purge au lancement (articles non gardés publiés avant la limite) et le filtre d'ingestion (on n'importe pas un article déjà plus vieux que la limite, sinon il réapparaîtrait à chaque rafraîchissement). Pas de réglage utilisateur en V1.
+`Retention.days = 30` in the core is used in two places: the purge at launch (unkept articles published before the limit) and the ingestion filter (an article already older than the limit is not imported, otherwise it would reappear at every refresh). No user setting in V1.
 
-### UI : `NavigationSplitView` à 3 colonnes
+### UI: 3-column `NavigationSplitView`
 
 ```
 +----------------+------------------------+-----------------------------+
-| Tous articles  | [x] Non lus            | Titre                       |
-| Cairn          |                        | Source - date   [Garder]    |
-|  - tag swift   | * Titre article  date  | --------------------------- |
-|  - tag k8s     |   Titre article  date  | contenu HTML du flux         |
+| All articles   | [x] Unread             | Title                       |
+| Cairn          |                        | Source - date     [Keep]    |
+|  - tag swift   | * Article title  date  | --------------------------- |
+|  - tag k8s     |   Article title  date  | feed HTML content           |
 | ----------     |                        |                             |
-| Abonnement (3) |                        | Note / Tags (si gardé)      |
-| Abonnement !   |                        | [Ouvrir dans le navigateur] |
+| Subscription(3)|                        | Note / Tags (if kept)       |
+| Subscription ! |                        | [Open in browser]           |
 +----------------+------------------------+-----------------------------+
- Fichier : Ajouter un flux, Importer OPML, Exporter OPML ; Affichage : ⌘R
+ File: Add a feed, Import OPML, Export OPML ; View: ⌘R
 ```
 
-La recherche passe par `.searchable` sur la vue Cairn. Les commandes sont dans le menu de l'app via `.commands`.
+Search goes through `.searchable` on the Cairn view. Commands are in the app menu via `.commands`.
 
-shortcut: la `List` d'articles est reconstruite (`.id(articles.count)`) quand des articles arrivent, car macOS garde une hauteur de ligne périmée (ligne tronquée) pour les lignes insérées pendant l'affichage. Prix : retour en haut de liste et perte du focus clavier à chaque rafraîchissement qui ajoute des articles. À retirer quand SwiftUI corrige le problème. `scrollPosition` (macOS 15) a été essayé pour restaurer la position : il n'a aucun effet sur une `List` (seulement sur `ScrollView`).
+shortcut: the article `List` is rebuilt (`.id(articles.count)`) when articles arrive, because macOS keeps a stale row height (truncated row) for rows inserted while displayed. Cost: return to the top of the list and loss of keyboard focus at every refresh that adds articles. To be removed when SwiftUI fixes the problem. `scrollPosition` (macOS 15) was tried to restore the position: it has no effect on a `List` (only on `ScrollView`).
 
-⌘F (menu Édition) bascule sur la vue Cairn si besoin et place le focus dans le champ de recherche (`.searchFocused`).
+⌘F (Edit menu) switches to the Cairn view if needed and puts the focus in the search field (`.searchFocused`).
 
-### Sandbox et réglages de build
+### Sandbox and build settings
 
-- App Sandbox avec `com.apple.security.network.client` et `com.apple.security.files.user-selected.read-write` (OPML).
-- Cible la dernière version de macOS (27.0), Swift 6 en mode de langage 6, swift-tools 6.4 ; FeedKit au plancher de sa dernière version (10.10.2). Dependabot propose chaque semaine les nouvelles versions des dépendances ; la cible macOS est remontée à la main à chaque nouvelle version majeure.
+- App Sandbox with `com.apple.security.network.client` and `com.apple.security.files.user-selected.read-write` (OPML).
+- Targets the latest version of macOS (27.0), Swift 6 in language mode 6, swift-tools 6.4; FeedKit at the floor of its latest version (10.10.2). Dependabot proposes new dependency versions every week; the macOS target is raised by hand with each new major version.
 
 ## Risks / Trade-offs
 
-- [Xcode absent de la machine] → Installer Xcode est la première tâche, et rien d'autre ne peut se construire avant. XcodeGen s'installe via Homebrew.
-- [Concurrence stricte de Swift 6 et SwiftData : erreurs de `Sendable` entre fetch et contexte] → Le fetcher ne renvoie que des structs `Sendable`, et seul le contexte principal touche aux modèles. En cas de blocage, on repasse la cible app en mode de langage 5, sans toucher au design.
-- [Flux mal formés ou exotiques que FeedKit rejette] → Erreur isolée par flux (spec feed-fetching). On ajoute une fixture de test à chaque cas réel rencontré.
-- [Variantes d'OPML selon les lecteurs (Feedly, NetNewsWire, Inoreader)] → Le parseur ne dépend que de `xmlUrl` et ignore le reste. Fixtures issues de plusieurs lecteurs.
-- [Pas de contrainte d'unicité en base] → Le dédoublonnage dépend du code d'ingestion. Il est couvert par des tests de rafraîchissements successifs.
-- [Recherche linéaire] → Acceptable pour le volume visé, voir le raccourci ci-dessus.
-- [Contenu HTML hostile dans un flux] → Pas de JS, CSP restrictif, pas de navigation dans la vue.
+- [Xcode absent from the machine] → Installing Xcode is the first task, and nothing else can be built before it. XcodeGen is installed via Homebrew.
+- [Swift 6 strict concurrency and SwiftData: `Sendable` errors between fetch and context] → The fetcher only returns `Sendable` structs, and only the main context touches the models. If blocked, the app target goes back to language mode 5, without touching the design.
+- [Malformed or exotic feeds that FeedKit rejects] → Error isolated per feed (feed-fetching spec). A test fixture is added for each real case encountered.
+- [OPML variants depending on the reader (Feedly, NetNewsWire, Inoreader)] → The parser only depends on `xmlUrl` and ignores the rest. Fixtures from several readers.
+- [No uniqueness constraint in the database] → Deduplication depends on the ingestion code. It is covered by tests of successive refreshes.
+- [Linear search] → Acceptable for the targeted volume, see the shortcut above.
+- [Hostile HTML content in a feed] → No JS, restrictive CSP, no navigation in the view.
 
 ## Migration Plan
 
-Aucune : première version, pas de données existantes.
+None: first version, no existing data.

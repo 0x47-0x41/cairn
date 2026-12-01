@@ -1,17 +1,17 @@
 # Tasks
 
-## 1. Inspecteur
+## 1. Inspector
 
-- [x] 1.1 Retirer le volet du bas d'`ArticleDetailView` et ajouter `.inspector` lié à `@AppStorage("inspectorShown")` (vrai par défaut), avec une largeur de colonne bornée
-- [x] 1.2 Réécrire `KeptEditor` en `Form` groupé : section Cairn (choix du cairn ou nom, « Gardé le »), section « Notes », section « Tags » ; pour un article non gardé, `ContentUnavailableView` avec `KeepButton`
-- [x] 1.3 Capsules de tags aux couleurs système neutres, bouton de retrait `xmark.circle.fill`, champ d'ajout en `.roundedBorder`, suggestions conservées
+- [x] 1.1 Remove the bottom pane from `ArticleDetailView` and add `.inspector` bound to `@AppStorage("inspectorShown")` (true by default), with a bounded column width
+- [x] 1.2 Rewrite `KeptEditor` as a grouped `Form`: Cairn section (cairn choice or name, "Kept on"), "Notes" section, "Tags" section; for an unkept article, `ContentUnavailableView` with `KeepButton`
+- [x] 1.3 Tag capsules in neutral system colors, `xmark.circle.fill` remove button, add field in `.roundedBorder`, suggestions kept
 
-## 2. Commandes
+## 2. Commands
 
-- [x] 2.1 Ajouter le bouton Inspecteur en dernier dans `ReaderToolbar`, grisé sauf pour un seul article affiché, et dans `ReaderToolbar.empty`
-- [x] 2.2 Ajouter au menu Présentation une commande « Afficher / Masquer l'inspecteur » (⌃⌘I) sur la même clé que le bouton (`InspectorCommands()` écarté : libellé à moitié traduit)
+- [x] 2.1 Add the Inspector button last in `ReaderToolbar`, disabled except for a single displayed article, and in `ReaderToolbar.empty`
+- [x] 2.2 Add to the View menu a "Show / Hide inspector" command (⌃⌘I) on the same key as the button (`InspectorCommands()` rejected: half-translated label)
 
-## 3. Vérification
+## 3. Verification
 
-- [x] 3.1 Captures dans Cairn Dev : article gardé avec notes et tags, article non gardé, inspecteur fermé, sélection multiple, en clair et en sombre ; vérifier que l'état est conservé après relance et que changer de cairn depuis l'inspecteur garde notes et tags
-- [x] 3.2 Construire l'app (`xcodebuild -scheme Cairn -destination 'platform=macOS' -derivedDataPath build build`) et vérifier `BUILD SUCCEEDED`
+- [x] 3.1 Screenshots in Cairn Dev: kept article with notes and tags, unkept article, closed inspector, multi-selection, in light and dark; verify that the state is kept after relaunch and that changing cairn from the inspector keeps notes and tags
+- [x] 3.2 Build the app (`xcodebuild -scheme Cairn -destination 'platform=macOS' -derivedDataPath build build`) and verify `BUILD SUCCEEDED`

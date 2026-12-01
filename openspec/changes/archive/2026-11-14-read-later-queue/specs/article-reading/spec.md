@@ -2,46 +2,46 @@
 
 ## MODIFIED Requirements
 
-### Requirement: Purger les articles non gardés
-Le système SHALL supprimer automatiquement, au lancement, les articles non gardés dont la date de publication dépasse la durée de conservation réglée (« Conserver les articles non gardés » : 7, 14 ou 30 jours, 2, 3 ou 6 mois, 1 an ; 30 jours par défaut). Les articles gardés et les articles non lus de la file « Lire plus tard » MUST NOT être purgés.
+### Requirement: Purge unkept articles
+The system SHALL automatically delete, at launch, the unkept articles whose publication date exceeds the configured retention period ("Retain unkept articles": 7, 14 or 30 days, 2, 3 or 6 months, 1 year; 30 days by default). Kept articles and unread articles of the "Read later" queue MUST NOT be purged.
 
-#### Scenario: Article ancien non gardé
-- **GIVEN** la durée de conservation est de 30 jours
-- **WHEN** l'application démarre et qu'un article non gardé a plus de 30 jours
-- **THEN** cet article est supprimé
+#### Scenario: Old unkept article
+- **GIVEN** the retention period is 30 days
+- **WHEN** the application starts and an unkept article is more than 30 days old
+- **THEN** that article is deleted
 
-#### Scenario: Article ancien gardé
-- **WHEN** l'application démarre et qu'un article gardé dépasse la durée de conservation
-- **THEN** cet article est conservé
+#### Scenario: Old kept article
+- **WHEN** the application starts and a kept article exceeds the retention period
+- **THEN** that article is retained
 
-#### Scenario: Durée allongée
-- **GIVEN** la durée de conservation est de 3 mois
-- **WHEN** l'application démarre et qu'un article non gardé a 45 jours
-- **THEN** cet article est conservé
+#### Scenario: Extended period
+- **GIVEN** the retention period is 3 months
+- **WHEN** the application starts and an unkept article is 45 days old
+- **THEN** that article is retained
 
-#### Scenario: Article ancien dans la file
-- **GIVEN** la durée de conservation est de 30 jours
-- **WHEN** l'application démarre et qu'un article non lu de la file « Lire plus tard » a plus de 30 jours
-- **THEN** cet article est conservé
+#### Scenario: Old article in the queue
+- **GIVEN** the retention period is 30 days
+- **WHEN** the application starts and an unread article of the "Read later" queue is more than 30 days old
+- **THEN** that article is retained
 
-### Requirement: Menu Article
-Le système SHALL proposer dans la barre des menus un menu « Article » avec les mêmes actions, dans le même ordre, que le menu contextuel d'un article. Elles MUST porter sur l'article affiché ou sur les articles sélectionnés, et être grisées sans liste d'articles affichée. Garder MUST avoir le raccourci ⇧⌘L, Lire plus tard ⇧⌘D, Marquer comme lu ou non lu ⇧⌘U, et Ouvrir dans le navigateur ⌘↩.
+### Requirement: Article menu
+The system SHALL offer in the menu bar an "Article" menu with the same actions, in the same order, as an article's context menu. They MUST apply to the displayed article or to the selected articles, and be disabled when no article list is displayed. Keep MUST have the shortcut ⇧⌘L, Read later ⇧⌘D, Mark as read or unread ⇧⌘U, and Open in browser ⌘↩.
 
-#### Scenario: Basculer au clavier
-- **GIVEN** un article lu est affiché
-- **WHEN** l'utilisateur appuie sur ⇧⌘U, puis de nouveau sur ⇧⌘U
-- **THEN** l'article redevient non lu, puis de nouveau lu
+#### Scenario: Toggle from the keyboard
+- **GIVEN** a read article is displayed
+- **WHEN** the user presses ⇧⌘U, then ⇧⌘U again
+- **THEN** the article becomes unread, then read again
 
-#### Scenario: Sélection multiple
-- **GIVEN** trois articles non lus sont sélectionnés
-- **WHEN** l'utilisateur choisit Article > Marquer comme lu
-- **THEN** les trois articles sont lus
+#### Scenario: Multi-selection
+- **GIVEN** three unread articles are selected
+- **WHEN** the user chooses Article > Mark as read
+- **THEN** the three articles are read
 
-#### Scenario: Pas de liste d'articles
-- **WHEN** « Résumés quotidiens » est affiché
-- **THEN** les actions du menu « Article » sont grisées
+#### Scenario: No article list
+- **WHEN** "Daily digests" is displayed
+- **THEN** the actions of the "Article" menu are disabled
 
-#### Scenario: Lire plus tard au clavier
-- **GIVEN** un article non lu est affiché
-- **WHEN** l'utilisateur appuie sur ⇧⌘D
-- **THEN** l'article est ajouté à la file « Lire plus tard »
+#### Scenario: Read later from the keyboard
+- **GIVEN** an unread article is displayed
+- **WHEN** the user presses ⇧⌘D
+- **THEN** the article is added to the "Read later" queue

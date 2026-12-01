@@ -1,76 +1,76 @@
 ## ADDED Requirements
 
-### Requirement: Citer un passage depuis le lecteur
-Le système SHALL permettre, depuis le volet de lecture, d'ajouter le texte sélectionné dans l'article à la fin de sa note, en citation Markdown : chaque ligne préfixée par `> `, séparée du texte précédent par une ligne vide. L'action « Surligner » MUST être proposée dans le menu Édition, avec le raccourci ⇧⌘H, et dans la barre d'outils du lecteur. Sans texte sélectionné, elle MUST laisser la note inchangée.
+### Requirement: Quote a passage from the reader
+The system SHALL allow, from the reading pane, appending the text selected in the article to the end of its note, as a Markdown quote: each line prefixed with `> `, separated from the previous text by an empty line. The "Highlight" action MUST be offered in the Edit menu, with the shortcut ⇧⌘H, and in the reader toolbar. Without selected text, it MUST leave the note unchanged.
 
-#### Scenario: Citer dans un article gardé
-- **GIVEN** un article gardé a la note « À relire »
-- **WHEN** l'utilisateur sélectionne « Le cache expire après 5 minutes » dans l'article et appuie sur ⇧⌘H
-- **THEN** la note devient « À relire », une ligne vide, puis « > Le cache expire après 5 minutes »
+#### Scenario: Quote in a kept article
+- **GIVEN** a kept article has the note "To reread"
+- **WHEN** the user selects "The cache expires after 5 minutes" in the article and presses ⇧⌘H
+- **THEN** the note becomes "To reread", an empty line, then "> The cache expires after 5 minutes"
 
-#### Scenario: Passage sur plusieurs paragraphes
-- **WHEN** l'utilisateur cite un passage de deux paragraphes
-- **THEN** chaque ligne du passage commence par `> ` dans la note
+#### Scenario: Passage across several paragraphs
+- **WHEN** the user quotes a passage of two paragraphs
+- **THEN** each line of the passage starts with `> ` in the note
 
-#### Scenario: Aucune sélection
-- **WHEN** aucun texte n'est sélectionné dans un article gardé et l'utilisateur appuie sur ⇧⌘H
-- **THEN** la note est inchangée
+#### Scenario: No selection
+- **WHEN** no text is selected in a kept article and the user presses ⇧⌘H
+- **THEN** the note is unchanged
 
-#### Scenario: Depuis la barre d'outils
-- **GIVEN** un article gardé est affiché
-- **WHEN** l'utilisateur sélectionne un passage et clique le bouton « Surligner » de la barre d'outils
-- **THEN** le passage est ajouté en citation à la fin de la note
+#### Scenario: From the toolbar
+- **GIVEN** a kept article is displayed
+- **WHEN** the user selects a passage and clicks the "Highlight" button of the toolbar
+- **THEN** the passage is appended as a quote to the end of the note
 
-#### Scenario: Barre d'outils sans article
-- **WHEN** le volet de lecture n'affiche aucun article, ou plusieurs
-- **THEN** le bouton « Surligner » est présent et grisé
+#### Scenario: Toolbar without an article
+- **WHEN** the reading pane displays no article, or several
+- **THEN** the "Highlight" button is present and grayed out
 
-### Requirement: Surbrillance des passages cités
-Le système SHALL surligner dans l'article affiché chaque passage cité dans sa note (chaque bloc de lignes consécutives commençant par `> `), à sa première occurrence, d'une couleur distincte de celle de la recherche. La recherche MUST ignorer la casse, les accents et les différences d'espaces et de retours à la ligne, et trouver un passage qui traverse liens, mise en forme ou paragraphes. La surbrillance MUST suivre la note sans recharger l'article.
+### Requirement: Highlighting of quoted passages
+The system SHALL highlight in the displayed article each passage quoted in its note (each block of consecutive lines starting with `> `), at its first occurrence, in a color distinct from the search one. The matching MUST ignore case, accents and differences in whitespace and line breaks, and find a passage that crosses links, formatting or paragraphs. The highlighting MUST follow the note without reloading the article.
 
-#### Scenario: Rouvrir un article cité
-- **GIVEN** la note d'un article contient « > Le cache expire après 5 minutes »
-- **WHEN** l'utilisateur ouvre l'article
-- **THEN** « Le cache expire après 5 minutes » est surligné dans l'article
+#### Scenario: Reopening a quoted article
+- **GIVEN** an article's note contains "> The cache expires after 5 minutes"
+- **WHEN** the user opens the article
+- **THEN** "The cache expires after 5 minutes" is highlighted in the article
 
-#### Scenario: Juste après la citation
-- **WHEN** l'utilisateur sélectionne un passage et appuie sur ⇧⌘H
-- **THEN** le passage est surligné dans l'article aussitôt
+#### Scenario: Right after the quote
+- **WHEN** the user selects a passage and presses ⇧⌘H
+- **THEN** the passage is highlighted in the article immediately
 
-#### Scenario: Passage avec un lien ou sur deux paragraphes
-- **GIVEN** la note cite un passage qui contient un lien et s'étend sur deux paragraphes de l'article
-- **WHEN** l'utilisateur ouvre l'article
-- **THEN** tout le passage est surligné, lien compris
+#### Scenario: Passage with a link or across two paragraphs
+- **GIVEN** the note quotes a passage that contains a link and spans two paragraphs of the article
+- **WHEN** the user opens the article
+- **THEN** the whole passage is highlighted, link included
 
-#### Scenario: Citation effacée de la note
-- **GIVEN** un passage cité est surligné dans l'article affiché
-- **WHEN** l'utilisateur efface la citation de la note
-- **THEN** le passage n'est plus surligné
+#### Scenario: Quote erased from the note
+- **GIVEN** a quoted passage is highlighted in the displayed article
+- **WHEN** the user erases the quote from the note
+- **THEN** the passage is no longer highlighted
 
-#### Scenario: Citation introuvable
-- **GIVEN** la note contient une citation modifiée à la main qui ne figure plus dans l'article
-- **WHEN** l'utilisateur ouvre l'article
-- **THEN** l'article s'affiche sans surbrillance pour cette citation, et les autres citations restent surlignées
+#### Scenario: Quote not found
+- **GIVEN** the note contains a hand-edited quote that no longer appears in the article
+- **WHEN** the user opens the article
+- **THEN** the article is displayed without highlighting for this quote, and the other quotes stay highlighted
 
-#### Scenario: Avec la recherche
-- **GIVEN** un passage cité est surligné et l'utilisateur cherche un mot qu'il contient
-- **WHEN** puis il efface la recherche
-- **THEN** le passage cité reste surligné
+#### Scenario: With search
+- **GIVEN** a quoted passage is highlighted and the user searches for a word it contains
+- **WHEN** they then clear the search
+- **THEN** the quoted passage stays highlighted
 
-### Requirement: Indication dans la note vide
-Le système SHALL afficher dans la note vide d'un article gardé une indication du geste de citation : « Sélectionnez un passage puis ⇧⌘H pour le citer ici ». L'indication MUST disparaître dès que la note contient du texte.
+### Requirement: Hint in the empty note
+The system SHALL display in the empty note of a kept article a hint of the quoting gesture: "Select a passage then ⇧⌘H to quote it here". The hint MUST disappear as soon as the note contains text.
 
-#### Scenario: Note vide
-- **GIVEN** un article gardé sans note est affiché avec l'inspecteur
-- **WHEN** l'utilisateur regarde la section Notes
-- **THEN** elle affiche « Sélectionnez un passage puis ⇧⌘H pour le citer ici »
+#### Scenario: Empty note
+- **GIVEN** a kept article without a note is displayed with the inspector
+- **WHEN** the user looks at the Notes section
+- **THEN** it displays "Select a passage then ⇧⌘H to quote it here"
 
-#### Scenario: Note remplie
-- **WHEN** l'utilisateur tape un caractère dans la note vide
-- **THEN** l'indication disparaît
+#### Scenario: Filled note
+- **WHEN** the user types a character in the empty note
+- **THEN** the hint disappears
 
 ## REMOVED Requirements
 
-### Requirement: Citer un passage dans la note
-**Reason**: Le passage cité reste désormais surligné dans l'article, ce que l'exigence interdisait (scénario « Pas de trace dans l'article ») ; OpenSpec ne permet pas de retirer un seul scénario.
-**Migration**: Remplacée par « Citer un passage depuis le lecteur » (même comportement, plus le bouton de la barre d'outils) et « Surbrillance des passages cités ».
+### Requirement: Quote a passage in the note
+**Reason**: The quoted passage now stays highlighted in the article, which the requirement forbade (scenario "No trace in the article"); OpenSpec does not allow removing a single scenario.
+**Migration**: Replaced by "Quote a passage from the reader" (same behavior, plus the toolbar button) and "Highlighting of quoted passages".

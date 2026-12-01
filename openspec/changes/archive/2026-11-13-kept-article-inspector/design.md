@@ -2,33 +2,33 @@
 
 ## Context
 
-`ArticleDetailView` empile l'article (`HTMLView`) puis, si l'article est gardé, un `Divider` et `KeptEditor` (note en `TextEditor`, tags en `TagFlowLayout` de capsules teintées, champ d'ajout, suggestions). La barre d'outils du volet de lecture est `ReaderToolbar`, partagée par l'article, la sélection multiple et le volet vide (`ReaderToolbar.empty`) pour garder la même disposition. Les cairns se choisissent via `KeepButton` (menu quand il y en a plusieurs). Voir proposal.md pour la motivation.
+`ArticleDetailView` stacks the article (`HTMLView`) and then, if the article is kept, a `Divider` and `KeptEditor` (note in a `TextEditor`, tags in a `TagFlowLayout` of tinted capsules, add field, suggestions). The reading pane toolbar is `ReaderToolbar`, shared by the article, the multi-selection and the empty pane (`ReaderToolbar.empty`) to keep the same layout. Cairns are chosen through `KeepButton` (a menu when there are several). See proposal.md for the motivation.
 
 ## Goals / Non-Goals
 
 **Goals:**
-- Un inspecteur SwiftUI standard (`.inspector`), sans style fait main.
-- Une barre d'outils qui garde sa disposition dans tous les états du volet.
+- A standard SwiftUI inspector (`.inspector`), with no hand-made styling.
+- A toolbar that keeps its layout in all states of the pane.
 
 **Non-Goals:**
-- Champ à jetons AppKit (`NSTokenField`) : écarté par l'utilisateur au profit des capsules.
-- Inspecteur pour une sélection multiple (notes communes) ou pour un résumé quotidien.
-- Changer le modèle : la note reste un seul texte (`Article.note`), seul le libellé devient « Notes ».
+- AppKit token field (`NSTokenField`): rejected by the user in favor of capsules.
+- Inspector for a multi-selection (shared notes) or for a daily digest.
+- Changing the model: the note stays a single text (`Article.note`), only the label becomes "Notes".
 
 ## Decisions
 
-- **`.inspector(isPresented:)` sur `ArticleDetailView`**, avec `.inspectorColumnWidth(min: 220, ideal: 260, max: 360)`. Il n'existe donc que quand un article est lu : en sélection multiple ou sans article, il n'y a pas d'inspecteur, et son bouton est grisé. Alternative écartée : l'attacher au `NavigationSplitView` entier, qui l'afficherait aussi pour les résumés quotidiens.
-- **État dans `@AppStorage("inspectorShown")`, vrai par défaut** : les notes restent visibles comme aujourd'hui, et le choix de l'utilisateur est conservé.
-- **Visibilité indépendante de l'état gardé** : l'inspecteur ne s'ouvre ni ne se ferme quand on passe d'un article gardé à un autre qui ne l'est pas, sinon la largeur de l'article changerait en parcourant la liste. Un article non gardé affiche `ContentUnavailableView` (« Article non gardé », « Garde-le pour lui ajouter des notes et des tags. ») avec `KeepButton`.
-- **Contenu en `Form` `.formStyle(.grouped)`** :
-  - Section « Informations » : `Picker` des cairns quand il y en a plusieurs (il appelle `Library.keep(_:in:)`, qui déplace avec note et tags), sinon `LabeledContent` du nom ; `LabeledContent("Gardé le")` avec `keptAt`.
-  - Section « Notes » : `TextEditor` sans fond ajouté, hauteur minimale de quelques lignes, libellé d'accessibilité « Notes personnelles ».
-  - Section « Tags » : `TagFlowLayout` existant, capsules en `.fill.tertiary` avec texte principal (au lieu de la teinte d'accent à 20 %), bouton de retrait `xmark.circle.fill` en secondaire ; champ « Ajouter un tag » en `.roundedBorder` ; suggestions comme aujourd'hui.
-- **Bouton de la barre d'outils** : `Toggle` « Inspecteur » avec le symbole `sidebar.trailing`, en dernier dans `ReaderToolbar`, après Ouvrir dans le navigateur, séparé par un `ToolbarSpacer`. Il lit et écrit la même clé `inspectorShown`. Grisé dans `ReaderToolbar` quand `articles.count != 1` et dans `ReaderToolbar.empty`.
-- **Menu Présentation : commande maison « Afficher / Masquer l'inspecteur » (⌃⌘I)** sur la même clé que le bouton. Constaté à l'implémentation : `InspectorCommands()` affiche « Inspecteur Show », à moitié traduit ; la commande maison garde son raccourci standard.
-- **Le volet du bas est supprimé**, avec son `Divider`.
+- **`.inspector(isPresented:)` on `ArticleDetailView`**, with `.inspectorColumnWidth(min: 220, ideal: 260, max: 360)`. It therefore only exists when an article is being read: with a multi-selection or no article, there is no inspector, and its button is disabled. Rejected alternative: attaching it to the whole `NavigationSplitView`, which would also show it for daily digests.
+- **State in `@AppStorage("inspectorShown")`, true by default**: notes stay visible as today, and the user's choice is kept.
+- **Visibility independent of the kept state**: the inspector neither opens nor closes when going from a kept article to one that is not, otherwise the article's width would change while browsing the list. An unkept article shows `ContentUnavailableView` ("Article not kept", "Keep it to add notes and tags to it.") with `KeepButton`.
+- **Content as a `Form` with `.formStyle(.grouped)`**:
+  - "Information" section: `Picker` of cairns when there are several (it calls `Library.keep(_:in:)`, which moves with note and tags), otherwise a `LabeledContent` of the name; `LabeledContent("Kept on")` with `keptAt`.
+  - "Notes" section: `TextEditor` with no added background, minimum height of a few lines, accessibility label "Personal notes".
+  - "Tags" section: existing `TagFlowLayout`, capsules in `.fill.tertiary` with primary text (instead of the 20% accent tint), `xmark.circle.fill` remove button in secondary; "Add a tag" field in `.roundedBorder`; suggestions as today.
+- **Toolbar button**: `Toggle` "Inspector" with the `sidebar.trailing` symbol, last in `ReaderToolbar`, after Open in browser, separated by a `ToolbarSpacer`. It reads and writes the same `inspectorShown` key. Disabled in `ReaderToolbar` when `articles.count != 1` and in `ReaderToolbar.empty`.
+- **View menu: homemade "Show / Hide inspector" command (⌃⌘I)** on the same key as the button. Found at implementation: `InspectorCommands()` shows "Inspecteur Show" (in the French locale), half-translated; the homemade command keeps its standard shortcut.
+- **The bottom pane is removed**, along with its `Divider`.
 
 ## Risks / Trade-offs
 
-- [Inspecteur et `NavigationSplitView` à trois colonnes : la fenêtre peut manquer de largeur] → l'inspecteur se replie de lui-même quand la place manque ; vérifier à la largeur minimale de la fenêtre.
-- [Pas de test automatisé de l'interface] → captures dans Cairn Dev, en clair et en sombre.
+- [Inspector and three-column `NavigationSplitView`: the window may lack width] → the inspector collapses by itself when space is lacking; verify at the window's minimum width.
+- [No automated UI test] → screenshots in Cairn Dev, in light and dark.

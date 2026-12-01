@@ -2,27 +2,27 @@
 
 ## Why
 
-Avec plusieurs cairns (« Pro », « Lectures », « Recettes »…), tous portent le même symbole dans la barre latérale et la même marque « gardé » dans la liste d'articles : on ne voit pas dans quel cairn est un article sans l'ouvrir. Une couleur par cairn, comme les étiquettes du Finder, rend ce classement visible d'un coup d'œil.
+With several cairns ("Work", "Reading", "Recipes"…), they all carry the same symbol in the sidebar and the same "kept" mark in the article list: you cannot tell which cairn an article is in without opening it. A color per cairn, like Finder tags, makes this sorting visible at a glance.
 
 ## What Changes
 
-- Chaque cairn peut recevoir une couleur parmi une palette fixe : rouge, orange, jaune, vert, bleu, violet, gris. Par défaut, il n'en a pas et garde la couleur d'accent, comme aujourd'hui.
-- La couleur se choisit dans le menu contextuel du cairn de la barre latérale (sous-menu « Couleur », avec « Aucune »).
-- Le symbole du cairn dans la barre latérale et la marque « gardé » d'une ligne d'article prennent la couleur du cairn de l'article. Sur une ligne sélectionnée, la marque reste blanche.
-- La couleur est synchronisée avec iCloud comme le reste du cairn, et incluse dans la sauvegarde ; une sauvegarde plus ancienne se restaure avec des cairns sans couleur.
+- Each cairn can be given a color from a fixed palette: red, orange, yellow, green, blue, purple, gray. By default, it has none and keeps the accent color, as today.
+- The color is chosen from the context menu of the cairn in the sidebar ("Color" submenu, with "No color").
+- The cairn symbol in the sidebar and the "kept" mark of an article row take the color of the article's cairn. On a selected row, the mark stays white.
+- The color is synced with iCloud like the rest of the cairn, and included in the backup; an older backup restores with colorless cairns.
 
 ## Capabilities
 
 ### New Capabilities
 
 ### Modified Capabilities
-- `cairn`: ajout d'une exigence « Couleur d'un cairn ».
-- `backup`: « Contenu de la sauvegarde » inclut la couleur des cairns.
+- `cairn`: addition of a "Cairn color" requirement.
+- `backup`: "Backup contents" includes the color of cairns.
 
 ## Impact
 
-- `CairnCore/Sources/CairnCore/Models.swift` : attribut optionnel sur `Cairn` (compatible CloudKit, aucune migration). Une énumération des couleurs de la palette dans CairnCore.
-- `CairnCore/Sources/CairnCore/Backup.swift` : champ optionnel des couleurs, sans changer la version du format.
-- `App/SidebarView.swift` (menu contextuel, symbole), `App/ContentView.swift` (`KeptMark`), `App/Localizable.xcstrings` (noms des couleurs).
-- Tests CairnCore de la sauvegarde.
-- Hors périmètre : emoji, couleur libre (sélecteur de couleur), couleur des tags, couleur dans l'export Markdown et dans Spotlight.
+- `CairnCore/Sources/CairnCore/Models.swift`: optional attribute on `Cairn` (CloudKit-compatible, no migration). An enumeration of the palette colors in CairnCore.
+- `CairnCore/Sources/CairnCore/Backup.swift`: optional colors field, without changing the format version.
+- `App/SidebarView.swift` (context menu, symbol), `App/ContentView.swift` (`KeptMark`), `App/Localizable.xcstrings` (color names).
+- CairnCore backup tests.
+- Out of scope: emoji, free color (color picker), tag color, color in the Markdown export and in Spotlight.

@@ -2,21 +2,21 @@
 
 ## ADDED Requirements
 
-### Requirement: Taille du texte de l'article
-Le système SHALL permettre d'agrandir, de réduire et de rétablir la taille du texte du panneau de lecture depuis le menu Présentation (⌘+, ⌘−, ⌘0). La taille MUST s'appliquer au titre, à la ligne source et date et au contenu de l'article, rester entre un minimum et un maximum, et être conservée d'un lancement à l'autre.
+### Requirement: Article text size
+The system SHALL allow enlarging, reducing and resetting the reading pane's text size from the View menu (⌘+, ⌘−, ⌘0). The size MUST apply to the title, the source and date line and the content of the article, stay between a minimum and a maximum, and be kept from one launch to the next.
 
-#### Scenario: Agrandir le texte
-- **WHEN** l'utilisateur choisit « Agrandir le texte » ou appuie sur ⌘+
-- **THEN** le titre, la ligne source et date et le contenu de l'article affiché grandissent ensemble
+#### Scenario: Enlarge the text
+- **WHEN** the user chooses "Increase Text Size" or presses ⌘+
+- **THEN** the title, the source and date line and the content of the displayed article grow together
 
-#### Scenario: Taille normale
-- **WHEN** l'utilisateur choisit « Taille normale » ou appuie sur ⌘0
-- **THEN** le panneau de lecture revient à la taille par défaut
+#### Scenario: Actual size
+- **WHEN** the user chooses "Actual Size" or presses ⌘0
+- **THEN** the reading pane returns to the default size
 
-#### Scenario: Limite atteinte
-- **WHEN** la taille maximale est atteinte
-- **THEN** « Agrandir le texte » est indisponible et la taille ne change plus (et de même pour « Réduire le texte » au minimum)
+#### Scenario: Limit reached
+- **WHEN** the maximum size is reached
+- **THEN** "Increase Text Size" is unavailable and the size no longer changes (and likewise for "Decrease Text Size" at the minimum)
 
-#### Scenario: Changement d'article et relancement
-- **WHEN** l'utilisateur a agrandi le texte puis affiche un autre article ou relance l'application
-- **THEN** le nouvel article s'affiche avec la taille choisie
+#### Scenario: Switching articles and relaunch
+- **WHEN** the user has enlarged the text then displays another article or relaunches the application
+- **THEN** the new article is displayed at the chosen size

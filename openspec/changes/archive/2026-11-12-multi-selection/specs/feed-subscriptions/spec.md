@@ -2,40 +2,40 @@
 
 ## ADDED Requirements
 
-### Requirement: Sélectionner plusieurs abonnements
-Le système SHALL permettre de sélectionner plusieurs abonnements dans la barre latérale (⌘-clic, ⇧-clic) et lister alors ensemble leurs articles, du plus récent au plus ancien, comme pour un dossier. Seuls des abonnements peuvent être sélectionnés ensemble : ajouter une autre entrée (« Tous les articles », dossier, cairn, tag, « Résumés ») à la sélection MUST la remplacer par cette seule entrée.
+### Requirement: Select multiple subscriptions
+The system SHALL allow selecting several subscriptions in the sidebar (⌘-click, ⇧-click) and then list their articles together, from newest to oldest, as for a folder. Only subscriptions can be selected together: adding another entry ("All articles", folder, cairn, tag, "Digests") to the selection MUST replace it with that single entry.
 
-#### Scenario: Deux abonnements sélectionnés
-- **WHEN** l'utilisateur sélectionne un abonnement puis ⌘-clique sur un second
-- **THEN** les articles des deux abonnements sont listés ensemble du plus récent au plus ancien, et aucun autre
+#### Scenario: Two subscriptions selected
+- **WHEN** the user selects a subscription then ⌘-clicks a second one
+- **THEN** the articles of both subscriptions are listed together from newest to oldest, and no others
 
-#### Scenario: Ajout d'une entrée qui n'est pas un abonnement
-- **GIVEN** deux abonnements sont sélectionnés
-- **WHEN** l'utilisateur ⌘-clique sur un dossier
-- **THEN** seul ce dossier est sélectionné
+#### Scenario: Adding an entry that is not a subscription
+- **GIVEN** two subscriptions are selected
+- **WHEN** the user ⌘-clicks a folder
+- **THEN** only that folder is selected
 
-#### Scenario: Sélection multiple non mémorisée
-- **GIVEN** deux abonnements sont sélectionnés
-- **WHEN** l'utilisateur quitte puis relance l'app
-- **THEN** la dernière entrée sélectionnée seule avant cette sélection est affichée
+#### Scenario: Multi-selection not remembered
+- **GIVEN** two subscriptions are selected
+- **WHEN** the user quits then relaunches the app
+- **THEN** the last entry selected alone before this selection is displayed
 
-### Requirement: Déplacer plusieurs abonnements
-Le système SHALL permettre de déplacer d'un coup les abonnements sélectionnés vers un dossier ou à la racine, par le menu contextuel « Déplacer vers » ou en faisant glisser la sélection sur un dossier.
+### Requirement: Move multiple subscriptions
+The system SHALL allow moving the selected subscriptions at once to a folder or to the root, through the "Move to" context menu or by dragging the selection onto a folder.
 
-#### Scenario: Déplacer par le menu
-- **GIVEN** trois abonnements sont sélectionnés
-- **WHEN** l'utilisateur choisit « Déplacer vers » puis le dossier « Cloud » dans le menu contextuel de l'un d'eux
-- **THEN** les trois abonnements sont dans « Cloud »
+#### Scenario: Move through the menu
+- **GIVEN** three subscriptions are selected
+- **WHEN** the user chooses "Move to" then the folder "Cloud" in the context menu of one of them
+- **THEN** the three subscriptions are in "Cloud"
 
-#### Scenario: Déplacer en faisant glisser
-- **GIVEN** deux abonnements sont sélectionnés
-- **WHEN** l'utilisateur fait glisser l'un d'eux sur le dossier « Blogs »
-- **THEN** les deux abonnements sont dans « Blogs »
+#### Scenario: Move by dragging
+- **GIVEN** two subscriptions are selected
+- **WHEN** the user drags one of them onto the folder "Blogs"
+- **THEN** the two subscriptions are in "Blogs"
 
-### Requirement: Supprimer plusieurs abonnements
-Le système SHALL permettre de supprimer d'un coup les abonnements sélectionnés après une seule confirmation, qui indique leur nombre. Chaque abonnement est supprimé comme un abonnement seul : ses articles non gardés sont supprimés, ses articles gardés conservés.
+### Requirement: Delete multiple subscriptions
+The system SHALL allow deleting the selected subscriptions at once after a single confirmation, which states their number. Each subscription is deleted like a single subscription: its unkept articles are deleted, its kept articles retained.
 
-#### Scenario: Supprimer trois abonnements
-- **GIVEN** trois abonnements sont sélectionnés
-- **WHEN** l'utilisateur choisit « Supprimer 3 abonnements… » puis confirme
-- **THEN** les trois abonnements et leurs articles non gardés sont supprimés, leurs articles gardés restent dans leur cairn, et « Tous les articles » est affiché
+#### Scenario: Delete three subscriptions
+- **GIVEN** three subscriptions are selected
+- **WHEN** the user chooses "Delete 3 subscriptions…" then confirms
+- **THEN** the three subscriptions and their unkept articles are deleted, their kept articles stay in their cairn, and "All articles" is displayed

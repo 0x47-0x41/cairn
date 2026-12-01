@@ -1,11 +1,11 @@
 # Tasks
 
-## 1. Logique dans CairnCore
+## 1. Logic in CairnCore
 
-- [x] 1.1 Ajouter `Library.neighbor(of:in:offset:)` et vérifier avec des tests : suivant, précédent, premier sans article courant, nil au début et à la fin, liste vide (`swift test --only-use-versions-from-resolved-file`)
-- [x] 1.2 Ajouter `Library.lastUsedCairn(context:)` et vérifier avec des tests : cairn de l'article de plus grand `keptAt`, premier par nom sans article gardé, nil sans cairn
+- [x] 1.1 Add `Library.neighbor(of:in:offset:)` and verify with tests: next, previous, first with no current article, nil at the start and at the end, empty list (`swift test --only-use-versions-from-resolved-file`)
+- [x] 1.2 Add `Library.lastUsedCairn(context:)` and verify with tests: cairn of the article with the greatest `keptAt`, first by name with no kept article, nil with no cairn
 
-## 2. Touches de la liste
+## 2. List keys
 
-- [x] 2.1 Dans `ArticleListView`, gérer `j`, `k` (sélection, défilement, son au bout) et `s` (garder dans `lastUsedCairn` ou retirer via `KeepButton.unkeep`) à côté d'Espace et N, ignorés en mode sélection ; vérifier que le build passe
-- [x] 2.2 Vérifier dans Cairn Dev avec `cairn-run` : `k` avance et `j` recule en marquant lu, son au bout, `s` garde dans le dernier cairn puis retire, confirmation pour un article annoté, rien en mode sélection
+- [x] 2.1 In `ArticleListView`, handle `j`, `k` (selection, scrolling, sound at the end) and `s` (keep in `lastUsedCairn` or remove via `KeepButton.unkeep`) next to Space and N, ignored in selection mode; verify that the build passes
+- [x] 2.2 Verify in Cairn Dev with `cairn-run`: `k` advances and `j` goes back while marking read, sound at the end, `s` keeps in the last cairn then removes, confirmation for an annotated article, nothing in selection mode

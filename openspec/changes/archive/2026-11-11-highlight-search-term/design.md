@@ -2,41 +2,41 @@
 
 ## Context
 
-- La recherche (`Library.search`) filtre avec `localizedStandardContains` sur le titre, le contenu HTML brut, la note et les noms de tags. Le texte recherché vit dans `ContentView` (`searchText`) et n'est pas transmis au panneau de lecture.
-- Le contenu est rendu par `HTMLView` (`WebPage`) avec `allowsContentJavaScript = false`. La documentation de WebKit confirme que ce réglage bloque les scripts du contenu, pas ceux que l'application exécute via `callJavaScript`.
-- Les lignes de la liste affichent le titre (2 lignes max) puis une ligne source/date.
+- Search (`Library.search`) filters with `localizedStandardContains` on the title, the raw HTML content, the note and the tag names. The searched text lives in `ContentView` (`searchText`) and is not passed to the reading pane.
+- The content is rendered by `HTMLView` (`WebPage`) with `allowsContentJavaScript = false`. The WebKit documentation confirms that this setting blocks the content's scripts, not those the application runs via `callJavaScript`.
+- List rows display the title (2 lines max) then a source/date line.
 
 ## Goals / Non-Goals
 
-**Goals :** même règle de correspondance partout ; extraits calculés en Swift et testés ; aucun script de l'article réactivé.
+**Goals:** same matching rule everywhere; excerpts computed in Swift and tested; no article script re-enabled.
 
-**Non-Goals :**
-- Navigation entre occurrences (⌘G).
-- Surlignage dans l'éditeur de note et de tags.
-- Rechercher dans le texte rendu plutôt que dans le HTML brut (comportement actuel inchangé).
+**Non-Goals:**
+- Navigation between occurrences (⌘G).
+- Highlighting in the note and tag editor.
+- Searching in the rendered text rather than the raw HTML (current behavior unchanged).
 
 ## Decisions
 
-### Correspondance : `range(of:options: [.caseInsensitive, .diacriticInsensitive])`
-Utilisé pour trouver les occurrences dans le titre et pour l'extrait. C'est la même règle que `localizedStandardContains` pour les textes concernés, et elle donne les positions, ce que `localizedStandardContains` ne fait pas.
+### Matching: `range(of:options: [.caseInsensitive, .diacriticInsensitive])`
+Used to find occurrences in the title and for the excerpt. It is the same rule as `localizedStandardContains` for the texts concerned, and it gives the positions, which `localizedStandardContains` does not.
 
-### Extrait : `Library.snippet(for:in:)` dans CairnCore
-Si le titre contient le terme, pas d'extrait. Sinon, première occurrence dans la note, puis les tags, puis le contenu réduit en texte (balises retirées, entités courantes décodées, espaces normalisés). Retourne ~40 caractères avant et ~80 après, coupés sur une espace, avec « … » aux coupures. Testé dans `LibraryTests` (titre, note, tag, contenu HTML, accents, coupure).
-- *Alternative : texte rendu via `NSAttributedString(html:)`.* Écartée : lent, sur le fil principal, appelé pour chaque ligne à chaque frappe.
+### Excerpt: `Library.snippet(for:in:)` in CairnCore
+If the title contains the term, no excerpt. Otherwise, first occurrence in the note, then the tags, then the content reduced to text (tags removed, common entities decoded, whitespace normalized). Returns ~40 characters before and ~80 after, cut on a space, with "…" at the cuts. Tested in `LibraryTests` (title, note, tag, HTML content, accents, cut).
+- *Alternative: rendered text via `NSAttributedString(html:)`.* Rejected: slow, on the main thread, called for each row at each keystroke.
 
-### Surlignage dans SwiftUI : `AttributedString`
-Le titre de la ligne, l'extrait et le titre de l'article reçoivent un fond jaune sur chaque occurrence (`Color.yellow.opacity(0.45)`, texte inchangé), lisible aussi sur une ligne sélectionnée bleue.
+### Highlighting in SwiftUI: `AttributedString`
+The row title, the excerpt and the article title get a yellow background on each occurrence (`Color.yellow.opacity(0.45)`, text unchanged), also readable on a selected blue row.
 
-### Surlignage du contenu : script de l'application
-Après chaque chargement, et quand le terme change, `HTMLView` appelle `callJavaScript` avec le terme en argument. Le script retire les `<mark>` précédents, parcourt les nœuds texte (`TreeWalker`), compare une version repliée (`normalize('NFD')`, diacritiques retirés, minuscules) en gardant la correspondance des positions avec le texte d'origine, enveloppe chaque occurrence dans `<mark>`, puis fait défiler la première au centre. Le CSS de la page style `mark` comme le surlignage SwiftUI.
-- *Alternative : insérer les `<mark>` dans le HTML côté Swift.* Écartée : un mot coupé par une balise ou écrit en entité (`&eacute;`) ne serait pas trouvé, et modifier le HTML hors des nœuds texte risque de casser des attributs.
-- *Alternative : `find` de WebKit.* Écartée : ne surligne que l'occurrence courante.
+### Content highlighting: application script
+After each load, and when the term changes, `HTMLView` calls `callJavaScript` with the term as an argument. The script removes the previous `<mark>` elements, walks the text nodes (`TreeWalker`), compares a folded version (`normalize('NFD')`, diacritics removed, lowercase) while keeping the position mapping with the original text, wraps each occurrence in `<mark>`, then scrolls the first one to the center. The page CSS styles `mark` like the SwiftUI highlighting.
+- *Alternative: inserting the `<mark>` elements into the HTML on the Swift side.* Rejected: a word split by a tag or written as an entity (`&eacute;`) would not be found, and modifying the HTML outside text nodes risks breaking attributes.
+- *Alternative: WebKit's `find`.* Rejected: only highlights the current occurrence.
 
-### Transmission du terme
-`ContentView` passe `searchText` à `ArticleDetailView`, puis à `HTMLView`. Un terme vide retire les surlignages sans recharger la page.
+### Passing the term
+`ContentView` passes `searchText` to `ArticleDetailView`, then to `HTMLView`. An empty term removes the highlights without reloading the page.
 
 ## Risks / Trade-offs
 
-- [La recherche porte sur le HTML brut : un article peut être trouvé par un mot présent seulement dans le balisage, sans rien à surligner] → Comportement de recherche existant ; l'extrait sera alors vide, la ligne reste comme aujourd'hui.
-- [Le script modifie le DOM à chaque frappe] → Coût négligeable pour un article ; les anciens `<mark>` sont retirés avant chaque passage.
-- [Le décodage des entités de l'extrait ne couvre que les plus courantes] → Un extrait peut montrer une entité rare telle quelle ; sans effet sur la correspondance.
+- [Search covers the raw HTML: an article can be found through a word present only in the markup, with nothing to highlight] → Existing search behavior; the excerpt will then be empty, the row stays as today.
+- [The script modifies the DOM at each keystroke] → Negligible cost for one article; old `<mark>` elements are removed before each pass.
+- [Entity decoding in the excerpt only covers the most common ones] → An excerpt may show a rare entity as is; no effect on matching.

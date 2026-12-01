@@ -2,13 +2,13 @@
 
 ## 1. Index
 
-- [x] 1.1 `Spotlight` : éléments des articles gardés, empreinte, remplacement de l'index
-- [x] 1.2 Mise à jour au lancement et après chaque enregistrement (2 s, sans changement rien n'est fait)
+- [x] 1.1 `Spotlight`: items for kept articles, fingerprint, index replacement
+- [x] 1.2 Update at launch and after each save (2 s, nothing is done without a change)
 
-## 2. Ouverture
+## 2. Opening
 
-- [x] 2.1 Un résultat ouvre l'article dans son cairn ; vérifier dans Cairn Dev avec `mdfind` et Spotlight
+- [x] 2.1 A result opens the article in its cairn; check in Cairn Dev with `mdfind` and Spotlight
 
-## 3. Intégration
+## 3. Integration
 
-- [x] 3.1 `swift test` vert et `BUILD SUCCEEDED`
+- [x] 3.1 `swift test` green and `BUILD SUCCEEDED`

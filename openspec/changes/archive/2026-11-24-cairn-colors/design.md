@@ -2,30 +2,30 @@
 
 ## Context
 
-`Cairn` (`CairnCore/Models.swift`) est un modèle SwiftData synchronisé par CloudKit : chaque propriété a une valeur par défaut ou est optionnelle. La barre latérale (`SidebarView`) affiche chaque cairn avec `Label(cairn.name, image: "cairn")` et un menu contextuel (Renommer…, Supprimer le cairn…). La ligne d'article affiche `KeptMark`, le symbole `cairn.fill` en couleur d'accent, blanc sur une ligne sélectionnée (`backgroundProminence`). La sauvegarde (`Backup`, version 1) liste les cairns par nom (`cairns: [String]`) et a déjà ajouté un champ optionnel sans changer de version (`notifiesNewArticles`). Voir proposal.md pour la motivation.
+`Cairn` (`CairnCore/Models.swift`) is a SwiftData model synced through CloudKit: every property has a default value or is optional. The sidebar (`SidebarView`) displays each cairn with `Label(cairn.name, image: "cairn")` and a context menu (Rename…, Delete cairn…). The article row displays `KeptMark`, the `cairn.fill` symbol in the accent color, white on a selected row (`backgroundProminence`). The backup (`Backup`, version 1) lists cairns by name (`cairns: [String]`) and has already added an optional field without changing version (`notifiesNewArticles`). See proposal.md for the motivation.
 
 ## Goals / Non-Goals
 
 **Goals:**
-- Une couleur par cairn, synchronisée, sauvegardée, visible dans la barre latérale et sur les lignes.
-- Aucune migration de données, aucune nouvelle version du format de sauvegarde.
+- One color per cairn, synced, backed up, visible in the sidebar and on rows.
+- No data migration, no new backup format version.
 
 **Non-Goals:**
-- Emoji, couleur libre, couleur des tags, couleur dans l'export Markdown et Spotlight.
+- Emoji, free color, tag color, color in the Markdown export and Spotlight.
 
 ## Decisions
 
-- **Stockage** : `public var color: String?` sur `Cairn`, nil par défaut (aucune couleur). Une énumération `CairnColor: String, CaseIterable` dans CairnCore (`red`, `orange`, `yellow`, `green`, `blue`, `purple`, `gray`) donne la palette ; `Cairn.cairnColor` lit `color` via `CairnColor(rawValue:)`, donc une valeur inconnue (écrite par une version future) vaut « aucune ». Alternative écartée : stocker des composantes RVB, qui ne s'adaptent pas au mode sombre et ouvrent la porte à une couleur libre hors périmètre.
-- **Rendu** : dans l'app, une extension `CairnColor.color` vers les couleurs système SwiftUI (`.red`, `.orange`…), qui s'adaptent au mode sombre et au contraste augmenté ; sans couleur, `.tint` comme aujourd'hui.
-- **Barre latérale** : `Label { Text(cairn.name) } icon: { Image("cairn").foregroundStyle(...) }` pour teinter le seul symbole.
-- **Symbole sélectionné** : comme la marque « gardé », le symbole du cairn passe en blanc quand la ligne de la barre latérale est sélectionnée (`backgroundProminence`), sans quoi un cairn bleu disparaît sur la surbrillance bleue.
-- **Pastilles du menu** : les menus macOS dessinent les symboles SF en une seule couleur ; chaque pastille est donc une image non-modèle (`NSImage`, `isTemplate = false`) qui garde sa couleur.
-- **Marque « gardé »** : `KeptMark` reçoit la couleur du cairn de l'article (`article.cairn?.cairnColor`) ; sur une ligne sélectionnée, le blanc reste prioritaire.
-- **Menu** : sous-menu « Couleur » dans le menu contextuel d'un cairn seul, un `Picker` en ligne (« Aucune » puis les sept couleurs, chacune avec une pastille), entre « Renommer… » et « Supprimer le cairn… ».
-- **Sauvegarde** : champ optionnel `cairnColors: [String: String]?` (nom du cairn → couleur), écrit seulement pour les cairns colorés ; absent des anciennes sauvegardes, il se décode à nil. La restauration applique la couleur au cairn de ce nom. La version du format reste 1, comme pour `notifiesNewArticles`.
+- **Storage**: `public var color: String?` on `Cairn`, nil by default (no color). A `CairnColor: String, CaseIterable` enumeration in CairnCore (`red`, `orange`, `yellow`, `green`, `blue`, `purple`, `gray`) provides the palette; `Cairn.cairnColor` reads `color` via `CairnColor(rawValue:)`, so an unknown value (written by a future version) means "none". Rejected alternative: storing RGB components, which do not adapt to dark mode and open the door to a free color, out of scope.
+- **Rendering**: in the app, a `CairnColor.color` extension to the SwiftUI system colors (`.red`, `.orange`…), which adapt to dark mode and increased contrast; without a color, `.tint` as today.
+- **Sidebar**: `Label { Text(cairn.name) } icon: { Image("cairn").foregroundStyle(...) }` to tint only the symbol.
+- **Selected symbol**: like the "kept" mark, the cairn symbol turns white when the sidebar row is selected (`backgroundProminence`), otherwise a blue cairn disappears on the blue highlight.
+- **Menu swatches**: macOS menus draw SF symbols in a single color; each swatch is therefore a non-template image (`NSImage`, `isTemplate = false`) that keeps its color.
+- **"Kept" mark**: `KeptMark` receives the color of the article's cairn (`article.cairn?.cairnColor`); on a selected row, white keeps priority.
+- **Menu**: "Color" submenu in the context menu of a single cairn, an inline `Picker` ("No color" then the seven colors, each with a swatch), between "Rename…" and "Delete cairn…".
+- **Backup**: optional field `cairnColors: [String: String]?` (cairn name → color), written only for colored cairns; absent from older backups, it decodes to nil. The restore applies the color to the cairn of that name. The format version stays 1, as for `notifiesNewArticles`.
 
 ## Risks / Trade-offs
 
-- [Le jaune est peu lisible sur fond clair] → couleur système, qui l'assombrit déjà un peu ; même palette que le Finder, accepté.
-- [Une sauvegarde écrite par cette version restaurée par une version plus ancienne] → le champ inconnu est ignoré au décodage, les cairns reviennent sans couleur.
-- [Deux Macs, l'un pas encore mis à jour] → l'attribut CloudKit est ignoré par l'ancienne version, qui ne l'efface pas.
+- [Yellow is hard to read on a light background] → system color, which already darkens it a bit; same palette as the Finder, accepted.
+- [A backup written by this version restored by an older version] → the unknown field is ignored on decoding, cairns come back without a color.
+- [Two Macs, one not yet updated] → the CloudKit attribute is ignored by the old version, which does not erase it.

@@ -2,22 +2,22 @@
 
 ## Context
 
-Toutes les requêtes passent par `FeedFetcher.download` (flux, découverte, page complète, icônes). L'ajout d'un abonnement est une alerte de `ContentView` qui appelle `AppState.addFeed` ; les erreurs vont dans l'alerte de message. Voir proposal.md.
+All requests go through `FeedFetcher.download` (feeds, discovery, full page, icons). Adding a subscription is an alert in `ContentView` that calls `AppState.addFeed`; errors go into the message alert. See proposal.md.
 
 ## Goals / Non-Goals
 
-**Goals:** lire un flux protégé par HTTP Basic, sans stocker de secret ailleurs que dans le trousseau.
+**Goals:** read a feed protected by HTTP Basic, without storing a secret anywhere other than the keychain.
 
-**Non-Goals:** OAuth, jetons, cookies de session ; identifiants différents pour deux flux du même site ; identifiants dans la sauvegarde ou dans l'adresse.
+**Non-Goals:** OAuth, tokens, session cookies; different credentials for two feeds of the same site; credentials in the backup or in the address.
 
 ## Decisions
 
-- **En-tête `Authorization: Basic` ajouté par `FeedFetcher` quand l'hôte a des identifiants.** `FeedFetcher` reçoit `credentials: (host) -> (user, password)?`, vide par défaut : `CairnCore` ne touche pas au trousseau et se teste avec une fonction. Alternative écartée : `URLCredentialStorage` et les défis d'authentification, qui exigent le *realm* exact du serveur.
-- **Trousseau : mot de passe générique, service « Cairn — <hôte> ».** Un mot de passe Internet pour l'hôte risquerait de tomber sur l'élément d'une autre app et de faire demander l'accès au trousseau à chaque rafraîchissement.
-- **Demande à l'ajout sur une erreur 401**, puis nouvel essai avec la même adresse ; « Identifiants… » sur un abonnement pour la suite, suivi d'un rafraîchissement.
+- **`Authorization: Basic` header added by `FeedFetcher` when the host has credentials.** `FeedFetcher` receives `credentials: (host) -> (user, password)?`, empty by default: `CairnCore` does not touch the keychain and is tested with a function. Rejected alternative: `URLCredentialStorage` and authentication challenges, which require the server's exact *realm*.
+- **Keychain: generic password, service "Cairn — <host>".** An Internet password for the host risked landing on another app's item and prompting for keychain access on every refresh.
+- **Prompt when adding on a 401 error**, then retry with the same address; "Credentials…" on a subscription for later, followed by a refresh.
 
 ## Risks / Trade-offs
 
-- [L'app est signée ad hoc : après chaque mise à jour, macOS demande une fois par site d'autoriser l'accès à l'élément du trousseau] → c'est ce qui garde le mot de passe réservé à Cairn ; un élément ouvert à toutes les apps éviterait la demande mais exposerait le mot de passe.
-- [Un site en http envoie les identifiants en clair] → c'est le choix du site ; le texte de l'alerte le dit.
-- [Une redirection vers un autre hôte enverrait les identifiants à ce site] → un délégué de la requête retire l'en-tête quand l'hôte change.
+- [The app is ad hoc signed: after each update, macOS asks once per site to allow access to the keychain item] → this is what keeps the password reserved for Cairn; an item open to all apps would avoid the prompt but expose the password.
+- [A site over http sends the credentials in clear] → that is the site's choice; the alert text says so.
+- [A redirect to another host would send the credentials to that site] → a request delegate removes the header when the host changes.

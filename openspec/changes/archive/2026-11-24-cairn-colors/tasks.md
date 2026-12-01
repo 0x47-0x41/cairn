@@ -1,19 +1,19 @@
 # Tasks
 
-## 1. Modèle et sauvegarde (CairnCore)
+## 1. Model and backup (CairnCore)
 
-- [x] 1.1 Ajouter `CairnColor` et `Cairn.color` (optionnel, nil par défaut) avec `Cairn.cairnColor` ; vérifier avec un test qu'une valeur inconnue vaut nil (`swift test --only-use-versions-from-resolved-file`)
-- [x] 1.2 Ajouter `cairnColors` optionnel à `Backup`, l'écrire et le restaurer ; vérifier avec des tests : un cairn bleu revient bleu, une sauvegarde sans le champ se restaure avec des cairns sans couleur
+- [x] 1.1 Add `CairnColor` and `Cairn.color` (optional, nil by default) with `Cairn.cairnColor`; check with a test that an unknown value is nil (`swift test --only-use-versions-from-resolved-file`)
+- [x] 1.2 Add an optional `cairnColors` to `Backup`, write it and restore it; check with tests: a blue cairn comes back blue, a backup without the field restores with colorless cairns
 
 ## 2. Interface
 
-- [x] 2.1 Teinter le symbole du cairn dans `SidebarView` et ajouter le sous-menu « Couleur » au menu contextuel d'un cairn, avec les libellés dans `Localizable.xcstrings` (fr et en) ; vérifier que le build passe
-- [x] 2.2 Passer la couleur du cairn de l'article à `KeptMark` dans `ContentView`, blanc sur une ligne sélectionnée ; vérifier que le build passe
+- [x] 2.1 Tint the cairn symbol in `SidebarView` and add the "Color" submenu to the context menu of a cairn, with the labels in `Localizable.xcstrings` (fr and en); check that the build passes
+- [x] 2.2 Pass the color of the article's cairn to `KeptMark` in `ContentView`, white on a selected row; check that the build passes
 
-## 3. Vérification
+## 3. Verification
 
-- [ ] 3.1 Vérifier dans Cairn Dev avec `cairn-run` : colorer un cairn en bleu change son symbole et la marque de ses articles, deux cairns de couleurs différentes dans « Tous les articles », « Aucune » rend la couleur d'accent, marque blanche sur la ligne sélectionnée, article déplacé d'un cairn à l'autre change de couleur
+- [ ] 3.1 Check in Cairn Dev with `cairn-run`: coloring a cairn blue changes its symbol and the mark of its articles, two cairns of different colors in "All articles", "No color" restores the accent color, white mark on the selected row, an article moved from one cairn to another changes color
 
 ## Workflow follow-up
 
-- `/opsx:archive`, commit `feat:`, puis cocher l'idée dans l'issue #20 avec `/cairn-idea`.
+- `/opsx:archive`, `feat:` commit, then tick the idea in issue #20 with `/cairn-idea`.

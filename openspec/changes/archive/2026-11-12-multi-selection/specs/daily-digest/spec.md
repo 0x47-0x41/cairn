@@ -2,14 +2,14 @@
 
 ## ADDED Requirements
 
-### Requirement: Supprimer plusieurs résumés
-Le système SHALL permettre de sélectionner plusieurs résumés (⌘-clic, ⇧-clic, ⌘A) et de les supprimer d'un coup, par le menu contextuel, la touche Supprimer ou la corbeille, après une seule confirmation qui indique leur nombre. Quand plusieurs résumés sont sélectionnés, le volet de lecture MUST afficher « N résumés sélectionnés » au lieu d'un résumé.
+### Requirement: Delete several digests
+The system SHALL allow selecting several digests (⌘-click, ⇧-click, ⌘A) and deleting them at once, through the context menu, the Delete key or the trash button, after a single confirmation that states their number. When several digests are selected, the reading pane MUST display "N digests selected" instead of a digest.
 
-#### Scenario: Supprimer trois résumés
-- **GIVEN** trois résumés sont sélectionnés
-- **WHEN** l'utilisateur appuie sur Supprimer puis confirme « Supprimer 3 résumés ? »
-- **THEN** les trois résumés sont supprimés et le plus récent des résumés restants s'affiche
+#### Scenario: Delete three digests
+- **GIVEN** three digests are selected
+- **WHEN** the user presses Delete then confirms "Delete 3 digests?"
+- **THEN** the three digests are deleted and the most recent of the remaining digests is displayed
 
-#### Scenario: Volet de lecture
-- **WHEN** l'utilisateur sélectionne deux résumés
-- **THEN** le volet de lecture affiche « 2 résumés sélectionnés » et la corbeille supprime les deux
+#### Scenario: Reading pane
+- **WHEN** the user selects two digests
+- **THEN** the reading pane displays "2 digests selected" and the trash button deletes both

@@ -1,19 +1,19 @@
 ## ADDED Requirements
 
-### Requirement: Masquer les doublons
-Le système SHALL n'afficher qu'un article par lien normalisé dans les listes qui réunissent plusieurs abonnements : « Tous les articles », « Aujourd'hui », la vue d'un dossier et la sélection de plusieurs abonnements, y compris pendant une recherche ou avec le filtre « Non lus ». L'article affiché MUST être, dans cet ordre, un exemplaire gardé, sinon un exemplaire non lu, sinon le plus récent. La vue d'un abonnement et les vues de cairn et de tag MUST continuer d'afficher tous leurs articles.
+### Requirement: Hide duplicates
+The system SHALL show only one article per normalized link in the lists that gather several subscriptions: "All articles", "Today", a folder's view and the selection of several subscriptions, including during a search or with the "Unread" filter. The displayed article MUST be, in this order, a kept copy, otherwise an unread copy, otherwise the most recent. A subscription's view and the cairn and tag views MUST continue to show all their articles.
 
-#### Scenario: Liste de tous les articles
-- **GIVEN** le même lien est arrivé par « Blog » et par « Agrégateur »
-- **WHEN** l'utilisateur ouvre « Tous les articles »
-- **THEN** une seule ligne montre cet article
+#### Scenario: All articles list
+- **GIVEN** the same link arrived through "Blog" and through "Aggregator"
+- **WHEN** the user opens "All articles"
+- **THEN** a single row shows that article
 
-#### Scenario: Vue d'un abonnement
-- **GIVEN** le même lien est arrivé par « Blog » et par « Agrégateur »
-- **WHEN** l'utilisateur ouvre « Agrégateur »
-- **THEN** l'exemplaire d'« Agrégateur » est listé
+#### Scenario: A subscription's view
+- **GIVEN** the same link arrived through "Blog" and through "Aggregator"
+- **WHEN** the user opens "Aggregator"
+- **THEN** the "Aggregator" copy is listed
 
-#### Scenario: Exemplaire gardé
-- **GIVEN** l'exemplaire d'« Agrégateur » est gardé et celui de « Blog » ne l'est pas
-- **WHEN** l'utilisateur ouvre « Tous les articles »
-- **THEN** la ligne affichée est l'exemplaire gardé, avec sa marque de cairn
+#### Scenario: Kept copy
+- **GIVEN** the "Aggregator" copy is kept and the "Blog" one is not
+- **WHEN** the user opens "All articles"
+- **THEN** the displayed row is the kept copy, with its cairn mark

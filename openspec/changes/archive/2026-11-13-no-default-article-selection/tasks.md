@@ -1,11 +1,11 @@
 # Tasks
 
-## 1. Sélection d'article
+## 1. Article selection
 
-- [x] 1.1 Dans `App/ContentView.swift`, faire renvoyer `nil` à `displayedArticleID` quand l'article mémorisé n'est pas dans la liste de l'entrée, et mettre à jour son commentaire
-- [x] 1.2 Faire effacer par `settleArticle()` l'article mémorisé qui n'est plus visible au lieu de le remplacer par le premier, et mettre à jour son commentaire
-- [x] 1.3 Vérifier que `xcodebuild -scheme Cairn -destination 'platform=macOS' -derivedDataPath build build` réussit et que `cd CairnCore && swift test` passe
+- [x] 1.1 In `App/ContentView.swift`, make `displayedArticleID` return `nil` when the remembered article is not in the entry's list, and update its comment
+- [x] 1.2 Make `settleArticle()` clear the remembered article that is no longer visible instead of replacing it with the first one, and update its comment
+- [x] 1.3 Check that `xcodebuild -scheme Cairn -destination 'platform=macOS' -derivedDataPath build build` succeeds and that `cd CairnCore && swift test` passes
 
-## 2. Vérification dans Cairn Dev
+## 2. Verification in Cairn Dev
 
-- [x] 2.1 Lancer « Cairn Dev » et vérifier : un abonnement jamais ouvert n'affiche aucun article (« Aucun article sélectionné », boutons grisés, barre d'outils immobile) ; un article choisi est retrouvé en revenant sur l'entrée et après relancement ; un article mémorisé caché par le filtre « Non lus » laisse le volet vide ; « Résumés quotidiens » affiche toujours le plus récent
+- [x] 2.1 Launch "Cairn Dev" and check: a subscription never opened shows no article ("No article selected", grayed-out buttons, motionless toolbar); a chosen article is found again when returning to the entry and after relaunch; a remembered article hidden by the "Unread" filter leaves the pane empty; "Daily digests" still shows the most recent one

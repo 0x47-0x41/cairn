@@ -2,21 +2,21 @@
 
 ## Context
 
-Le titre d'un abonnement est fixé à l'ajout (`Library.addFeed`) ; `ingest` ne le touche plus, et chaque article en copie le titre dans `sourceTitle`. Les tags sont globaux (`Tag.key` insensible à la casse et aux accents), affichés sous chaque cairn qui en porte. La barre latérale a déjà une alerte de nom (`Naming`) pour les dossiers et les cairns. Voir proposal.md.
+A subscription's title is set when it is added (`Library.addFeed`); `ingest` no longer touches it, and each article copies the title into `sourceTitle`. Tags are global (`Tag.key` is case- and accent-insensitive), displayed under each cairn that carries them. The sidebar already has a name alert (`Naming`) for folders and cairns. See proposal.md.
 
 ## Goals / Non-Goals
 
-**Goals:** réutiliser l'alerte de nom et les règles de nom existantes.
+**Goals:** reuse the existing name alert and name rules.
 
-**Non-Goals:** revenir au titre d'origine du flux (effacer le champ suffit à le refuser ; l'utilisateur peut retaper un titre) ; renommer plusieurs abonnements à la fois ; tag limité à un seul cairn.
+**Non-Goals:** going back to the feed's original title (clearing the field is enough to refuse it; the user can retype a title); renaming several subscriptions at once; a tag limited to a single cairn.
 
 ## Decisions
 
-- **`Library.rename(_ feed:to:)`** : titre rogné, vide refusé (`CairnError.emptyFeedName`), recopié dans `sourceTitle` des articles de l'abonnement pour que les lignes suivent.
-- **`Library.rename(_ tag:to:context:) -> Tag`** : nom vide refusé (`emptyTagName`). Si un autre tag a la même clé, les articles du tag renommé reçoivent l'autre tag, puis le tag renommé est supprimé : c'est la fusion ; la fonction renvoie le tag qui reste, pour mettre à jour la sélection.
-- **`Library.delete(_ tag:context:)`** : `context.delete`, la relation se vide d'elle-même (`nullify`).
-- **Barre latérale** : `Naming` gagne `.feed` et `.tag` ; « Renommer… » dans le menu d'un seul abonnement et d'un tag. L'alerte d'un tag précise que le renommage vaut pour tous les cairns et qu'un nom existant fusionne. Si le tag sélectionné est renommé, la sélection suit sa nouvelle clé ; s'il est supprimé, elle revient à « Tous les articles ».
+- **`Library.rename(_ feed:to:)`**: trimmed title, empty refused (`CairnError.emptyFeedName`), copied into the `sourceTitle` of the subscription's articles so the rows follow.
+- **`Library.rename(_ tag:to:context:) -> Tag`**: empty name refused (`emptyTagName`). If another tag has the same key, the renamed tag's articles receive the other tag, then the renamed tag is deleted: this is the merge; the function returns the tag that remains, to update the selection.
+- **`Library.delete(_ tag:context:)`**: `context.delete`, the relationship empties itself (`nullify`).
+- **Sidebar**: `Naming` gains `.feed` and `.tag`; "Rename…" in the menu of a single subscription and of a tag. A tag's alert specifies that the renaming applies to all cairns and that an existing name merges. If the selected tag is renamed, the selection follows its new key; if it is deleted, it goes back to "All articles".
 
 ## Risks / Trade-offs
 
-- [Fusion irréversible] → annoncée dans l'alerte de nom ; pas d'annulation, comme le renommage d'un dossier.
+- [Irreversible merge] → announced in the name alert; no undo, like renaming a folder.

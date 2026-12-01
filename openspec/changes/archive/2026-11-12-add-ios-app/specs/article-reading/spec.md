@@ -2,40 +2,40 @@
 
 ## ADDED Requirements
 
-### Requirement: Mode sélection
-Le système SHALL proposer dans la barre d'outils de la liste d'articles un bouton « Sélectionner » qui passe la liste en mode sélection : chaque ligne montre une case, et un clic ou un toucher sur une ligne l'ajoute à la sélection ou l'en retire. Sur Mac, ⌘-clic et ⇧-clic restent disponibles et passent aussi en mode sélection dès que plusieurs articles sont sélectionnés. Quitter le mode (bouton ou Échap) MUST vider la sélection.
+### Requirement: Selection mode
+The system SHALL offer in the article list toolbar a "Select" button that puts the list in selection mode: each row shows a checkbox, and a click or tap on a row adds it to the selection or removes it. On Mac, ⌘-click and ⇧-click remain available and also switch to selection mode as soon as several articles are selected. Leaving the mode (button or Esc) MUST clear the selection.
 
-#### Scenario: Cocher des articles
-- **GIVEN** l'utilisateur a activé le mode sélection
-- **WHEN** il clique sur deux articles puis de nouveau sur le premier
-- **THEN** seul le second article est sélectionné et coché
+#### Scenario: Checking articles
+- **GIVEN** the user has enabled selection mode
+- **WHEN** they click two articles then the first again
+- **THEN** only the second article is selected and checked
 
-#### Scenario: Quitter sans action
-- **GIVEN** trois articles sont cochés en mode sélection
-- **WHEN** l'utilisateur touche de nouveau « Sélectionner » ou appuie sur Échap
-- **THEN** le mode sélection se termine et aucun article ne reste sélectionné
+#### Scenario: Leaving without action
+- **GIVEN** three articles are checked in selection mode
+- **WHEN** the user taps "Select" again or presses Esc
+- **THEN** selection mode ends and no article remains selected
 
-### Requirement: Titre et actions d'une sélection
-Le système SHALL, en mode sélection sur Mac et sur iPhone, remplacer le titre de la liste par le nombre d'articles sélectionnés (« Aucune sélection », « 1 sélectionné », « N sélectionnés ») et afficher sous la liste les actions qui s'appliquent à la sélection : garder dans un cairn, marquer comme lu ou non lu, ouvrir dans le navigateur, et supprimer quand tous les articles sélectionnés n'ont plus d'abonnement. Sans article sélectionné, ces actions MUST être inactives.
+### Requirement: Title and actions of a selection
+The system SHALL, in selection mode on Mac and iPhone, replace the list title with the number of selected articles ("No selection", "1 selected", "N selected") and display under the list the actions that apply to the selection: keep in a cairn, mark as read or unread, open in the browser, and delete when all the selected articles no longer have a subscription. With no article selected, these actions MUST be inactive.
 
-#### Scenario: Trois articles cochés sur Mac
-- **WHEN** l'utilisateur coche trois articles en mode sélection
-- **THEN** le titre de la liste devient « 3 sélectionnés » et les actions apparaissent sous la liste
+#### Scenario: Three articles checked on Mac
+- **WHEN** the user checks three articles in selection mode
+- **THEN** the list title becomes "3 selected" and the actions appear under the list
 
-#### Scenario: Aucune sélection
-- **WHEN** l'utilisateur active le mode sélection sans cocher d'article
-- **THEN** le titre affiche « Aucune sélection » et les actions sous la liste sont inactives
+#### Scenario: No selection
+- **WHEN** the user enables selection mode without checking any article
+- **THEN** the title displays "No selection" and the actions under the list are inactive
 
 ## MODIFIED Requirements
 
-### Requirement: Volet de lecture d'une sélection multiple
-Le système SHALL, quand plusieurs articles sont sélectionnés, afficher dans le volet de lecture le nombre d'articles sélectionnés (« N articles sélectionnés ») au lieu d'un article. Sur iPad, le volet de lecture porte aussi les actions qui s'appliquent à toute la sélection ; sur Mac, elles sont sous la liste.
+### Requirement: Reading pane for a multiple selection
+The system SHALL, when several articles are selected, display in the reading pane the number of selected articles ("N articles selected") instead of an article. On iPad, the reading pane also carries the actions that apply to the whole selection; on Mac, they are under the list.
 
-#### Scenario: Plusieurs articles sélectionnés
-- **WHEN** l'utilisateur sélectionne trois articles
-- **THEN** le volet de lecture affiche « 3 articles sélectionnés », et les actions sur la sélection sont proposées sous la liste (Mac) ou dans le volet (iPad)
+#### Scenario: Several articles selected
+- **WHEN** the user selects three articles
+- **THEN** the reading pane displays "3 articles selected", and the actions on the selection are offered under the list (Mac) or in the pane (iPad)
 
-#### Scenario: Retour à un seul article
-- **GIVEN** trois articles sont sélectionnés au ⌘-clic, hors du mode sélection
-- **WHEN** l'utilisateur clique sur un seul article sans touche de modification
-- **THEN** cet article est affiché comme d'habitude
+#### Scenario: Back to a single article
+- **GIVEN** three articles are selected with ⌘-click, outside selection mode
+- **WHEN** the user clicks a single article without a modifier key
+- **THEN** that article is displayed as usual

@@ -2,67 +2,67 @@
 
 ## Purpose
 
-La file « Lire plus tard » met de côté des articles à lire bientôt, sans les garder dans un cairn : ils en sortent d'eux-mêmes une fois lus.
+The "Read later" queue sets aside articles to read soon, without keeping them in a cairn: they leave it by themselves once read.
 
 ## ADDED Requirements
 
-### Requirement: Mettre un article dans la file
-Le système SHALL permettre d'ajouter un article à la file « Lire plus tard » et de l'en retirer, indépendamment de « garder » : l'article n'est rangé dans aucun cairn et ne reçoit ni note ni tag. Un article déjà lu ajouté à la file MUST redevenir non lu.
+### Requirement: Put an article in the queue
+The system SHALL allow adding an article to the "Read later" queue and removing it from it, independently of "keep": the article is filed in no cairn and receives no note or tag. An already read article added to the queue MUST become unread again.
 
-#### Scenario: Ajouter un article non lu
-- **WHEN** l'utilisateur choisit « Lire plus tard » sur un article non lu
-- **THEN** l'article apparaît dans la vue « Lire plus tard » et n'apparaît dans aucun cairn
+#### Scenario: Add an unread article
+- **WHEN** the user chooses "Read later" on an unread article
+- **THEN** the article appears in the "Read later" view and appears in no cairn
 
-#### Scenario: Ajouter un article déjà lu
-- **WHEN** l'utilisateur choisit « Lire plus tard » sur un article lu
-- **THEN** l'article redevient non lu et apparaît dans la vue « Lire plus tard »
+#### Scenario: Add an already read article
+- **WHEN** the user chooses "Read later" on a read article
+- **THEN** the article becomes unread again and appears in the "Read later" view
 
-#### Scenario: Retirer de la file
-- **WHEN** l'utilisateur choisit « Retirer de Lire plus tard » sur un article de la file
-- **THEN** l'article disparaît de la vue « Lire plus tard » et son état lu ne change pas
+#### Scenario: Remove from the queue
+- **WHEN** the user chooses "Remove from Read later" on an article in the queue
+- **THEN** the article disappears from the "Read later" view and its read state does not change
 
-#### Scenario: Article gardé
-- **GIVEN** un article est gardé dans le cairn « Pro »
-- **WHEN** l'utilisateur l'ajoute à la file
-- **THEN** il est à la fois dans « Pro » et dans « Lire plus tard », avec sa note et ses tags
+#### Scenario: Kept article
+- **GIVEN** an article is kept in the cairn "Work"
+- **WHEN** the user adds it to the queue
+- **THEN** it is both in "Work" and in "Read later", with its note and tags
 
-### Requirement: Sortie de la file à la lecture
-Un article de la file SHALL en sortir dès qu'il est lu, et y revenir s'il est remis en non lu, quelle que soit la façon dont il le devient (sélection, « Marquer comme lu », « Tout marquer comme lu »). L'article affiché MUST rester dans la liste de la vue « Lire plus tard » tant qu'il est sélectionné.
+### Requirement: Leaving the queue when read
+An article in the queue SHALL leave it as soon as it is read, and return to it if it is put back to unread, however it becomes so (selection, "Mark as read", "Mark all as read"). The displayed article MUST stay in the list of the "Read later" view while it is selected.
 
-#### Scenario: Lire un article de la file
-- **WHEN** l'utilisateur sélectionne un article dans la vue « Lire plus tard »
-- **THEN** l'article est affiché, reste dans la liste, et n'y est plus quand l'utilisateur sélectionne un autre article ou quitte la vue
+#### Scenario: Read an article of the queue
+- **WHEN** the user selects an article in the "Read later" view
+- **THEN** the article is displayed, stays in the list, and is no longer there when the user selects another article or leaves the view
 
-#### Scenario: Marquer comme lu ailleurs
-- **WHEN** l'utilisateur lit, depuis son abonnement, un article qui est dans la file
-- **THEN** l'article n'est plus dans la vue « Lire plus tard »
+#### Scenario: Mark as read elsewhere
+- **WHEN** the user reads, from its subscription, an article that is in the queue
+- **THEN** the article is no longer in the "Read later" view
 
-#### Scenario: Remettre en non lu
-- **GIVEN** un article est sorti de la file en étant lu
-- **WHEN** l'utilisateur le marque comme non lu
-- **THEN** il revient dans la file, à sa place d'origine
+#### Scenario: Put back to unread
+- **GIVEN** an article left the queue by being read
+- **WHEN** the user marks it as unread
+- **THEN** it returns to the queue, at its original place
 
-### Requirement: Vue Lire plus tard
-Le système SHALL proposer dans la barre latérale une entrée « Lire plus tard », sous « Aujourd'hui », indiquant le nombre d'articles de la file et listant ceux-ci du plus récemment ajouté au plus ancien.
+### Requirement: Read later view
+The system SHALL offer in the sidebar a "Read later" entry, under "Today", showing the number of articles in the queue and listing them from the most recently added to the oldest.
 
-#### Scenario: Consultation de la file
-- **GIVEN** l'utilisateur a ajouté A puis B à la file
-- **WHEN** il ouvre « Lire plus tard »
-- **THEN** B est listé avant A, et l'entrée indique 2
+#### Scenario: Browsing the queue
+- **GIVEN** the user added A then B to the queue
+- **WHEN** they open "Read later"
+- **THEN** B is listed before A, and the entry shows 2
 
-#### Scenario: File vide
-- **WHEN** la file est vide
-- **THEN** l'entrée « Lire plus tard » reste affichée, sans nombre
+#### Scenario: Empty queue
+- **WHEN** the queue is empty
+- **THEN** the "Read later" entry stays displayed, without a number
 
-### Requirement: Lire plus tard sur plusieurs articles
-L'action SHALL porter sur toute la sélection : « Lire plus tard » ajoute à la file les articles qui n'y sont pas ; quand tous les articles sélectionnés sont dans la file, l'action devient « Retirer de Lire plus tard » et les en retire tous.
+### Requirement: Read later on several articles
+The action SHALL apply to the whole selection: "Read later" adds to the queue the articles that are not in it; when all selected articles are in the queue, the action becomes "Remove from Read later" and removes them all from it.
 
-#### Scenario: Sélection mixte
-- **GIVEN** trois articles sont sélectionnés, dont un déjà dans la file
-- **WHEN** l'utilisateur choisit « Lire plus tard »
-- **THEN** les trois sont dans la file
+#### Scenario: Mixed selection
+- **GIVEN** three articles are selected, one of which is already in the queue
+- **WHEN** the user chooses "Read later"
+- **THEN** the three are in the queue
 
-#### Scenario: Tous dans la file
-- **GIVEN** deux articles de la file sont sélectionnés
-- **WHEN** l'utilisateur choisit « Retirer de Lire plus tard »
-- **THEN** aucun des deux n'est plus dans la file
+#### Scenario: All in the queue
+- **GIVEN** two articles of the queue are selected
+- **WHEN** the user chooses "Remove from Read later"
+- **THEN** neither is in the queue any more

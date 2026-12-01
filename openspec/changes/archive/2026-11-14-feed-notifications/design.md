@@ -2,21 +2,21 @@
 
 ## Context
 
-`AppState.refresh` appelle `Library.refreshAll`, qui ingère chaque flux. Les notifications existantes (résumé du jour) passent par `DigestNotifications` : autorisation commune, identifiant du résumé dans `userInfo`, clic transmis à `AppState.digestToOpen`. Voir proposal.md.
+`AppState.refresh` calls `Library.refreshAll`, which ingests each feed. The existing notifications (today's digest) go through `DigestNotifications`: shared authorization, the digest identifier in `userInfo`, click passed to `AppState.digestToOpen`. See proposal.md.
 
 ## Goals / Non-Goals
 
-**Goals:** une notification par abonnement choisi qui a du nouveau, qui mène à cet abonnement.
+**Goals:** one notification per chosen subscription that has something new, leading to that subscription.
 
-**Non-Goals:** filtre par mot-clé ; regroupement en une seule notification ; notifications par dossier ; heures de silence (le mode Concentration de macOS s'en charge).
+**Non-Goals:** keyword filter; grouping into a single notification; notifications per folder; quiet hours (macOS's Focus mode takes care of it).
 
 ## Decisions
 
-- **`refreshAll` renvoie, par abonnement, le nombre d'articles ajoutés** (`[Feed: Int]`, sans les zéros). `ingest` le calcule déjà ; l'app décide quoi notifier. `@discardableResult` garde les appels existants.
-- **Corps : le titre du plus récent article ajouté quand il y en a un, sinon « N nouveaux articles » suivi de ce titre.** Le plus récent est pris parmi les articles de l'abonnement par date de publication.
-- **Clic : l'identifiant de l'abonnement dans `userInfo` (clé `feed`)**, transmis à `AppState.feedToOpen` ; `ContentView` sélectionne l'abonnement, comme pour un résumé.
-- **Autorisation demandée en activant l'option**, au cas où l'utilisateur aurait coupé le badge (seul autre déclencheur de la demande).
+- **`refreshAll` returns, per subscription, the number of articles added** (`[Feed: Int]`, without the zeros). `ingest` already computes it; the app decides what to notify. `@discardableResult` keeps the existing calls working.
+- **Body: the title of the most recent article added when there is one, otherwise "N new articles" followed by that title.** The most recent is taken among the subscription's articles by publication date.
+- **Click: the subscription's identifier in `userInfo` (key `feed`)**, passed to `AppState.feedToOpen`; `ContentView` selects the subscription, as for a digest.
+- **Authorization requested when enabling the option**, in case the user had turned off the badge (the only other trigger of the request).
 
 ## Risks / Trade-offs
 
-- [Notifications refusées dans Réglages Système] → rien n'est posté ; l'option reste cochée sans effet, comme pour le résumé.
+- [Notifications denied in System Settings] → nothing is posted; the option stays checked with no effect, as for the digest.

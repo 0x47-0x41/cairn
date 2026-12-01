@@ -20,10 +20,10 @@ public final class Feed {
     @Relationship(deleteRule: .nullify, inverse: \Article.feed)
     public var articles: [Article]? = []
     public var folder: Folder?
-    /// When "Toujours charger les articles complets" was turned on; nil when off. Articles published since then get
+    /// When "Always load full articles" was turned on; nil when off. Articles published since then get
     /// their full text loaded after each refresh.
     public var loadsFullContentSince: Date?
-    /// "Notifier les nouveaux articles": a notification after each refresh that adds articles.
+    /// "Notify of new articles": a notification after each refresh that adds articles.
     public var notifiesNewArticles: Bool = false
 
     public init(url: String, title: String) {

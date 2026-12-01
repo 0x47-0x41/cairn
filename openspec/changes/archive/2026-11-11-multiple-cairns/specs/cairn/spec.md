@@ -1,70 +1,70 @@
 ## ADDED Requirements
 
-### Requirement: Plusieurs cairns
-Le système SHALL permettre de créer des cairns nommés, de les renommer et de les supprimer. Deux cairns MUST NOT porter le même nom (casse et accents ignorés). Il MUST toujours exister au moins un cairn ; à défaut, un cairn « Cairn » est créé et reçoit les articles gardés. La suppression d'un cairn MUST retirer ses articles du cairn, avec leur note et leurs tags, après une confirmation indiquant leur nombre.
+### Requirement: Multiple cairns
+The system SHALL allow creating named cairns, renaming them and deleting them. Two cairns MUST NOT have the same name (case and accents ignored). There MUST always be at least one cairn; otherwise, a "Cairn" cairn is created and receives the kept articles. Deleting a cairn MUST remove its articles from the cairn, with their note and tags, after a confirmation stating their number.
 
-#### Scenario: Créer un cairn
-- **WHEN** l'utilisateur crée un cairn nommé « Pro »
-- **THEN** « Pro » apparaît dans la section Cairns, vide
+#### Scenario: Create a cairn
+- **WHEN** the user creates a cairn named "Pro"
+- **THEN** "Pro" appears in the Cairns section, empty
 
-#### Scenario: Nom déjà pris
-- **WHEN** l'utilisateur crée ou renomme un cairn avec le nom « pro » alors qu'un cairn « Pro » existe
-- **THEN** aucun cairn n'est créé ni renommé et l'utilisateur en est informé
+#### Scenario: Name already taken
+- **WHEN** the user creates or renames a cairn with the name "pro" while a "Pro" cairn exists
+- **THEN** no cairn is created or renamed and the user is informed
 
-#### Scenario: Premier lancement après la mise à jour
-- **WHEN** l'utilisateur lance l'application avec des articles déjà gardés et aucun cairn
-- **THEN** un cairn « Cairn » contient tous ces articles, avec leurs notes et leurs tags
+#### Scenario: First launch after the update
+- **WHEN** the user launches the application with already kept articles and no cairn
+- **THEN** a "Cairn" cairn contains all those articles, with their notes and tags
 
-#### Scenario: Supprimer un cairn
-- **WHEN** l'utilisateur supprime le cairn « Pro » qui contient 3 articles et confirme
-- **THEN** « Pro » disparaît et ses 3 articles ne sont plus gardés, sans note ni tag
+#### Scenario: Delete a cairn
+- **WHEN** the user deletes the "Pro" cairn that contains 3 articles and confirms
+- **THEN** "Pro" disappears and its 3 articles are no longer kept, with no note or tags
 
-#### Scenario: Dernier cairn
-- **WHEN** il ne reste qu'un cairn
-- **THEN** l'action de suppression de ce cairn est indisponible
+#### Scenario: Last cairn
+- **WHEN** only one cairn remains
+- **THEN** the delete action for that cairn is unavailable
 
-### Requirement: Déplacer un article entre cairns
-Le système SHALL permettre de déplacer un article gardé vers un autre cairn. Le déplacement MUST conserver sa note et ses tags.
+### Requirement: Move an article between cairns
+The system SHALL allow moving a kept article to another cairn. The move MUST preserve its note and tags.
 
-#### Scenario: Déplacement
-- **WHEN** l'utilisateur déplace un article annoté et tagué du cairn « Perso » vers « Pro »
-- **THEN** l'article n'est plus dans « Perso », apparaît dans « Pro » avec sa note et ses tags
+#### Scenario: Move
+- **WHEN** the user moves an annotated and tagged article from the "Perso" cairn to "Pro"
+- **THEN** the article is no longer in "Perso", appears in "Pro" with its note and tags
 
 ## MODIFIED Requirements
 
-### Requirement: Garder un article
-Le système SHALL permettre de garder un article dans un cairn choisi et de ne plus le garder. Un article gardé MUST être dans un seul cairn. Quand il n'existe qu'un cairn, garder un article MUST le ranger dans ce cairn sans demander de choix. Un article gardé MUST rester disponible même si son abonnement est supprimé ou s'il disparaît du flux.
+### Requirement: Keep an article
+The system SHALL allow keeping an article in a chosen cairn and no longer keeping it. A kept article MUST be in a single cairn. When only one cairn exists, keeping an article MUST put it in that cairn without asking for a choice. A kept article MUST remain available even if its subscription is deleted or if it disappears from the feed.
 
-#### Scenario: Garder un article
-- **WHEN** l'utilisateur garde un article dans le cairn « Pro »
-- **THEN** l'article apparaît dans la vue de « Pro » et dans aucun autre cairn
+#### Scenario: Keep an article
+- **WHEN** the user keeps an article in the "Pro" cairn
+- **THEN** the article appears in the "Pro" view and in no other cairn
 
-#### Scenario: Un seul cairn
-- **WHEN** il n'existe qu'un cairn et que l'utilisateur garde un article
-- **THEN** l'article est gardé dans ce cairn, sans menu de choix
+#### Scenario: A single cairn
+- **WHEN** only one cairn exists and the user keeps an article
+- **THEN** the article is kept in that cairn, without a choice menu
 
-#### Scenario: Ne plus garder
-- **WHEN** l'utilisateur retire un article de son cairn
-- **THEN** l'article disparaît de la vue de ce cairn et redevient soumis à la purge
+#### Scenario: No longer keep
+- **WHEN** the user removes an article from its cairn
+- **THEN** the article disappears from that cairn's view and is again subject to the purge
 
-### Requirement: Vue Cairn
-Le système SHALL proposer une vue par cairn listant ses articles gardés, du plus récemment gardé au plus ancien.
+### Requirement: Cairn view
+The system SHALL offer a view per cairn listing its kept articles, from the most recently kept to the oldest.
 
-#### Scenario: Consultation du cairn
-- **WHEN** l'utilisateur ouvre la vue du cairn « Pro »
-- **THEN** seuls les articles gardés dans « Pro » sont listés, du plus récemment gardé au plus ancien
+#### Scenario: Browsing the cairn
+- **WHEN** the user opens the view of the "Pro" cairn
+- **THEN** only the articles kept in "Pro" are listed, from the most recently kept to the oldest
 
 ### Requirement: Tags
-Le système SHALL permettre d'ajouter et retirer des tags sur un article gardé, en réutilisant les tags existants de tous les cairns. Les tags MUST être insensibles à la casse (« Swift » et « swift » sont le même tag). Sous chaque cairn, la barre latérale MUST n'afficher que les tags portés par les articles de ce cairn.
+The system SHALL allow adding and removing tags on a kept article, reusing the existing tags from all cairns. Tags MUST be case-insensitive ("Swift" and "swift" are the same tag). Under each cairn, the sidebar MUST only display the tags carried by the articles of that cairn.
 
-#### Scenario: Ajout d'un tag existant
-- **WHEN** l'utilisateur tape le début d'un tag déjà utilisé, dans ce cairn ou un autre
-- **THEN** le tag existant est proposé
+#### Scenario: Adding an existing tag
+- **WHEN** the user types the beginning of an already used tag, in this cairn or another
+- **THEN** the existing tag is suggested
 
-#### Scenario: Tags d'un cairn
-- **WHEN** le tag « swift » n'est porté que par des articles du cairn « Pro »
-- **THEN** « swift » apparaît sous « Pro » et pas sous les autres cairns
+#### Scenario: Tags of a cairn
+- **WHEN** the tag "swift" is only carried by articles of the "Pro" cairn
+- **THEN** "swift" appears under "Pro" and not under the other cairns
 
-#### Scenario: Filtrer par tag
-- **WHEN** l'utilisateur sélectionne le tag « swift » sous le cairn « Pro »
-- **THEN** seuls les articles de « Pro » portant ce tag sont affichés
+#### Scenario: Filter by tag
+- **WHEN** the user selects the tag "swift" under the "Pro" cairn
+- **THEN** only the articles of "Pro" carrying that tag are displayed

@@ -2,34 +2,34 @@
 
 ## Context
 
-`AppState.launch()` rafraîchit une fois puis lance une boucle qui, chaque minute, vérifie si le résumé quotidien est dû. `AppState.refresh()` ignore un appel pendant un rafraîchissement en cours. Le nombre de non-lus de « Tous les articles » vient d'une `@Query` de `SidebarView`, qui n'existe que fenêtre ouverte ; fenêtre fermée, l'app tourne encore (app-lifecycle) et seul un rafraîchissement peut changer ce nombre. Voir proposal.md pour la motivation.
+`AppState.launch()` refreshes once then starts a loop that checks every minute whether the daily digest is due. `AppState.refresh()` ignores a call while a refresh is in progress. The unread count of "All articles" comes from a `@Query` in `SidebarView`, which only exists with the window open; with the window closed, the app still runs (app-lifecycle) and only a refresh can change that count. See proposal.md for the motivation.
 
 ## Goals / Non-Goals
 
 **Goals:**
-- Badge juste fenêtre ouverte ou fermée, sans tâche de fond supplémentaire.
-- Rafraîchissement automatique qui survit à la veille et aux changements de réglage, comme le résumé quotidien.
+- Correct badge with the window open or closed, with no additional background task.
+- Automatic refresh that survives sleep and setting changes, like the daily digest.
 
 **Non-Goals:**
-- Rafraîchissement en arrière-plan quand l'app est quittée (pas d'agent ni de tâche planifiée système).
-- Fréquence par abonnement, ou respect des indications de fréquence des flux (`ttl`, `Cache-Control`).
-- Notifications de nouveaux articles.
+- Background refresh when the app is quit (no agent or system scheduled task).
+- Per-subscription frequency, or honoring the feeds' frequency hints (`ttl`, `Cache-Control`).
+- New-article notifications.
 
 ## Decisions
 
-- **Une boucle d'une minute, comme le résumé.** Elle compare `Date.now` à `lastRefresh + intervalle` et appelle `refresh()` quand c'est dépassé. Elle relit le réglage à chaque tour : un changement de fréquence s'applique dans la minute, et la sortie de veille aussi. Alternative écartée : un `Task.sleep` de la durée de l'intervalle, qui ne voit ni la veille ni un changement de réglage. Elle est lancée dans `launch()` après le premier rafraîchissement, à côté de la boucle du résumé, mais séparée d'elle : le résumé appelle lui-même `refresh()`, et les deux restent indépendants.
-- **`lastRefresh` en mémoire dans `AppState`**, mis à jour à la fin de `refresh()`, donc aussi par ⌘R, le lancement et le résumé. Pas besoin de le stocker : chaque lancement rafraîchit.
-- **Réglage `refreshInterval` en minutes** (`@AppStorage`, entier), 30 par défaut, 0 pour Jamais. `Picker` « Rafraîchir les abonnements » dans une nouvelle section en tête des Réglages, au-dessus d'Affichage : il concerne les abonnements, pas l'affichage.
-- **Le badge passe par `NSApp.dockTile.badgeLabel`**, l'API native du badge d'app. Une seule fonction `AppState.updateBadge(unread:)` prend le nombre de non-lus de la barre latérale quand elle le fournit, sinon le lit avec `context.fetchCount` (même prédicat que sa `@Query`), et met `badgeLabel` à `nil` à zéro ou si le réglage `showsDockBadge` est désactivé. Constaté à l'implémentation : `fetchCount` ne voit pas un marquage pas encore sauvegardé, d'où le nombre passé par la barre latérale.
-- **Autorisation des pastilles.** Constaté à l'implémentation : macOS n'affiche pas `badgeLabel` sans l'autorisation `.badge` des notifications. `DigestNotifications.requestAuthorization()` demande désormais `.alert`, `.sound` et `.badge` en une fois : macOS ne pose la question qu'une fois, une option ajoutée plus tard ne serait jamais proposée. Elle est appelée au lancement quand le badge est activé (donc au premier lancement, valeur par défaut) et quand l'utilisateur active l'interrupteur. Les alertes restent gouvernées par « Me prévenir quand le résumé est prêt ». Un refus (`badgeSetting == .disabled`) affiche un texte de pied de section dans Affichage, comme pour la notification du résumé.
-- **Quand le badge est mis à jour :** à la fin de chaque `refresh()` (couvre la fenêtre fermée et le lancement) ; dans `SidebarView` sur `onChange` du nombre de non-lus (lecture, marquage, suppression, fenêtre ouverte) ; et quand l'interrupteur change dans les Réglages. Alternative écartée : observer les sauvegardes de `ModelContext`, qui arrivent en différé avec l'autosauvegarde et n'apportent rien de plus.
-- **Interrupteur « Badge sur l'icône »** dans la section Affichage, clé `showsDockBadge`, vrai par défaut.
+- **A one-minute loop, like the digest.** It compares `Date.now` to `lastRefresh + interval` and calls `refresh()` when it is exceeded. It rereads the setting on each turn: a frequency change applies within the minute, and so does waking from sleep. Rejected alternative: a `Task.sleep` of the interval's duration, which sees neither sleep nor a setting change. It is started in `launch()` after the first refresh, next to the digest loop, but separate from it: the digest itself calls `refresh()`, and the two remain independent.
+- **`lastRefresh` in memory in `AppState`**, updated at the end of `refresh()`, so also by ⌘R, launch and the digest. No need to store it: every launch refreshes.
+- **`refreshInterval` setting in minutes** (`@AppStorage`, integer), 30 by default, 0 for Never. "Refresh subscriptions" `Picker` in a new section at the top of Settings, above Display: it concerns subscriptions, not display.
+- **The badge goes through `NSApp.dockTile.badgeLabel`**, the native app badge API. A single `AppState.updateBadge(unread:)` function takes the sidebar's unread count when it provides one, otherwise reads it with `context.fetchCount` (same predicate as its `@Query`), and sets `badgeLabel` to `nil` at zero or if the `showsDockBadge` setting is disabled. Found at implementation: `fetchCount` does not see a mark that has not been saved yet, hence the count passed by the sidebar.
+- **Badge authorization.** Found at implementation: macOS does not show `badgeLabel` without the `.badge` notification authorization. `DigestNotifications.requestAuthorization()` now requests `.alert`, `.sound` and `.badge` at once: macOS only asks the question once, an option added later would never be offered. It is called at launch when the badge is enabled (so at first launch, default value) and when the user turns the switch on. Alerts remain governed by "Notify me when the digest is ready". A denial (`badgeSetting == .disabled`) shows a section footer text in Display, as for the digest notification.
+- **When the badge is updated:** at the end of every `refresh()` (covers the closed window and launch); in `SidebarView` on `onChange` of the unread count (reading, marking, deletion, window open); and when the switch changes in Settings. Rejected alternative: observing `ModelContext` saves, which arrive deferred with autosave and add nothing more.
+- **"Badge on the icon" switch** in the Display section, key `showsDockBadge`, true by default.
 
 ## Risks / Trade-offs
 
-- [Une demande d'autorisation de notifications dès le premier lancement] → choix de l'utilisateur, pour un badge activé par défaut ; la demande couvre aussi la notification du résumé, qui n'en refera pas.
+- [A notification authorization request from the very first launch] → user's choice, for a badge enabled by default; the request also covers the digest notification, which will not ask again.
 
-- [Un rafraîchissement automatique qui échoue affiche l'alerte d'erreur de l'app, toutes les 30 minutes si l'échec persiste] → `refreshAll` isole déjà les erreurs par flux et ne lève que pour une erreur de stockage, rare ; un réseau coupé ne déclenche pas d'alerte.
-- [L'indicateur de rafraîchissement de la barre d'outils tourne aussi pendant un rafraîchissement automatique] → voulu : c'est le même rafraîchissement, et ⌘R est ignoré pendant ce temps.
-- [Un marquage fait fenêtre fermée (aucun ne l'est aujourd'hui) ne mettrait pas le badge à jour avant le rafraîchissement suivant] → aucune action de lecture n'existe sans fenêtre.
-- [Pas de test automatisé de l'interface] → vérifications dans Cairn Dev, voir tasks.md.
+- [A failing automatic refresh shows the app's error alert, every 30 minutes if the failure persists] → `refreshAll` already isolates errors per feed and only throws for a storage error, which is rare; a network outage does not trigger an alert.
+- [The toolbar's refresh indicator also spins during an automatic refresh] → intended: it is the same refresh, and ⌘R is ignored during that time.
+- [A mark made with the window closed (none is possible today) would not update the badge before the next refresh] → no reading action exists without a window.
+- [No automated UI testing] → verifications in Cairn Dev, see tasks.md.

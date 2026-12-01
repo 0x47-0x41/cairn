@@ -2,120 +2,120 @@
 
 ## Purpose
 
-Définit ce qui diffère quand Cairn tourne sur iPhone et iPad : installation, données propres à l'appareil, mise en page, accès aux commandes sans barre des menus, réglages, cycle de vie et résumé quotidien. Les autres exigences valent sur iOS comme sur Mac, sauf les gestes propres au Mac (clic droit, ⌘-clic, Dock, ⌘Q) remplacés par les gestes standard d'iOS.
+Defines what differs when Cairn runs on iPhone and iPad: installation, device-specific data, layout, access to commands without a menu bar, settings, lifecycle and daily digest. The other requirements apply on iOS as on Mac, except the Mac-specific gestures (right-click, ⌘-click, Dock, ⌘Q) replaced by the standard iOS gestures.
 
 ## ADDED Requirements
 
-### Requirement: Application universelle iPhone et iPad
-Le système SHALL fournir une application iOS qui s'installe et tourne sur iPhone et sur iPad, avec les mêmes fonctions que l'app Mac : abonnements et dossiers, lecture, recherche, cairns et tags, résumés d'articles et résumés quotidiens, import et export OPML.
+### Requirement: Universal iPhone and iPad app
+The system SHALL provide an iOS app that installs and runs on iPhone and iPad, with the same features as the Mac app: subscriptions and folders, reading, search, cairns and tags, article summaries and daily digests, OPML import and export.
 
-#### Scenario: Installation sur iPhone
-- **WHEN** l'utilisateur construit et installe l'app depuis Xcode sur son iPhone
-- **THEN** Cairn se lance et permet d'ajouter un abonnement et de lire ses articles
+#### Scenario: Installation on iPhone
+- **WHEN** the user builds and installs the app from Xcode on their iPhone
+- **THEN** Cairn launches and allows adding a subscription and reading its articles
 
-#### Scenario: Installation sur iPad
-- **WHEN** l'utilisateur construit et installe l'app depuis Xcode sur son iPad
-- **THEN** Cairn se lance avec la même bibliothèque vide, prête à recevoir des abonnements
+#### Scenario: Installation on iPad
+- **WHEN** the user builds and installs the app from Xcode on their iPad
+- **THEN** Cairn launches with the same empty library, ready to receive subscriptions
 
-### Requirement: Données propres à l'appareil
-Le système SHALL conserver la bibliothèque (abonnements, articles, cairns, tags, résumés) et les réglages sur l'appareil, sans synchronisation avec un autre appareil. L'import et l'export OPML MUST permettre de transférer ses abonnements entre appareils.
+### Requirement: Device-specific data
+The system SHALL keep the library (subscriptions, articles, cairns, tags, summaries) and settings on the device, without synchronization with another device. OPML import and export MUST allow transferring subscriptions between devices.
 
-#### Scenario: Pas de synchronisation
-- **GIVEN** l'utilisateur garde un article dans un cairn sur son Mac
-- **WHEN** il ouvre Cairn sur son iPhone
-- **THEN** l'article n'apparaît pas dans le cairn de l'iPhone
+#### Scenario: No synchronization
+- **GIVEN** the user keeps an article in a cairn on their Mac
+- **WHEN** they open Cairn on their iPhone
+- **THEN** the article does not appear in the iPhone's cairn
 
-#### Scenario: Transfert des abonnements par OPML
-- **GIVEN** l'utilisateur a exporté ses abonnements en OPML depuis son Mac vers un emplacement accessible à l'iPhone (iCloud Drive, AirDrop, Fichiers)
-- **WHEN** il importe ce fichier dans Cairn sur l'iPhone
-- **THEN** les abonnements sont créés sur l'iPhone, rangés dans leurs dossiers
+#### Scenario: Transferring subscriptions through OPML
+- **GIVEN** the user has exported their subscriptions as OPML from their Mac to a location accessible to the iPhone (iCloud Drive, AirDrop, Files)
+- **WHEN** they import that file into Cairn on the iPhone
+- **THEN** the subscriptions are created on the iPhone, organized in their folders
 
-### Requirement: Mise en page selon l'appareil
-Le système SHALL afficher sur iPad la barre latérale, la liste et le volet de lecture côte à côte, et sur iPhone (ou dans une fenêtre étroite sur iPad) une navigation empilée : barre latérale, puis liste, puis article, avec un retour à l'écran précédent.
+### Requirement: Layout depending on the device
+The system SHALL display on iPad the sidebar, the list and the reading pane side by side, and on iPhone (or in a narrow window on iPad) a stacked navigation: sidebar, then list, then article, with a way back to the previous screen.
 
-#### Scenario: iPad en paysage
-- **WHEN** l'utilisateur ouvre Cairn sur un iPad en paysage
-- **THEN** la liste d'articles et l'article sélectionné sont visibles en même temps
+#### Scenario: iPad in landscape
+- **WHEN** the user opens Cairn on an iPad in landscape
+- **THEN** the article list and the selected article are visible at the same time
 
 #### Scenario: iPhone
-- **GIVEN** l'utilisateur affiche « Tous les articles » sur iPhone
-- **WHEN** il touche un article
-- **THEN** l'article s'affiche en plein écran, marqué comme lu, avec un bouton pour revenir à la liste
+- **GIVEN** the user displays "All articles" on iPhone
+- **WHEN** they tap an article
+- **THEN** the article is displayed full screen, marked as read, with a button to go back to the list
 
-### Requirement: Retour à la liste après « non lu » sur iPhone
-Le système SHALL, en largeur compacte (iPhone, ou iPad dans une fenêtre étroite), revenir à la liste d'où vient l'article quand l'utilisateur marque comme non lu l'article affiché. En largeur normale, l'article MUST rester affiché.
+### Requirement: Return to the list after "unread" on iPhone
+The system SHALL, in compact width (iPhone, or iPad in a narrow window), return to the list the article came from when the user marks the displayed article as unread. In regular width, the article MUST stay displayed.
 
-#### Scenario: Non lu sur iPhone
-- **GIVEN** l'utilisateur lit un article d'un abonnement sur iPhone
-- **WHEN** il touche « Marquer comme non lu »
-- **THEN** la liste de cet abonnement s'affiche et l'article y apparaît comme non lu
+#### Scenario: Unread on iPhone
+- **GIVEN** the user is reading an article of a subscription on iPhone
+- **WHEN** they tap "Mark as unread"
+- **THEN** the list of that subscription is displayed and the article appears there as unread
 
-#### Scenario: Non lu sur iPad
-- **GIVEN** l'utilisateur lit un article sur iPad en paysage
-- **WHEN** il touche « Marquer comme non lu »
-- **THEN** l'article reste affiché et apparaît comme non lu dans la liste à côté
+#### Scenario: Unread on iPad
+- **GIVEN** the user is reading an article on iPad in landscape
+- **WHEN** they tap "Mark as unread"
+- **THEN** the article stays displayed and appears as unread in the list next to it
 
-### Requirement: Commandes accessibles sans barre des menus
-Le système SHALL rendre accessibles depuis l'interface, sans clavier, les commandes que le Mac place dans la barre des menus : ajouter un abonnement, importer et exporter OPML, rafraîchir, générer le résumé maintenant, ouvrir les Réglages.
+### Requirement: Commands accessible without a menu bar
+The system SHALL make accessible from the interface, without a keyboard, the commands that the Mac places in the menu bar: add a subscription, import and export OPML, refresh, generate the digest now, open Settings.
 
-#### Scenario: Import OPML sur iPhone
-- **WHEN** l'utilisateur choisit « Importer OPML… » depuis la barre latérale
-- **THEN** le sélecteur de fichiers du système s'ouvre et le fichier choisi est importé
+#### Scenario: OPML import on iPhone
+- **WHEN** the user chooses "Import OPML…" from the sidebar
+- **THEN** the system file picker opens and the chosen file is imported
 
-#### Scenario: Rafraîchir en tirant la liste
-- **WHEN** l'utilisateur tire la liste d'articles vers le bas
-- **THEN** tous les abonnements sont rafraîchis, comme avec la commande Rafraîchir
+#### Scenario: Refresh by pulling the list
+- **WHEN** the user pulls the article list down
+- **THEN** all subscriptions are refreshed, as with the Refresh command
 
-### Requirement: Raccourcis clavier sur iPad
-Le système SHALL accepter sur iPad avec clavier les mêmes raccourcis que sur Mac pour ajouter un abonnement (⌘N), rafraîchir (⌘R), rechercher (⌘F) et régler la taille du texte (⌘+, ⌘−, ⌘0).
+### Requirement: Keyboard shortcuts on iPad
+The system SHALL accept on iPad with a keyboard the same shortcuts as on Mac to add a subscription (⌘N), refresh (⌘R), search (⌘F) and adjust the text size (⌘+, ⌘−, ⌘0).
 
-#### Scenario: Rafraîchir au clavier
-- **GIVEN** un clavier est connecté à l'iPad
-- **WHEN** l'utilisateur appuie sur ⌘R
-- **THEN** tous les abonnements sont rafraîchis
+#### Scenario: Refresh with the keyboard
+- **GIVEN** a keyboard is connected to the iPad
+- **WHEN** the user presses ⌘R
+- **THEN** all subscriptions are refreshed
 
-### Requirement: Réglages sur iOS
-Le système SHALL présenter les Réglages dans une feuille qui regroupe les réglages du résumé (heure, moteur, adresse et modèle Ollama, conservation) et les préférences d'affichage que le Mac met dans le menu Présentation : taille du texte du panneau de lecture et icônes dans la liste d'articles.
+### Requirement: Settings on iOS
+The system SHALL present Settings in a sheet that groups the digest settings (time, engine, Ollama address and model, retention) and the display preferences that the Mac puts in the View menu: reading pane text size and icons in the article list.
 
-#### Scenario: Changer la taille du texte sur iPhone
-- **WHEN** l'utilisateur agrandit le texte dans les Réglages puis ouvre un article
-- **THEN** l'article s'affiche avec la taille choisie, conservée au lancement suivant
+#### Scenario: Changing the text size on iPhone
+- **WHEN** the user enlarges the text in Settings then opens an article
+- **THEN** the article is displayed with the chosen size, kept at the next launch
 
-### Requirement: Cycle de vie sur iOS
-Le système SHALL enregistrer les modifications en cours quand l'app passe en arrière-plan, pour qu'aucune modification ne soit perdue si le système la termine ensuite. Le travail de démarrage MUST n'être fait qu'une fois par lancement, pas à chaque retour au premier plan.
+### Requirement: Lifecycle on iOS
+The system SHALL save pending changes when the app goes to the background, so that no change is lost if the system terminates it afterwards. Startup work MUST be done only once per launch, not at every return to the foreground.
 
-#### Scenario: App fermée par le système
-- **GIVEN** l'utilisateur vient de garder un article dans un cairn
-- **WHEN** il quitte l'app et iOS la termine en arrière-plan
-- **THEN** l'article est toujours gardé au lancement suivant
+#### Scenario: App closed by the system
+- **GIVEN** the user has just kept an article in a cairn
+- **WHEN** they leave the app and iOS terminates it in the background
+- **THEN** the article is still kept at the next launch
 
-#### Scenario: Retour au premier plan
-- **GIVEN** l'app a démarré puis est passée en arrière-plan
-- **WHEN** l'utilisateur revient dans l'app
-- **THEN** aucune purge n'est relancée
+#### Scenario: Return to the foreground
+- **GIVEN** the app has started then gone to the background
+- **WHEN** the user returns to the app
+- **THEN** no purge is relaunched
 
-### Requirement: Résumé quotidien au premier plan
-Le système SHALL produire le résumé quotidien sur iOS uniquement quand l'app est au premier plan : au lancement ou au retour dans l'app si l'heure réglée est passée et qu'aucun résumé n'a été tenté ce jour-là, ou à l'heure réglée si l'app est ouverte à ce moment.
+### Requirement: Daily digest in the foreground
+The system SHALL produce the daily digest on iOS only when the app is in the foreground: at launch or on return to the app if the set time has passed and no digest has been attempted that day, or at the set time if the app is open at that moment.
 
-#### Scenario: Heure passée pendant que l'app était en arrière-plan
-- **GIVEN** l'heure du résumé est 8 h et l'app est en arrière-plan depuis la veille
-- **WHEN** l'utilisateur revient dans l'app à 9 h
-- **THEN** le résumé du jour est produit
+#### Scenario: Time passed while the app was in the background
+- **GIVEN** the digest time is 8:00 and the app has been in the background since the day before
+- **WHEN** the user returns to the app at 9:00
+- **THEN** the day's digest is produced
 
-#### Scenario: Pas de résumé en arrière-plan
-- **GIVEN** l'app est en arrière-plan
-- **WHEN** l'heure du résumé arrive
-- **THEN** aucun résumé n'est produit avant que l'utilisateur revienne dans l'app
+#### Scenario: No digest in the background
+- **GIVEN** the app is in the background
+- **WHEN** the digest time arrives
+- **THEN** no digest is produced until the user returns to the app
 
-### Requirement: Moteur Ollama sur le réseau local
-Le système SHALL permettre d'utiliser un serveur Ollama du réseau local en HTTP (par exemple `http://192.168.1.10:11434`). À la première connexion, iOS MUST demander l'autorisation d'accéder au réseau local ; si elle est refusée, le système affiche le message « serveur Ollama injoignable » existant.
+### Requirement: Ollama engine on the local network
+The system SHALL allow using an Ollama server on the local network over HTTP (for example `http://192.168.1.10:11434`). On the first connection, iOS MUST ask for permission to access the local network; if it is denied, the system displays the existing "Ollama server unreachable" message.
 
-#### Scenario: Serveur Ollama sur le Mac
-- **GIVEN** Ollama tourne sur un Mac du même réseau et écoute sur toutes les interfaces
-- **WHEN** l'utilisateur règle l'adresse de ce Mac dans les Réglages de l'iPhone et accepte l'accès au réseau local
-- **THEN** la liste des modèles installés s'affiche et le résumé d'article fonctionne
+#### Scenario: Ollama server on the Mac
+- **GIVEN** Ollama runs on a Mac on the same network and listens on all interfaces
+- **WHEN** the user sets that Mac's address in the iPhone's Settings and accepts local network access
+- **THEN** the list of installed models is displayed and article summarization works
 
-#### Scenario: Apple Intelligence indisponible sur l'appareil
-- **GIVEN** le moteur choisi est celui d'Apple et l'iPhone ne prend pas en charge Apple Intelligence
-- **WHEN** l'utilisateur demande un résumé
-- **THEN** un message explique que cet appareil ne prend pas en charge Apple Intelligence et propose Ollama
+#### Scenario: Apple Intelligence unavailable on the device
+- **GIVEN** the chosen engine is Apple's and the iPhone does not support Apple Intelligence
+- **WHEN** the user requests a summary
+- **THEN** a message explains that this device does not support Apple Intelligence and suggests Ollama

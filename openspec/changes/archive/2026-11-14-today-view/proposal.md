@@ -2,24 +2,24 @@
 
 ## Why
 
-Pour voir ce qui vient de sortir, il faut parcourir « Tous les articles » et repérer les dates. Une vue « Aujourd'hui » donne d'un coup les articles du jour, tous abonnements confondus.
+To see what just came out, you have to scan "All articles" and spot the dates. A "Today" view gives the day's articles at once, across all subscriptions.
 
 ## What Changes
 
-- Entrée « Aujourd'hui » dans la barre latérale, sous « Tous les articles » : les articles publiés depuis minuit (heure locale), avec le nombre de non lus du jour.
-- Elle se comporte comme « Tous les articles » : recherche, filtre « Non lus », ordre, prochain non lu, sélection mémorisée.
-- Pas de vue « Non lus » globale : « Tous les articles » avec le filtre « Non lus seulement » le fait déjà.
+- "Today" entry in the sidebar, under "All articles": the articles published since midnight (local time), with the day's unread count.
+- It behaves like "All articles": search, "Unread" filter, order, next unread, remembered selection.
+- No global "Unread" view: "All articles" with the "Unread only" filter already does it.
 
 ## Capabilities
 
 ### New Capabilities
 
-Aucune.
+None.
 
 ### Modified Capabilities
 
-- `article-reading` : vue « Aujourd'hui ».
+- `article-reading`: "Today" view.
 
 ## Impact
 
-- `App/ContentView.swift` (`SidebarItem.today`, titre, liste), `App/SidebarView.swift` (entrée et compteur).
+- `App/ContentView.swift` (`SidebarItem.today`, title, list), `App/SidebarView.swift` (entry and counter).

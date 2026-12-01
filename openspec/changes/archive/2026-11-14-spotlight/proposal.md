@@ -2,25 +2,25 @@
 
 ## Why
 
-Un article gardé ne se retrouve qu'en ouvrant Cairn et en cherchant dans son cairn. Spotlight est l'endroit où l'on cherche sur Mac : y trouver ses articles gardés, par titre, note ou tag, rend le cairn utile au-delà de l'app.
+A kept article can only be found by opening Cairn and searching in its cairn. Spotlight is where you search on a Mac: finding your kept articles there, by title, note or tag, makes the cairn useful beyond the app.
 
 ## What Changes
 
-- Les articles gardés sont indexés dans Spotlight : titre, source, note, tags et nom du cairn, avec l'icône de la source.
-- L'index suit les changements (garder, retirer, note, tags, cairn, restauration, purge), peu après l'enregistrement.
-- Choisir un résultat ouvre Cairn sur l'article, dans son cairn.
-- Les articles non gardés ne sont pas indexés. Pas de réglage : l'index est local au Mac.
+- Kept articles are indexed in Spotlight: title, source, note, tags and cairn name, with the source's icon.
+- The index follows changes (keep, removal, note, tags, cairn, restore, purge), shortly after the save.
+- Choosing a result opens Cairn on the article, in its cairn.
+- Unkept articles are not indexed. No setting: the index is local to the Mac.
 
 ## Capabilities
 
 ### New Capabilities
 
-Aucune.
+None.
 
 ### Modified Capabilities
 
-- `cairn` : articles gardés dans Spotlight.
+- `cairn`: kept articles in Spotlight.
 
 ## Impact
 
-- Nouveau `App/Spotlight.swift` (Core Spotlight), `App/AppState.swift` (mise à jour après enregistrement), `App/ContentView.swift` (ouverture d'un résultat).
+- New `App/Spotlight.swift` (Core Spotlight), `App/AppState.swift` (update after save), `App/ContentView.swift` (opening a result).

@@ -2,28 +2,28 @@
 
 ## Context
 
-Le menu contextuel d'un article est construit par `ArticleMenuItems`. Les commandes de la barre des menus (`CairnCommands`) n'ont pas accès à la sélection de la liste ni aux confirmations (retirer du cairn, ouvrir plus de 10 articles, supprimer) que présente la liste. Voir proposal.md pour la motivation.
+An article's context menu is built by `ArticleMenuItems`. The menu bar commands (`CairnCommands`) have no access to the list's selection nor to the confirmations (remove from the cairn, open more than 10 articles, delete) that the list presents. See proposal.md for the motivation.
 
 ## Goals / Non-Goals
 
 **Goals:**
-- Un seul composant pour le menu contextuel d'un article et le menu « Article », pour qu'ils ne divergent pas.
+- A single component for an article's context menu and the "Article" menu, so that they do not diverge.
 
 **Non-Goals:**
-- Raccourcis pour Partager, Copier le lien ou Supprimer.
-- Menu contextuel pour les tags, qui demande de pouvoir renommer ou retirer un tag partout : à proposer à part.
+- Shortcuts for Share, Copy link or Delete.
+- Context menu for tags, which requires being able to rename or remove a tag everywhere: to be proposed separately.
 
 ## Decisions
 
-- **`ArticleMenuItems` sert aux deux menus.** Ses raccourcis apparaissent donc aussi dans le menu contextuel, comme dans Mail. Avec une liste vide, toutes ses actions sont grisées et Partager et Supprimer disparaissent.
-- **La liste publie sa sélection par `focusedSceneValue(\.articleSelection)`** : les articles sélectionnés (l'article affiché seul, ou la sélection) et les liaisons de ses confirmations. Le menu « Article » (`ArticleCommands`) lit cette valeur ; la liste garde les confirmations. Sans liste d'articles (Résumés), la valeur est absente et le menu est grisé. Alternative écartée : passer la sélection par `AppState`, qui aurait dupliqué l'état de la vue.
-- **Le menu reçoit le `ModelContext` explicitement** (`.modelContext`) : `KeepButton` interroge les cairns, et les commandes sont hors du conteneur de la fenêtre.
-- **Raccourcis ⇧⌘L et ⇧⌘U**, ceux de Signaler et Marquer comme non lu dans Mail ; **⌘↩** pour ouvrir dans le navigateur.
-- **« Copier le lien » écrit du texte brut** (`NSPasteboard`, un lien par ligne), qui se colle partout.
-- **« Marquer tout comme lu » dans la barre latérale** parcourt les articles des abonnements visés ; grisé via `unreadCount`, déjà calculé pour les badges.
-- **Partager sans icône dans les menus** (`labelStyle(.titleOnly)`), comme les autres actions.
+- **`ArticleMenuItems` serves both menus.** Its shortcuts therefore also appear in the context menu, as in Mail. With an empty list, all its actions are grayed out and Share and Delete disappear.
+- **The list publishes its selection through `focusedSceneValue(\.articleSelection)`**: the selected articles (the displayed article alone, or the selection) and the bindings of its confirmations. The "Article" menu (`ArticleCommands`) reads this value; the list keeps the confirmations. Without an article list (Digests), the value is absent and the menu is grayed out. Rejected alternative: passing the selection through `AppState`, which would have duplicated the view's state.
+- **The menu receives the `ModelContext` explicitly** (`.modelContext`): `KeepButton` queries the cairns, and the commands are outside the window's container.
+- **Shortcuts ⇧⌘L and ⇧⌘U**, those of Flag and Mark as Unread in Mail; **⌘↩** to open in the browser.
+- **"Copy link" writes plain text** (`NSPasteboard`, one link per line), which pastes anywhere.
+- **"Mark all as read" in the sidebar** walks the articles of the targeted subscriptions; grayed out via `unreadCount`, already computed for the badges.
+- **Share without an icon in the menus** (`labelStyle(.titleOnly)`), like the other actions.
 
 ## Risks / Trade-offs
 
-- [⌘↩ pourrait entrer en conflit avec un futur raccourci] → aucun autre usage dans l'app aujourd'hui.
-- [Pas de test automatisé de l'interface] → vérification manuelle dans l'app, voir tasks.md.
+- [⌘↩ could conflict with a future shortcut] → no other use in the app today.
+- [No automated UI test] → manual verification in the app, see tasks.md.

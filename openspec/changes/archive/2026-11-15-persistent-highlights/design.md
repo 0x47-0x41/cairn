@@ -2,31 +2,31 @@
 
 ## Context
 
-`HTMLView` charge l'article dans un `WebPage` (JS du flux désactivé) et exécute déjà le script de l'app `highlightScript` dans `.defaultClient` pour la recherche : il enveloppe les occurrences dans `<mark data-cairn>`, mais seulement à l'intérieur d'un nœud texte. « Surligner » (`QuoteAction`, `QuoteButtons`) ajoute la sélection à `Article.note` via `Library.appendQuote`. La barre d'outils du lecteur (`ReaderToolbar`) garde la même disposition dans tous les états (un article, plusieurs, aucun), avec `DisabledReadingButtons` pour les états sans article unique.
+`HTMLView` loads the article into a `WebPage` (feed JS disabled) and already runs the app script `highlightScript` in `.defaultClient` for search: it wraps occurrences in `<mark data-cairn>`, but only inside a single text node. "Highlight" (`QuoteAction`, `QuoteButtons`) appends the selection to `Article.note` via `Library.appendQuote`. The reader toolbar (`ReaderToolbar`) keeps the same layout in all states (one article, several, none), with `DisabledReadingButtons` for the states without a single article.
 
 ## Goals / Non-Goals
 
 **Goals:**
-- Surbrillance déduite de la note, recalculée à chaque changement de note.
+- Highlighting derived from the note, recomputed at every note change.
 
 **Non-Goals:**
-- Stocker des ancres (position, contexte avant/après) : écarté, ce serait une seconde source de vérité et une migration.
-- Distinguer deux occurrences identiques d'un passage : on prend la première.
-- Bouton flottant près de la sélection, menu contextuel du texte (voir l'archive `highlight-to-note`).
+- Storing anchors (position, before/after context): rejected, it would be a second source of truth and a migration.
+- Telling two identical occurrences of a passage apart: we take the first.
+- Floating button near the selection, text context menu (see the `highlight-to-note` archive).
 
 ## Decisions
 
-- **Extraction dans CairnCore** : `Library.quotes(in note: String) -> [String]` — chaque bloc de lignes consécutives commençant par `>` (espace facultatif après) donne un passage, lignes jointes par une espace. Pure et testée ; c'est l'inverse de `appendQuote` (un aller-retour `appendQuote` → `quotes` rend le passage, espaces normalisés).
-- **Un second script, monde `.defaultClient`** : `quoteScript` reçoit la liste des passages. Il retire ses anciennes marques (`mark[data-cairn-quote]`), parcourt les nœuds texte, construit un texte replié unique (casse, accents comme la recherche, sans aucun espace : les retours à la ligne de la sélection entre deux blocs n'existent pas dans les nœuds texte) avec, pour chaque caractère replié, son nœud et son offset, puis cherche chaque passage replié. Pour la plage trouvée, il enveloppe le morceau de chaque nœud texte traversé dans son propre `<mark>` : `surroundContents` échoue sur une plage qui coupe des éléments. Pas de défilement, contrairement à la recherche.
-- **Attribut distinct** : `data-cairn-quote` (couleur propre, par ex. bleu pâle, adaptée au mode sombre) pour que le nettoyage de la recherche (`mark[data-cairn]`) ne touche pas aux citations, et inversement. Ordre fixe à chaque passage : retirer les citations, surligner la recherche, remettre les citations. La recherche ne cherche que dans un nœud texte et les marques de citation le coupent : sans cet ordre, « pseudo-standard web » n'était plus trouvé quand « web » commence une citation (vu dans Cairn Dev). Le défilement vers la recherche n'a lieu que quand la recherche change.
-- **Alimentation** : `HTMLView` gagne `var quotes: [String] = []` ; `ArticleDetailView` passe `Library.quotes(in: article.note)`. Les scripts tournent après le chargement et sur `.onChange` de la recherche ou des citations — donc à chaque frappe dans la note quand les citations changent ; le coût est un parcours du DOM, négligeable pour un article.
-- **Bouton de barre d'outils** : `QuoteButtons` prend un libellé avec le symbole `highlighter` et `.help`, pour servir dans le menu Édition et dans `ReaderToolbar` (le menu des cairns devient un `Menu` de barre d'outils). Placé dans le groupe de lecture d'`ArticleDetailView`, après « Résumer » ; `DisabledReadingButtons` reçoit le même bouton grisé pour que la disposition ne bouge pas. Raccourci ⇧⌘H uniquement sur la commande de menu, pour ne pas le déclarer deux fois.
-- **Indication** : superposition d'un `Text` secondaire sur le `TextEditor` de `KeptEditor` quand `article.note.isEmpty`, sans intercepter les clics (`allowsHitTesting(false)`). `TextEditor` n'a pas de `prompt`.
+- **Extraction in CairnCore**: `Library.quotes(in note: String) -> [String]` — each block of consecutive lines starting with `>` (optional space after) yields a passage, lines joined by a space. Pure and tested; it is the inverse of `appendQuote` (a round trip `appendQuote` → `quotes` returns the passage, whitespace normalized).
+- **A second script, `.defaultClient` world**: `quoteScript` receives the list of passages. It removes its old marks (`mark[data-cairn-quote]`), walks the text nodes, builds a single folded text (case, accents like search, without any whitespace: the line breaks of the selection between two blocks do not exist in text nodes) with, for each folded character, its node and offset, then looks for each folded passage. For the range found, it wraps the piece of each text node crossed in its own `<mark>`: `surroundContents` fails on a range that cuts through elements. No scrolling, unlike search.
+- **Distinct attribute**: `data-cairn-quote` (own color, e.g. pale blue, adapted to dark mode) so that the search cleanup (`mark[data-cairn]`) does not touch quotes, and vice versa. Fixed order at each pass: remove quotes, highlight search, put quotes back. Search only looks inside one text node and quote marks cut it: without this order, "pseudo-standard web" was no longer found when "web" begins a quote (seen in Cairn Dev). Scrolling to the search only happens when the search changes.
+- **Feeding**: `HTMLView` gains `var quotes: [String] = []`; `ArticleDetailView` passes `Library.quotes(in: article.note)`. The scripts run after loading and on `.onChange` of the search or the quotes — thus at every keystroke in the note when the quotes change; the cost is one DOM walk, negligible for an article.
+- **Toolbar button**: `QuoteButtons` takes a label with the `highlighter` symbol and `.help`, to serve in the Edit menu and in `ReaderToolbar` (the cairn menu becomes a toolbar `Menu`). Placed in the reading group of `ArticleDetailView`, after "Summarize"; `DisabledReadingButtons` receives the same grayed-out button so the layout does not move. ⇧⌘H shortcut only on the menu command, to avoid declaring it twice.
+- **Hint**: a secondary `Text` overlaid on the `TextEditor` of `KeptEditor` when `article.note.isEmpty`, without intercepting clicks (`allowsHitTesting(false)`). `TextEditor` has no `prompt`.
 
 ## Risks / Trade-offs
 
-- [Un passage court répété dans l'article est surligné à sa première occurrence, peut-être pas celle citée] → Accepté ; les citations sont en général assez longues pour être uniques.
-- [Une citation modifiée à la main ne correspond plus] → Elle n'est simplement pas surlignée.
-- [Le texte de l'article change (passage du flux à l'article complet)] → Le script tourne à chaque chargement ; un passage absent de la nouvelle version n'est pas surligné.
-- [Comparer sans espaces peut faire correspondre « for mat » et « format »] → Négligeable pour un passage de quelques mots.
-- [Une modification de la recherche et de la note au même instant peut entrelacer les trois passages] → Au pire, la recherche n'est pas surlignée jusqu'au changement suivant.
+- [A short passage repeated in the article is highlighted at its first occurrence, maybe not the quoted one] → Accepted; quotes are usually long enough to be unique.
+- [A hand-edited quote no longer matches] → It is simply not highlighted.
+- [The article text changes (switch from the feed to the full article)] → The script runs at each load; a passage absent from the new version is not highlighted.
+- [Comparing without whitespace can make "for mat" match "format"] → Negligible for a passage of a few words.
+- [A change of the search and of the note at the same instant can interleave the three passes] → At worst, the search is not highlighted until the next change.

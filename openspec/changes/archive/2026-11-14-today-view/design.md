@@ -2,19 +2,19 @@
 
 ## Context
 
-La barre latérale liste « Tous les articles » (`SidebarItem.all`) puis les résumés, les cairns et les abonnements. `ContentView.visibleArticles` filtre la requête de tous les articles selon l'entrée choisie. Voir proposal.md.
+The sidebar lists "All articles" (`SidebarItem.all`) then the digests, the cairns and the subscriptions. `ContentView.visibleArticles` filters the query of all articles according to the chosen entry. See proposal.md.
 
 ## Goals / Non-Goals
 
-**Goals:** une vue du jour sans nouveau modèle ni réglage.
+**Goals:** a view of the day with no new model or setting.
 
-**Non-Goals:** vues personnalisables (« les 7 derniers jours », règles) ; vue « Non lus » (le filtre existe déjà).
+**Non-Goals:** customizable views ("the last 7 days", rules); an "Unread" view (the filter already exists).
 
 ## Decisions
 
-- **« Aujourd'hui » = publié depuis le début du jour local (`Calendar.startOfDay`).** C'est la date que montre la liste. Alternative écartée : la date de réception, que le modèle ne stocke pas.
-- **Nouveau cas `SidebarItem.today`.** Le reste (recherche, filtre, ordre, mémoire de sélection) suit sans code de plus, comme pour `.all`. Ajouter un cas ne casse pas le décodage de la sélection mémorisée.
+- **"Today" = published since the start of the local day (`Calendar.startOfDay`).** This is the date the list shows. Rejected alternative: the reception date, which the model does not store.
+- **New `SidebarItem.today` case.** The rest (search, filter, order, selection memory) follows with no additional code, as for `.all`. Adding a case does not break decoding of the remembered selection.
 
 ## Risks / Trade-offs
 
-- [La vue ne change pas d'elle-même à minuit] → elle se recalcule au prochain rafraîchissement ou à la prochaine action ; acceptable pour une liste de lecture.
+- [The view does not change by itself at midnight] → it is recomputed at the next refresh or the next action; acceptable for a reading list.

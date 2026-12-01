@@ -2,123 +2,123 @@
 
 ## ADDED Requirements
 
-### Requirement: Résumés lus et non lus
-Le système SHALL conserver pour chaque résumé quotidien un état lu ou non lu. Un résumé qui vient d'être produit MUST être non lu, et il devient lu dès qu'il est affiché seul dans le volet de lecture. La liste des résumés MUST signaler chaque résumé non lu par la même pastille que les articles non lus. Les résumés produits avant l'existence de cet état sont lus.
+### Requirement: Read and unread digests
+The system SHALL keep a read or unread state for each daily digest. A digest that has just been produced MUST be unread, and it becomes read as soon as it is displayed alone in the reading pane. The digest list MUST flag each unread digest with the same dot as unread articles. Digests produced before this state existed are read.
 
-#### Scenario: Nouveau résumé
-- **WHEN** un résumé est produit, automatiquement ou à la demande
-- **THEN** il apparaît dans la liste avec la pastille des non lus
+#### Scenario: New digest
+- **WHEN** a digest is produced, automatically or on demand
+- **THEN** it appears in the list with the unread dot
 
-#### Scenario: Afficher un résumé
-- **GIVEN** un résumé non lu
-- **WHEN** l'utilisateur l'affiche dans le volet de lecture, depuis la liste ou depuis sa notification
-- **THEN** il est lu et sa pastille disparaît
+#### Scenario: Display a digest
+- **GIVEN** an unread digest
+- **WHEN** the user displays it in the reading pane, from the list or from its notification
+- **THEN** it is read and its dot disappears
 
-#### Scenario: Plusieurs résumés sélectionnés
-- **GIVEN** deux résumés non lus
-- **WHEN** l'utilisateur les sélectionne ensemble
-- **THEN** ils restent non lus, puisque le volet n'affiche que leur nombre
+#### Scenario: Several digests selected
+- **GIVEN** two unread digests
+- **WHEN** the user selects them together
+- **THEN** they stay unread, since the pane only displays their number
 
-#### Scenario: Résumés d'avant la mise à jour
-- **GIVEN** des résumés produits avant la version qui introduit l'état lu / non lu
-- **WHEN** l'utilisateur ouvre la liste des résumés après la mise à jour
-- **THEN** aucun d'eux n'a la pastille des non lus
+#### Scenario: Digests from before the update
+- **GIVEN** digests produced before the version that introduces the read / unread state
+- **WHEN** the user opens the digest list after the update
+- **THEN** none of them has the unread dot
 
-### Requirement: Changer l'état de lecture d'un résumé
-Le système SHALL offrir « Marquer comme lu » ou « Marquer comme non lu » dans le menu contextuel de la liste des résumés, pour le résumé cliqué ou toute la sélection, et en balayant une ligne vers la droite, avec les mêmes libellés et symboles que pour les articles. Un résumé remis en non lu MUST le rester tant qu'il n'est pas affiché à nouveau.
+### Requirement: Change a digest's read state
+The system SHALL offer "Mark as read" or "Mark as unread" in the digest list's context menu, for the clicked digest or the whole selection, and by swiping a row to the right, with the same labels and symbols as for articles. A digest put back to unread MUST stay so until it is displayed again.
 
-#### Scenario: Remettre en non lu
-- **GIVEN** le résumé affiché est lu
-- **WHEN** l'utilisateur choisit « Marquer comme non lu » dans le menu contextuel de sa ligne
-- **THEN** la pastille des non lus réapparaît sur sa ligne
+#### Scenario: Put back to unread
+- **GIVEN** the displayed digest is read
+- **WHEN** the user chooses "Mark as unread" in the context menu of its row
+- **THEN** the unread dot reappears on its row
 
-#### Scenario: Marquer plusieurs résumés comme lus
-- **GIVEN** trois résumés sélectionnés dont au moins un non lu
-- **WHEN** l'utilisateur choisit « Marquer comme lu » dans le menu contextuel
-- **THEN** les trois sont lus
+#### Scenario: Mark several digests as read
+- **GIVEN** three digests selected, at least one of them unread
+- **WHEN** the user chooses "Mark as read" in the context menu
+- **THEN** the three are read
 
-#### Scenario: Balayer une ligne
-- **GIVEN** un résumé non lu
-- **WHEN** l'utilisateur balaie sa ligne vers la droite et choisit l'action proposée
-- **THEN** le résumé est lu
+#### Scenario: Swipe a row
+- **GIVEN** an unread digest
+- **WHEN** the user swipes its row to the right and chooses the offered action
+- **THEN** the digest is read
 
-### Requirement: Filtre des résumés non lus
-Le système SHALL offrir dans la barre d'outils de la liste des résumés le même bouton « Non lus seulement » que la liste des articles, qui ne garde que les résumés non lus. Le résumé affiché MUST rester listé tant qu'un autre n'est pas choisi, même devenu lu, et le filtre MUST NOT faire marquer lu un autre résumé.
+### Requirement: Unread digests filter
+The system SHALL offer in the digest list toolbar the same "Unread only" button as the article list, which keeps only unread digests. The displayed digest MUST stay listed until another one is chosen, even once read, and the filter MUST NOT cause another digest to be marked read.
 
-#### Scenario: Activer le filtre
-- **GIVEN** deux résumés non lus et trois lus
-- **WHEN** l'utilisateur active « Non lus seulement »
-- **THEN** la liste montre les deux non lus, plus le résumé affiché s'il est lu
+#### Scenario: Turn on the filter
+- **GIVEN** two unread digests and three read ones
+- **WHEN** the user turns on "Unread only"
+- **THEN** the list shows the two unread ones, plus the displayed digest if it is read
 
-#### Scenario: Lire sous le filtre
-- **GIVEN** le filtre est actif
-- **WHEN** l'utilisateur affiche un résumé non lu
-- **THEN** il devient lu et reste dans la liste, et les autres non lus restent non lus
+#### Scenario: Read under the filter
+- **GIVEN** the filter is active
+- **WHEN** the user displays an unread digest
+- **THEN** it becomes read and stays in the list, and the other unread ones stay unread
 
-### Requirement: Tout marquer comme lu
-Le système SHALL offrir dans la barre d'outils de la liste des résumés le bouton « Tout marquer comme lu » de la liste des articles, qui marque lus tous les résumés listés.
+### Requirement: Mark all as read
+The system SHALL offer in the digest list toolbar the article list's "Mark all as read" button, which marks all listed digests as read.
 
-#### Scenario: Tout marquer
-- **GIVEN** trois résumés non lus
-- **WHEN** l'utilisateur clique sur « Tout marquer comme lu »
-- **THEN** les trois sont lus et l'entrée « Résumés quotidiens » n'affiche plus de nombre
+#### Scenario: Mark all
+- **GIVEN** three unread digests
+- **WHEN** the user clicks "Mark all as read"
+- **THEN** the three are read and the "Daily digests" entry no longer shows a number
 
-### Requirement: Mode sélection des résumés
-Le système SHALL offrir dans la barre d'outils de la liste des résumés le bouton « Sélectionner » de la liste des articles : un clic coche ou décoche un résumé, le titre de la liste donne le nombre de cochés, le volet de lecture affiche ce nombre, et Échap ou le même bouton quittent le mode sans rien changer.
+### Requirement: Digests selection mode
+The system SHALL offer in the digest list toolbar the article list's "Select" button: a click ticks or unticks a digest, the list title gives the number of ticked ones, the reading pane displays that number, and Esc or the same button leaves the mode without changing anything.
 
-#### Scenario: Cocher des résumés
-- **GIVEN** le mode sélection est actif
-- **WHEN** l'utilisateur clique sur deux résumés
-- **THEN** ils sont cochés, le titre indique « 2 sélectionnés » et le volet de lecture « 2 résumés sélectionnés »
+#### Scenario: Tick digests
+- **GIVEN** selection mode is active
+- **WHEN** the user clicks two digests
+- **THEN** they are ticked, the title shows "2 selected" and the reading pane "2 digests selected"
 
-#### Scenario: Quitter le mode
-- **WHEN** l'utilisateur appuie sur Échap en mode sélection
-- **THEN** les coches disparaissent et aucun résumé n'est modifié
+#### Scenario: Leave the mode
+- **WHEN** the user presses Esc in selection mode
+- **THEN** the ticks disappear and no digest is modified
 
-### Requirement: Actions du volet de lecture des résumés
-Le système SHALL offrir dans la barre d'outils du volet de lecture des résumés, à côté de la corbeille, le bouton « Marquer comme lu / non lu » du lecteur d'articles. Il agit sur le résumé affiché ou sur tous les résumés sélectionnés, et il est grisé quand il n'y en a aucun.
+### Requirement: Digests reading pane actions
+The system SHALL offer in the digest reading pane toolbar, next to the trash button, the article reader's "Mark as read / unread" button. It acts on the displayed digest or on all selected digests, and is disabled when there are none.
 
-#### Scenario: Remettre en non lu le résumé affiché
-- **GIVEN** le résumé affiché est lu
-- **WHEN** l'utilisateur clique sur « Marquer comme non lu » dans la barre d'outils du volet
-- **THEN** sa ligne reprend la pastille des non lus et il reste affiché
+#### Scenario: Put the displayed digest back to unread
+- **GIVEN** the displayed digest is read
+- **WHEN** the user clicks "Mark as unread" in the pane toolbar
+- **THEN** its row takes the unread dot again and it stays displayed
 
-#### Scenario: Plusieurs résumés
-- **GIVEN** trois résumés sélectionnés dont un non lu
-- **WHEN** l'utilisateur clique sur « Marquer comme lu » dans la barre d'outils du volet
-- **THEN** les trois sont lus
+#### Scenario: Several digests
+- **GIVEN** three digests selected, one of them unread
+- **WHEN** the user clicks "Mark as read" in the pane toolbar
+- **THEN** the three are read
 
-### Requirement: Nombre de résumés non lus
-Le système SHALL afficher dans la barre latérale, sur l'entrée « Résumés quotidiens », le nombre de résumés non lus, et aucun nombre quand tous sont lus.
+### Requirement: Unread digests count
+The system SHALL display in the sidebar, on the "Daily digests" entry, the number of unread digests, and no number when all are read.
 
-#### Scenario: Un nouveau résumé
-- **GIVEN** tous les résumés sont lus
-- **WHEN** un résumé est produit
-- **THEN** l'entrée « Résumés quotidiens » affiche 1
+#### Scenario: A new digest
+- **GIVEN** all digests are read
+- **WHEN** a digest is produced
+- **THEN** the "Daily digests" entry shows 1
 
-#### Scenario: Tous lus
-- **WHEN** l'utilisateur affiche le dernier résumé non lu
-- **THEN** l'entrée « Résumés quotidiens » n'affiche plus de nombre
+#### Scenario: All read
+- **WHEN** the user displays the last unread digest
+- **THEN** the "Daily digests" entry no longer shows a number
 
 ## MODIFIED Requirements
 
-### Requirement: Supprimer un résumé
-Le système SHALL permettre de supprimer un résumé depuis la liste des résumés, par le bouton corbeille au-dessus du résumé affiché, son menu contextuel, la touche Supprimer ou en balayant sa ligne vers la gauche, après confirmation. La suppression MUST être définitive et ne touche ni les articles ni la date de la dernière tentative.
+### Requirement: Delete a digest
+The system SHALL allow deleting a digest from the digest list, through the trash button above the displayed digest, its context menu, the Delete key or by swiping its row to the left, after confirmation. Deletion MUST be permanent and touches neither the articles nor the date of the last attempt.
 
-#### Scenario: Supprimer le résumé sélectionné
-- **GIVEN** deux résumés sont listés et le plus récent est sélectionné
-- **WHEN** l'utilisateur choisit « Supprimer le résumé… » puis confirme
-- **THEN** ce résumé disparaît et l'autre s'affiche dans le volet de lecture
+#### Scenario: Delete the selected digest
+- **GIVEN** two digests are listed and the most recent one is selected
+- **WHEN** the user chooses "Delete digest…" then confirms
+- **THEN** that digest disappears and the other is displayed in the reading pane
 
-#### Scenario: Balayer une ligne vers la gauche
-- **WHEN** l'utilisateur balaie la ligne d'un résumé vers la gauche, choisit la corbeille puis confirme
-- **THEN** ce résumé disparaît, même s'il n'était pas sélectionné
+#### Scenario: Swipe a row to the left
+- **WHEN** the user swipes a digest's row to the left, chooses the trash then confirms
+- **THEN** that digest disappears, even if it was not selected
 
-#### Scenario: Annuler la suppression
-- **WHEN** l'utilisateur annule la confirmation
-- **THEN** le résumé reste
+#### Scenario: Cancel the deletion
+- **WHEN** the user cancels the confirmation
+- **THEN** the digest stays
 
-#### Scenario: Pas de nouveau résumé automatique
-- **GIVEN** le résumé du jour a été produit puis supprimé
-- **WHEN** l'app reste ouverte le reste de la journée
-- **THEN** aucun résumé automatique n'est relancé avant le lendemain
+#### Scenario: No new automatic digest
+- **GIVEN** the day's digest was produced then deleted
+- **WHEN** the app stays open the rest of the day
+- **THEN** no automatic digest is started again before the next day

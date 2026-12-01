@@ -2,28 +2,28 @@
 
 ## Context
 
-Dans `App/ContentView.swift`, deux endroits choisissent le premier article :
-- `displayedArticleID` renvoie l'article mémorisé de l'entrée s'il est encore dans ses articles, sinon `visibleArticles.first`.
-- `settleArticle()`, appelé au lancement et à chaque changement d'entrée, remplace un article mémorisé qui n'est plus visible par le premier visible, et l'écrit dans la mémoire.
+In `App/ContentView.swift`, two places choose the first article:
+- `displayedArticleID` returns the entry's remembered article if it is still in its articles, otherwise `visibleArticles.first`.
+- `settleArticle()`, called at launch and at each entry change, replaces a remembered article that is no longer visible with the first visible one, and writes it into the memory.
 
-Le volet sans article affiche déjà `ContentUnavailableView("Aucun article sélectionné")` avec `DisabledReaderToolbar`. Les résumés passent par `displayedDigest`, qui n'est pas concerné.
+The pane without an article already displays `ContentUnavailableView("No article selected")` with `DisabledReaderToolbar`. Digests go through `displayedDigest`, which is not concerned.
 
 ## Goals / Non-Goals
 
 **Goals:**
-- Plus aucun article choisi à la place de l'utilisateur, en gardant la mémoire par entrée telle quelle.
+- No more article chosen in place of the user, keeping the per-entry memory as is.
 
 **Non-Goals:**
-- Changer la sélection par défaut des résumés quotidiens (le plus récent reste affiché).
-- Changer le format ou la persistance de `SelectionMemory`.
+- Changing the default selection of daily digests (the most recent one stays displayed).
+- Changing the format or persistence of `SelectionMemory`.
 
 ## Decisions
 
-- **`displayedArticleID` renvoie `nil` sans article mémorisé** au lieu de `visibleArticles.first`. Le volet tombe alors dans sa branche existante « Aucun article sélectionné ». Pas de nouvelle vue.
-- **`settleArticle()` efface la mémoire au lieu de la remplacer** : à l'ouverture d'une entrée, un article mémorisé qui n'est plus visible est oublié (`nil`) plutôt que remplacé par le premier. Alternative écartée : garder la mémoire et masquer seulement l'article ; un article encore présent mais filtré (« Non lus ») serait alors affiché sans être dans la liste, ce que `settleArticle` évitait justement. La règle « pas fait pendant la lecture » reste : on n'agit qu'à l'ouverture d'une entrée.
-- **Vue de plusieurs abonnements** : `multiFeedArticle` suit le même `displayedArticleID`, donc aucun article par défaut non plus, sans code dédié.
+- **`displayedArticleID` returns `nil` without a remembered article** instead of `visibleArticles.first`. The pane then falls into its existing "No article selected" branch. No new view.
+- **`settleArticle()` clears the memory instead of replacing it**: when an entry is opened, a remembered article that is no longer visible is forgotten (`nil`) rather than replaced by the first one. Rejected alternative: keeping the memory and only hiding the article; an article still present but filtered ("Unread") would then be displayed without being in the list, which `settleArticle` precisely avoided. The rule "not done while reading" remains: we only act when an entry is opened.
+- **View of several subscriptions**: `multiFeedArticle` follows the same `displayedArticleID`, hence no default article either, without dedicated code.
 
 ## Risks / Trade-offs
 
-- [Le clavier : sans sélection, ↓ dans la liste doit sélectionner le premier article] → comportement natif de la `List` ; à vérifier à la main.
-- [Un article mémorisé filtré est oublié et non retrouvé quand on retire le filtre] → même comportement qu'aujourd'hui, où il était remplacé par le premier.
+- [Keyboard: without a selection, ↓ in the list must select the first article] → native `List` behavior; to check by hand.
+- [A filtered remembered article is forgotten and not found again when the filter is removed] → same behavior as today, where it was replaced by the first one.

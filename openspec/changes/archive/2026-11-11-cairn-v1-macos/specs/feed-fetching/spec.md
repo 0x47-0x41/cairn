@@ -2,52 +2,52 @@
 
 ## Purpose
 
-Récupère les nouveaux articles des flux abonnés, au lancement et à la demande, sans créer de doublons et sans qu'un flux défaillant bloque les autres.
+Fetches new articles from subscribed feeds, at launch and on demand, without creating duplicates and without a failing feed blocking the others.
 
 ## ADDED Requirements
 
-### Requirement: Rafraîchir au lancement
-Le système SHALL récupérer tous les flux abonnés au lancement de l'application, sans bloquer l'interface.
+### Requirement: Refresh at launch
+The system SHALL fetch all subscribed feeds when the application launches, without blocking the interface.
 
-#### Scenario: Lancement de l'application
-- **WHEN** l'utilisateur lance l'application
-- **THEN** les flux sont récupérés et les nouveaux articles apparaissent pendant que l'interface reste utilisable
+#### Scenario: Application launch
+- **WHEN** the user launches the application
+- **THEN** the feeds are fetched and new articles appear while the interface stays usable
 
-### Requirement: Rafraîchir à la demande
-Le système SHALL permettre de rafraîchir tous les flux via une commande et le raccourci ⌘R. Une indication MUST signaler qu'un rafraîchissement est en cours, et une nouvelle demande pendant un rafraîchissement en cours MUST être ignorée.
+### Requirement: Refresh on demand
+The system SHALL allow refreshing all feeds through a command and the ⌘R shortcut. An indicator MUST signal that a refresh is in progress, and a new request during an ongoing refresh MUST be ignored.
 
-#### Scenario: Rafraîchissement manuel
-- **WHEN** l'utilisateur appuie sur ⌘R
-- **THEN** tous les flux sont récupérés et un indicateur est visible jusqu'à la fin
+#### Scenario: Manual refresh
+- **WHEN** the user presses ⌘R
+- **THEN** all feeds are fetched and an indicator is visible until the end
 
-#### Scenario: Double demande
-- **WHEN** l'utilisateur appuie sur ⌘R alors qu'un rafraîchissement est en cours
-- **THEN** aucun second rafraîchissement n'est lancé
+#### Scenario: Double request
+- **WHEN** the user presses ⌘R while a refresh is in progress
+- **THEN** no second refresh is started
 
-### Requirement: Extraire les articles
-Le système SHALL extraire de chaque flux RSS, Atom ou JSON Feed les articles avec leur titre, lien, date de publication et contenu (ou résumé). Un article sans date MUST recevoir la date de sa première récupération.
+### Requirement: Extract articles
+The system SHALL extract from each RSS, Atom or JSON Feed the articles with their title, link, publication date and content (or summary). An article without a date MUST receive the date of its first fetch.
 
-#### Scenario: Article sans date
-- **WHEN** un flux contient un article sans date de publication
-- **THEN** l'article est enregistré avec la date à laquelle il a été récupéré
+#### Scenario: Article without a date
+- **WHEN** a feed contains an article without a publication date
+- **THEN** the article is saved with the date at which it was fetched
 
-### Requirement: Dédoublonner les articles
-Le système MUST NOT créer deux fois le même article d'un même abonnement. Un article est identifié par son identifiant de flux (guid/id), ou à défaut par son lien. L'état lu, gardé, la note et les tags d'un article déjà connu MUST être préservés.
+### Requirement: Deduplicate articles
+The system MUST NOT create the same article of a given subscription twice. An article is identified by its feed identifier (guid/id), or failing that by its link. The read state, kept state, note and tags of an already known article MUST be preserved.
 
-#### Scenario: Rafraîchissements successifs
-- **WHEN** un flux est récupéré deux fois sans nouvel article
-- **THEN** le nombre d'articles de cet abonnement est inchangé et leurs états sont conservés
+#### Scenario: Successive refreshes
+- **WHEN** a feed is fetched twice with no new article
+- **THEN** the number of articles of that subscription is unchanged and their states are preserved
 
-### Requirement: Isoler les erreurs par flux
-Le système SHALL continuer à récupérer les autres flux quand l'un d'eux échoue (réseau, format invalide), et MUST signaler l'erreur sur l'abonnement concerné.
+### Requirement: Isolate errors per feed
+The system SHALL keep fetching the other feeds when one of them fails (network, invalid format), and MUST report the error on the subscription concerned.
 
-#### Scenario: Un flux en erreur
-- **WHEN** un flux est injoignable pendant un rafraîchissement
-- **THEN** les autres flux sont mis à jour et l'abonnement en erreur affiche un indicateur d'erreur
+#### Scenario: One feed in error
+- **WHEN** a feed is unreachable during a refresh
+- **THEN** the other feeds are updated and the subscription in error shows an error indicator
 
-### Requirement: Ignorer les articles déjà expirés
-Le système MUST NOT réimporter un article dont la date de publication dépasse la durée de conservation des articles non gardés.
+### Requirement: Ignore already expired articles
+The system MUST NOT re-import an article whose publication date exceeds the retention period of unkept articles.
 
-#### Scenario: Ancien article toujours présent dans le flux
-- **WHEN** un flux contient un article publié il y a plus de 30 jours et absent de la base
-- **THEN** cet article n'est pas ajouté
+#### Scenario: Old article still present in the feed
+- **WHEN** a feed contains an article published more than 30 days ago and absent from the database
+- **THEN** that article is not added

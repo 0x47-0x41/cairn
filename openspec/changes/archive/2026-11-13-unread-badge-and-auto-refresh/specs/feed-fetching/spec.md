@@ -1,44 +1,44 @@
 ## ADDED Requirements
 
-### Requirement: Rafraîchir automatiquement
-Le système SHALL rafraîchir tous les flux abonnés à intervalle régulier tant que l'application tourne, fenêtre ouverte ou fermée. L'intervalle MUST se compter depuis la fin du dernier rafraîchissement, qu'il soit dû au lancement, à une demande ou au rafraîchissement automatique. Un rafraîchissement automatique MUST NOT être lancé pendant qu'un autre rafraîchissement est en cours.
+### Requirement: Refresh automatically
+The system SHALL refresh all subscribed feeds at regular intervals as long as the application runs, with the window open or closed. The interval MUST be counted from the end of the last refresh, whether it was due to launch, a request or the automatic refresh. An automatic refresh MUST NOT be started while another refresh is in progress.
 
-#### Scenario: Intervalle écoulé
-- **GIVEN** la fréquence est réglée sur 30 minutes
-- **WHEN** 30 minutes se sont écoulées depuis la fin du dernier rafraîchissement
-- **THEN** les flux sont récupérés et les nouveaux articles apparaissent
+#### Scenario: Interval elapsed
+- **GIVEN** the frequency is set to 30 minutes
+- **WHEN** 30 minutes have elapsed since the end of the last refresh
+- **THEN** the feeds are fetched and the new articles appear
 
-#### Scenario: Fenêtre fermée
-- **GIVEN** l'application tourne sans fenêtre ouverte
-- **WHEN** l'intervalle est écoulé
-- **THEN** les flux sont récupérés
+#### Scenario: Window closed
+- **GIVEN** the application runs with no window open
+- **WHEN** the interval has elapsed
+- **THEN** the feeds are fetched
 
-#### Scenario: Rafraîchissement à la demande entre-temps
-- **GIVEN** la fréquence est réglée sur 30 minutes
-- **WHEN** l'utilisateur appuie sur ⌘R 20 minutes après le dernier rafraîchissement
-- **THEN** le prochain rafraîchissement automatique a lieu 30 minutes après la fin de celui-ci
+#### Scenario: On-demand refresh in the meantime
+- **GIVEN** the frequency is set to 30 minutes
+- **WHEN** the user presses ⌘R 20 minutes after the last refresh
+- **THEN** the next automatic refresh takes place 30 minutes after the end of that one
 
-#### Scenario: Rafraîchissement en cours
-- **WHEN** l'intervalle s'écoule pendant un rafraîchissement
-- **THEN** aucun second rafraîchissement n'est lancé
+#### Scenario: Refresh in progress
+- **WHEN** the interval elapses during a refresh
+- **THEN** no second refresh is started
 
-#### Scenario: Retour de veille
-- **WHEN** le Mac sort de veille après plus d'un intervalle
-- **THEN** un rafraîchissement a lieu dans la minute
+#### Scenario: Waking from sleep
+- **WHEN** the Mac wakes from sleep after more than one interval
+- **THEN** a refresh takes place within the minute
 
-### Requirement: Fréquence du rafraîchissement automatique
-Le système SHALL proposer dans les Réglages le choix de la fréquence du rafraîchissement automatique : Jamais, toutes les 15 minutes, 30 minutes, 1 heure ou 2 heures. La valeur par défaut MUST être 30 minutes. « Jamais » MUST arrêter le rafraîchissement automatique sans changer le rafraîchissement au lancement ni à la demande.
+### Requirement: Automatic refresh frequency
+The system SHALL offer in Settings the choice of the automatic refresh frequency: Never, every 15 minutes, 30 minutes, 1 hour or 2 hours. The default value MUST be 30 minutes. "Never" MUST stop the automatic refresh without changing the refresh at launch or on demand.
 
-#### Scenario: Valeur par défaut
-- **WHEN** l'utilisateur ouvre les Réglages pour la première fois
-- **THEN** la fréquence indique 30 minutes
+#### Scenario: Default value
+- **WHEN** the user opens Settings for the first time
+- **THEN** the frequency shows 30 minutes
 
-#### Scenario: Jamais
-- **GIVEN** la fréquence est réglée sur Jamais
-- **WHEN** l'application reste ouverte plusieurs heures
-- **THEN** aucun rafraîchissement automatique n'a lieu, et ⌘R rafraîchit toujours
+#### Scenario: Never
+- **GIVEN** the frequency is set to Never
+- **WHEN** the application stays open for several hours
+- **THEN** no automatic refresh takes place, and ⌘R still refreshes
 
-#### Scenario: Intervalle raccourci
-- **GIVEN** le dernier rafraîchissement date de 20 minutes
-- **WHEN** l'utilisateur passe la fréquence de 30 à 15 minutes
-- **THEN** un rafraîchissement a lieu dans la minute
+#### Scenario: Shortened interval
+- **GIVEN** the last refresh was 20 minutes ago
+- **WHEN** the user changes the frequency from 30 to 15 minutes
+- **THEN** a refresh takes place within the minute

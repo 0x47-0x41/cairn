@@ -1,15 +1,15 @@
 # Tasks
 
-## 1. Barre du lecteur commune
+## 1. Shared reader toolbar
 
-- [x] 1.1 Remplacer les barres de `ArticleDetailView`, `ArticleSelectionView` et `DisabledReaderToolbar` par `ReaderToolbar`, et vérifier dans l'app que les trois états (un article, trois articles cochés, aucun article) ont les mêmes boutons au même endroit
-- [x] 1.2 Vérifier sur un article affiché que « Marquer comme non lu » le remet en non lu, puis que le bouton devenu « Marquer comme lu » le remet en lu
-- [x] 1.3 En mode sélection avec un seul article coché, choisir Partager et vérifier que la feuille de partage s'ouvre avec cet article ; avec deux articles cochés, vérifier que Partager est grisé
+- [x] 1.1 Replace the toolbars of `ArticleDetailView`, `ArticleSelectionView` and `DisabledReaderToolbar` with `ReaderToolbar`, and verify in the app that the three states (one article, three articles checked, no article) have the same buttons in the same place
+- [x] 1.2 Verify on a displayed article that "Mark as unread" sets it back to unread, then that the button, now "Mark as read", sets it back to read
+- [x] 1.3 In selection mode with a single article checked, choose Share and verify that the share sheet opens with that article; with two articles checked, verify that Share is grayed out
 
-## 2. Intégration
+## 2. Integration
 
-- [x] 2.1 Construire l'app (`xcodebuild -scheme Cairn -destination 'platform=macOS' -derivedDataPath build build`) et vérifier `BUILD SUCCEEDED`
+- [x] 2.1 Build the app (`xcodebuild -scheme Cairn -destination 'platform=macOS' -derivedDataPath build build`) and verify `BUILD SUCCEEDED`
 
 ## Workflow follow-up
 
-- Commiter l'implémentation avec les autres corrections du même diff, puis archiver le change et synchroniser les specs.
+- Commit the implementation with the other fixes of the same diff, then archive the change and sync the specs.

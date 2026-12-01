@@ -1,14 +1,14 @@
 # Tasks
 
-## 1. Conservation
+## 1. Retention
 
-- [x] 1.1 `Retention.days` lu dans les préférences ; test qu'une valeur réglée change la purge
-- [x] 1.2 Réglage « Conserver les articles non gardés » dans la section Abonnements ; clé ajoutée à la sauvegarde
+- [x] 1.1 `Retention.days` read from the preferences; test that a set value changes the purge
+- [x] 1.2 "Retain unkept articles" setting in the Subscriptions section; key added to the backup
 
-## 2. Ordre
+## 2. Order
 
-- [x] 2.1 « Ordre des articles » dans le menu Présentation, liste inversée ; clé ajoutée à la sauvegarde ; vérifier dans Cairn Dev
+- [x] 2.1 "Article Order" in the View menu, reversed list; key added to the backup; check in Cairn Dev
 
-## 3. Intégration
+## 3. Integration
 
-- [x] 3.1 `swift test` vert et `BUILD SUCCEEDED`
+- [x] 3.1 `swift test` green and `BUILD SUCCEEDED`

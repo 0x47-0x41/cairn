@@ -2,25 +2,25 @@
 
 ## Why
 
-Ce qu'on garde dans un cairn (liens, notes, tags) reste enfermé dans Cairn. Un export Markdown permet de le relire, le partager ou le verser dans un outil de notes (Obsidian, Notes, un dépôt).
+What you keep in a cairn (links, notes, tags) stays locked inside Cairn. A Markdown export lets you reread it, share it or pour it into a note-taking tool (Obsidian, Notes, a repository).
 
 ## What Changes
 
-- « Exporter en Markdown… » dans le menu contextuel d'un cairn : un fichier `.md` nommé d'après le cairn, enregistré où l'utilisateur veut.
-- Le fichier contient le nom du cairn, puis chaque article (du plus récemment gardé au plus ancien) : titre en lien, source, dates de publication et de garde, tags, note en citation.
-- Pas de contenu des articles ni de résumé IA : l'export garde ce que l'utilisateur a ajouté et le lien vers l'original.
+- "Export as Markdown…" in the context menu of a cairn: a `.md` file named after the cairn, saved wherever the user wants.
+- The file contains the cairn name, then each article (from most recently kept to oldest): title as a link, source, publication and keep dates, tags, note as a quote.
+- No article content or AI summary: the export keeps what the user added and the link to the original.
 
 ## Capabilities
 
 ### New Capabilities
 
-Aucune.
+None.
 
 ### Modified Capabilities
 
-- `cairn` : export Markdown d'un cairn.
+- `cairn`: Markdown export of a cairn.
 
 ## Impact
 
-- `CairnCore` : `Library.markdown(for:)`, testé.
-- `App/SidebarView.swift` (menu et panneau d'enregistrement), `App/AppState.swift` (`OPMLDocument` devient `ExportDocument`, OPML ou Markdown).
+- `CairnCore`: `Library.markdown(for:)`, tested.
+- `App/SidebarView.swift` (menu and save panel), `App/AppState.swift` (`OPMLDocument` becomes `ExportDocument`, OPML or Markdown).

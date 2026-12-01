@@ -2,25 +2,25 @@
 
 ## Why
 
-La barre latérale montre le nombre d'articles non lus de chaque abonnement, mais pas le total. Pour savoir s'il reste quelque chose à lire, il faut parcourir les compteurs un par un ou ouvrir « Tous les articles ».
+The sidebar shows the number of unread articles of each subscription, but not the total. To know whether anything is left to read, you have to go through the counters one by one or open "All articles".
 
 ## What Changes
 
-- L'entrée « Tous les articles » de la barre latérale affiche le nombre d'articles non lus de sa liste, comme les abonnements.
-- Ce nombre compte tous les articles non lus de la liste, y compris les articles gardés dont l'abonnement a été supprimé. Il peut donc dépasser la somme des compteurs des abonnements.
-- Le filtre « Non lus » ne change pas le compteur.
-- Aucun compteur n'est ajouté sur « Cairn » ni sur les tags.
+- The "All articles" entry of the sidebar shows the number of unread articles of its list, like the subscriptions.
+- This number counts all the unread articles of the list, including kept articles whose subscription was deleted. It can therefore exceed the sum of the subscriptions' counters.
+- The "Unread" filter does not change the counter.
+- No counter is added on "Cairn" or on the tags.
 
 ## Capabilities
 
 ### New Capabilities
-<!-- Aucune. -->
+<!-- None. -->
 
 ### Modified Capabilities
-- `article-reading` : ajout d'une exigence sur le compteur de non lus de « Tous les articles ». L'exigence « Lister les abonnements » de `feed-subscriptions` est inchangée.
+- `article-reading`: addition of a requirement on the "All articles" unread counter. The "List subscriptions" requirement of `feed-subscriptions` is unchanged.
 
 ## Impact
 
-- **Code** : `App/SidebarView.swift` (compteur sur l'entrée « Tous les articles »).
-- **Données** : aucune modification du modèle.
-- **Dépendances** : aucune nouvelle.
+- **Code**: `App/SidebarView.swift` (counter on the "All articles" entry).
+- **Data**: no model change.
+- **Dependencies**: none new.

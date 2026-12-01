@@ -2,29 +2,29 @@
 
 ## Why
 
-Avec plusieurs dizaines d'articles par jour, survoler la liste prend du temps. Un résumé quotidien rédigé par une IA, prêt chaque jour à l'heure choisie, donne l'essentiel des nouveautés d'un coup d'œil, sans quitter Cairn et sans envoyer les articles à un service distant.
+With dozens of articles a day, skimming the list takes time. A daily digest written by an AI, ready every day at a chosen time, gives the essentials of what is new at a glance, without leaving Cairn and without sending the articles to a remote service.
 
 ## What Changes
 
-- Nouveau résumé quotidien : chaque jour, à une heure réglable (8 h par défaut), Cairn rafraîchit les abonnements puis fait résumer par une IA locale les articles publiés dans les 24 heures précédentes.
-- Deux moteurs au choix, tous deux locaux : Apple Foundation Models (sur l'appareil, par défaut) ou Ollama (serveur local, URL et modèle réglables).
-- Rattrapage : si l'app était fermée à l'heure prévue, le résumé est produit au lancement suivant. Pas de processus en arrière-plan quand l'app est fermée.
-- Nouvelle entrée « Résumés » dans la barre latérale : la liste des résumés, du plus récent au plus ancien ; chaque résumé montre son texte et les liens vers les articles résumés.
-- Commande « Générer le résumé maintenant » pour relancer à la main (après un échec, par exemple).
-- Conservation : les résumés de plus de N jours sont supprimés ; N vaut 7 par défaut et se règle.
-- Nouvelle fenêtre Réglages (⌘,) pour l'heure, le moteur, Ollama et la durée de conservation.
+- New daily digest: every day, at an adjustable time (8 am by default), Cairn refreshes the subscriptions then has a local AI summarize the articles published in the previous 24 hours.
+- Two engines to choose from, both local: Apple Foundation Models (on device, default) or Ollama (local server, adjustable URL and model).
+- Catch-up: if the app was closed at the scheduled time, the digest is produced at the next launch. No background process while the app is closed.
+- New "Daily digests" entry in the sidebar: the list of digests, newest to oldest; each digest shows its text and the links to the summarized articles.
+- "Generate Digest Now" command to run it again by hand (after a failure, for example).
+- Retention: digests older than N days are deleted; N is 7 by default and adjustable.
+- New Settings window (⌘,) for the time, the engine, Ollama and the retention period.
 
 ## Capabilities
 
 ### New Capabilities
-- `daily-digest` : production planifiée du résumé quotidien par IA locale, choix du moteur, affichage, régénération manuelle et conservation des résumés.
+- `daily-digest`: scheduled production of the daily digest by a local AI, engine choice, display, manual regeneration and retention of digests.
 
 ### Modified Capabilities
-_Aucune._ La purge des articles (30 jours) et le rafraîchissement ne changent pas ; le résumé réutilise le rafraîchissement existant.
+_None._ The purge of articles (30 days) and the refresh do not change; the digest reuses the existing refresh.
 
 ## Impact
 
-- `CairnCore` : nouveau modèle SwiftData `Digest` (ajouté au `ModelContainer`), sélection des articles du jour, construction du prompt, purge des résumés, protocole de moteur avec implémentations Apple (framework `FoundationModels`) et Ollama (`URLSession`, API HTTP `/api/generate`). Aucune nouvelle dépendance.
-- App : planification dans `AppState`, scène `Settings`, entrée `SidebarItem.digests` et vue de résumé, commande de menu.
-- Réseau : appels HTTP vers `localhost` pour Ollama (entitlement `network.client` déjà présent ; exception ATS de réseau local à vérifier).
-- Réglages stockés par Mac (`UserDefaults`), comme la taille du texte.
+- `CairnCore`: new SwiftData model `Digest` (added to the `ModelContainer`), selection of the day's articles, prompt construction, digest purge, engine protocol with Apple (`FoundationModels` framework) and Ollama (`URLSession`, HTTP API `/api/generate`) implementations. No new dependency.
+- App: scheduling in `AppState`, `Settings` scene, `SidebarItem.digests` entry and digest view, menu command.
+- Network: HTTP calls to `localhost` for Ollama (`network.client` entitlement already present; local-network ATS exception to be checked).
+- Settings stored per Mac (`UserDefaults`), like the text size.

@@ -1,23 +1,23 @@
 ## MODIFIED Requirements
 
-### Requirement: Barre d'outils du volet sans article
-Le système SHALL, quand le volet de lecture n'affiche pas un article (aucun article sélectionné, sélection multiple ou mode sélection), garder les boutons de lecture à leur place, comme Mail. Avec au moins un article sélectionné, Garder, Marquer et Ouvrir dans le navigateur MUST être actifs et porter sur la sélection ; Partager MUST être actif pour un seul article sélectionné ; les autres boutons, dont l'inspecteur, sont grisés.
+### Requirement: Pane toolbar without an article
+The system SHALL, when the reading pane does not display an article (no article selected, multiple selection or selection mode), keep the reading buttons in place, like Mail. With at least one article selected, Keep, Mark and Open in browser MUST be enabled and apply to the selection; Share MUST be enabled for a single selected article; the other buttons, including the inspector, are disabled.
 
-#### Scenario: Entrer en mode sélection
-- **GIVEN** un article est affiché dans le volet de lecture
-- **WHEN** l'utilisateur active le mode sélection
-- **THEN** les boutons de lecture restent à leur place et ceux de la liste ne bougent pas
+#### Scenario: Enter selection mode
+- **GIVEN** an article is displayed in the reading pane
+- **WHEN** the user turns on selection mode
+- **THEN** the reading buttons stay in place and those of the list do not move
 
-#### Scenario: Aucun article sélectionné
-- **WHEN** le volet de lecture indique « Aucun article sélectionné »
-- **THEN** les boutons Article complet, Résumer, Garder, Marquer, Partager, Ouvrir dans le navigateur et Inspecteur sont à leur place, tous grisés
+#### Scenario: No article selected
+- **WHEN** the reading pane says "No article selected"
+- **THEN** the Full article, Summarize, Keep, Mark, Share, Open in browser and Inspector buttons are in place, all disabled
 
-#### Scenario: Actions d'une sélection
-- **GIVEN** trois articles sont sélectionnés
-- **WHEN** l'utilisateur regarde la barre d'outils du volet de lecture
-- **THEN** Garder, Marquer comme lu et Ouvrir dans le navigateur sont actifs, et Article complet, Résumer, Partager et Inspecteur sont grisés
+#### Scenario: Actions of a selection
+- **GIVEN** three articles are selected
+- **WHEN** the user looks at the reading pane toolbar
+- **THEN** Keep, Mark as read and Open in browser are enabled, and Full article, Summarize, Share and Inspector are disabled
 
-#### Scenario: Un seul article coché
-- **GIVEN** le mode sélection est actif et un seul article est coché
-- **WHEN** l'utilisateur choisit Partager dans la barre d'outils du volet de lecture
-- **THEN** la feuille de partage s'ouvre avec le titre et le lien de cet article
+#### Scenario: A single article ticked
+- **GIVEN** selection mode is active and a single article is ticked
+- **WHEN** the user chooses Share in the reading pane toolbar
+- **THEN** the share sheet opens with that article's title and link

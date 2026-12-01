@@ -2,47 +2,47 @@
 
 ## MODIFIED Requirements
 
-### Requirement: Volet de lecture d'une sélection multiple
-Le système SHALL, quand plusieurs articles sont sélectionnés ou en mode sélection, afficher dans le volet de lecture le nombre d'articles sélectionnés (« N articles sélectionnés ») au lieu d'un article. Les actions sur la sélection MUST être dans la barre d'outils du volet de lecture, aux mêmes places que pour un seul article, et aucune barre d'actions ne s'affiche sous la liste.
+### Requirement: Reading pane for a multiple selection
+The system SHALL, when several articles are selected or in selection mode, display in the reading pane the number of selected articles ("N articles selected") instead of an article. The actions on the selection MUST be in the reading pane toolbar, in the same places as for a single article, and no action bar is displayed under the list.
 
-#### Scenario: Plusieurs articles sélectionnés
-- **WHEN** l'utilisateur sélectionne trois articles
-- **THEN** le volet de lecture affiche « 3 articles sélectionnés », les actions sur la sélection sont actives dans sa barre d'outils, et rien ne recouvre la liste
+#### Scenario: Several articles selected
+- **WHEN** the user selects three articles
+- **THEN** the reading pane displays "3 articles selected", the actions on the selection are active in its toolbar, and nothing covers the list
 
-#### Scenario: Retour à un seul article
-- **GIVEN** trois articles sont sélectionnés au ⌘-clic, hors du mode sélection
-- **WHEN** l'utilisateur clique sur un seul article sans touche de modification
-- **THEN** cet article est affiché comme d'habitude
+#### Scenario: Back to a single article
+- **GIVEN** three articles are selected with ⌘-click, outside selection mode
+- **WHEN** the user clicks a single article without a modifier key
+- **THEN** that article is displayed as usual
 
-### Requirement: Barre d'outils du volet sans article
-Le système SHALL, quand le volet de lecture n'affiche pas un article (aucun article sélectionné, sélection multiple ou mode sélection), y garder les boutons de lecture à leur place, comme Mail, pour que la barre d'outils ne change pas de disposition. Avec au moins un article sélectionné, Garder, Marquer et Ouvrir dans le navigateur MUST être actifs et porter sur la sélection ; les autres boutons sont grisés.
+### Requirement: Pane toolbar without an article
+The system SHALL, when the reading pane does not display an article (no article selected, multiple selection or selection mode), keep the reading buttons in place there, like Mail, so that the toolbar does not change layout. With at least one article selected, Keep, Mark and Open in Browser MUST be active and apply to the selection; the other buttons are greyed out.
 
-#### Scenario: Entrer en mode sélection
-- **GIVEN** un article est affiché dans le volet de lecture
-- **WHEN** l'utilisateur active le mode sélection
-- **THEN** les boutons de lecture restent à leur place et ceux de la liste ne bougent pas
+#### Scenario: Entering selection mode
+- **GIVEN** an article is displayed in the reading pane
+- **WHEN** the user enables selection mode
+- **THEN** the reading buttons stay in place and those of the list do not move
 
-#### Scenario: Aucun article sélectionné
-- **WHEN** le volet de lecture indique « Aucun article sélectionné »
-- **THEN** les boutons Article complet, Résumer, Garder, Marquer, Partager et Ouvrir dans le navigateur sont à leur place, tous grisés
+#### Scenario: No article selected
+- **WHEN** the reading pane states "No article selected"
+- **THEN** the Full Article, Summarize, Keep, Mark, Share and Open in Browser buttons are in place, all greyed out
 
-#### Scenario: Actions d'une sélection
-- **GIVEN** trois articles sont sélectionnés
-- **WHEN** l'utilisateur regarde la barre d'outils du volet de lecture
-- **THEN** Garder, Marquer comme lu et Ouvrir dans le navigateur sont actifs, et Article complet, Résumer et Partager sont grisés
+#### Scenario: Actions of a selection
+- **GIVEN** three articles are selected
+- **WHEN** the user looks at the reading pane toolbar
+- **THEN** Keep, Mark as read and Open in Browser are active, and Full Article, Summarize and Share are greyed out
 
-### Requirement: Titre et actions d'une sélection
-Le système SHALL, en mode sélection, remplacer le titre de la liste par le nombre d'articles sélectionnés (« Aucune sélection », « 1 sélectionné », « N sélectionnés ») et proposer les actions sur la sélection dans la barre d'outils du volet de lecture. La suppression d'articles qui n'ont plus d'abonnement MUST rester disponible par le menu contextuel et la touche Supprimer. Sans article sélectionné, ces actions MUST être inactives.
+### Requirement: Title and actions of a selection
+The system SHALL, in selection mode, replace the list title with the number of selected articles ("No selection", "1 selected", "N selected") and offer the actions on the selection in the reading pane toolbar. Deleting articles that no longer have a subscription MUST remain available through the context menu and the Delete key. With no article selected, these actions MUST be inactive.
 
-#### Scenario: Trois articles cochés
-- **WHEN** l'utilisateur coche trois articles en mode sélection
-- **THEN** le titre de la liste devient « 3 sélectionnés » et les actions sont actives dans la barre d'outils du volet de lecture
+#### Scenario: Three articles checked
+- **WHEN** the user checks three articles in selection mode
+- **THEN** the list title becomes "3 selected" and the actions are active in the reading pane toolbar
 
-#### Scenario: Aucune sélection
-- **WHEN** l'utilisateur active le mode sélection sans cocher d'article
-- **THEN** le titre affiche « Aucune sélection » et les actions du volet de lecture sont inactives
+#### Scenario: No selection
+- **WHEN** the user enables selection mode without checking any article
+- **THEN** the title displays "No selection" and the reading pane actions are inactive
 
-#### Scenario: Supprimer des articles sans abonnement
-- **GIVEN** deux articles dont l'abonnement a été supprimé sont cochés
-- **WHEN** l'utilisateur appuie sur la touche Supprimer ou choisit « Supprimer 2 articles… » dans le menu contextuel
-- **THEN** le système demande confirmation avant de les supprimer
+#### Scenario: Delete articles without a subscription
+- **GIVEN** two articles whose subscription has been deleted are checked
+- **WHEN** the user presses the Delete key or chooses "Delete 2 articles…" in the context menu
+- **THEN** the system asks for confirmation before deleting them

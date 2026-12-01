@@ -2,26 +2,26 @@
 
 ## Why
 
-Un même article arrive souvent par plusieurs abonnements (un agrégateur et le blog d'origine, un flux global et un flux de catégorie). Il apparaît alors deux fois dans « Tous les articles », compte deux fois dans les non lus et doit être lu deux fois.
+The same article often arrives through several subscriptions (an aggregator and the original blog, a global feed and a category feed). It then appears twice in "All articles", counts twice in the unread and has to be read twice.
 
 ## What Changes
 
-- Un article dont le lien (normalisé) est déjà connu via un autre abonnement est enregistré comme **déjà lu** au rafraîchissement : lire l'original vaut lecture de ses copies, et les compteurs ne le comptent qu'une fois.
-- Les listes qui mélangent plusieurs abonnements (« Tous les articles », « Aujourd'hui », un dossier, plusieurs abonnements sélectionnés) n'affichent qu'une ligne par lien. La vue d'un abonnement et les vues de cairn montrent toujours tous leurs articles.
-- Le résumé quotidien ne résume et ne liste qu'une fois chaque lien.
+- An article whose (normalized) link is already known through another subscription is recorded as **already read** at refresh: reading the original counts as reading its copies, and the counters count it only once.
+- The lists that mix several subscriptions ("All articles", "Today", a folder, several selected subscriptions) show only one row per link. A subscription's view and the cairn views always show all their articles.
+- The daily digest summarizes and lists each link only once.
 
 ## Capabilities
 
 ### New Capabilities
 
 ### Modified Capabilities
-- `feed-fetching` : un article reçu dont le lien est déjà connu via un autre abonnement est créé lu.
-- `article-reading` : une seule ligne par lien dans les listes multi-abonnements.
-- `daily-digest` : un seul exemplaire de chaque lien dans le résumé.
+- `feed-fetching`: a received article whose link is already known through another subscription is created as read.
+- `article-reading`: a single row per link in multi-subscription lists.
+- `daily-digest`: a single copy of each link in the digest.
 
 ## Impact
 
-- `CairnCore/Library.swift` : `ingest`, normalisation du lien, filtre des doublons, `digestArticles`.
-- `App/ContentView.swift` : `visibleArticles` applique le filtre aux vues multi-abonnements.
-- `CairnCore/Tests/CairnCoreTests/LibraryTests.swift`, `DigestTests.swift` : nouveaux tests.
-- Pas de changement de schéma SwiftData.
+- `CairnCore/Library.swift`: `ingest`, link normalization, duplicate filter, `digestArticles`.
+- `App/ContentView.swift`: `visibleArticles` applies the filter to multi-subscription views.
+- `CairnCore/Tests/CairnCoreTests/LibraryTests.swift`, `DigestTests.swift`: new tests.
+- No SwiftData schema change.

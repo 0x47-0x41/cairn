@@ -2,28 +2,28 @@
 
 ## Context
 
-`HTMLView` affiche le contenu dans une `WebPage` avec JavaScript de la page désactivé et une CSP qui n'autorise que les images `https:` et `data:`. L'app exécute déjà ses propres scripts (surlignage, citations) dans le monde `.defaultClient` via `callJavaScript`, isolé des scripts de la page. La vue web ne donne pas l'URL d'une image sous le clic : `WebView.ActivatedElementInfo` n'expose que `linkURL` (vérifié contre le SDK macOS 27.2). Voir proposal.md pour la motivation.
+`HTMLView` displays the content in a `WebPage` with the page's JavaScript disabled and a CSP that only allows `https:` and `data:` images. The app already runs its own scripts (highlighting, quotes) in the `.defaultClient` world via `callJavaScript`, isolated from the page's scripts. The web view does not give the URL of an image under the click: `WebView.ActivatedElementInfo` only exposes `linkURL` (checked against the macOS 27.2 SDK). See proposal.md for the motivation.
 
 ## Goals / Non-Goals
 
 **Goals:**
-- Coup d'œil natif, sans affaiblir l'isolation du contenu des flux.
+- Native Quick Look, without weakening the isolation of feed content.
 
 **Non-Goals:**
-- Images hors du contenu affiché (icône du flux, lecteur vidéo), images `http:` (déjà bloquées par la CSP).
+- Images outside the displayed content (feed icon, video player), `http:` images (already blocked by the CSP).
 
 ## Decisions
 
-- **Détection du clic par un script de l'app, injecté après chaque chargement** : l'écouteur de clics sur `img` (hors `a`) est exécuté par `page.callJavaScript` dans le monde `.defaultClient`, comme le surlignage, après chaque `page.load`. Il envoie à un `WKScriptMessageHandler` (enregistré dans le même monde sur le `userContentController` de la configuration) l'index de l'image cliquée et la liste des `currentSrc` des images de la page. La page elle-même reste sans JavaScript. Vérifié dans Cairn Dev : le message arrive. Un `WKUserScript` n'a pas été retenu : je n'ai pas pu établir s'il s'exécute quand `allowsContentJavaScript` est faux. Alternative écartée : un menu contextuel « Coup d'œil » (`webViewContextMenu`), impossible sans l'URL de l'image, et qui remplace tout le menu par défaut.
-- **Adresses acceptées, en logique pure** : `Library.quickLookImages(_ sources:)` (CairnCore) garde les adresses `https:` et `data:image/…` dans l'ordre, sans doublon, au plus 50, et leur donne un nom de fichier sûr (`01.png`, l'extension tirée du type MIME ou de l'adresse, `img` sinon). Les adresses viennent du flux : jamais utilisées comme chemin.
-- **Téléchargement avant affichage** : Coup d'œil n'affiche que des fichiers locaux. Les images sont téléchargées avec une session éphémère (sans cookies, comme `ArticleExtractor`), 20 Mo au plus chacune, l'image cliquée d'abord puis les autres, dans un dossier temporaire propre à la vue (`FileManager.temporaryDirectory/Cairn-QuickLook/<UUID>`). Une image qui échoue est omise.
-- **Affichage par `.quickLookPreview($url, in: urls)`** de SwiftUI sur `HTMLView` : Coup d'œil s'ouvre sur l'image cliquée avec les autres en parcours. Alternative écartée : `QLPreviewPanel` piloté à la main, qui demande d'entrer dans la chaîne de répondeurs AppKit.
-- **Nettoyage** : le dossier est effacé quand le contenu affiché change (nouvel article) et à la disparition de la vue ; `.quickLookPreview` se ferme quand son URL passe à nil.
+- **Click detection by an app script, injected after each load**: the click listener on `img` (outside `a`) is run by `page.callJavaScript` in the `.defaultClient` world, like the highlighting, after each `page.load`. It sends to a `WKScriptMessageHandler` (registered in the same world on the configuration's `userContentController`) the index of the clicked image and the list of the `currentSrc` of the page's images. The page itself stays without JavaScript. Verified in Cairn Dev: the message arrives. A `WKUserScript` was not retained: I could not establish whether it runs when `allowsContentJavaScript` is false. Rejected alternative: a "Quick Look" context menu (`webViewContextMenu`), impossible without the image URL, and which replaces the whole default menu.
+- **Accepted addresses, in pure logic**: `Library.quickLookImages(_ sources:)` (CairnCore) keeps `https:` and `data:image/…` addresses in order, without duplicates, at most 50, and gives them a safe file name (`01.png`, the extension taken from the MIME type or the address, `img` otherwise). The addresses come from the feed: never used as a path.
+- **Download before display**: Quick Look only displays local files. Images are downloaded with an ephemeral session (no cookies, like `ArticleExtractor`), 20 MB at most each, the clicked image first then the others, in a temporary folder specific to the view (`FileManager.temporaryDirectory/Cairn-QuickLook/<UUID>`). An image that fails is omitted.
+- **Display through SwiftUI's `.quickLookPreview($url, in: urls)`** on `HTMLView`: Quick Look opens on the clicked image with the others for browsing. Rejected alternative: a hand-driven `QLPreviewPanel`, which requires entering the AppKit responder chain.
+- **Cleanup**: the folder is erased when the displayed content changes (new article) and when the view disappears; `.quickLookPreview` closes when its URL becomes nil.
 
 ## Risks / Trade-offs
 
-- [Le gestionnaire de messages reçoit des données d'une page de flux] → seul le script de l'app, dans son propre monde, peut écrire sur ce canal ; le message est quand même validé (index dans les bornes, adresses filtrées par `quickLookImages`).
-- [Images lourdes ou nombreuses] → limite de 50 images et 20 Mo par image ; l'image cliquée est téléchargée d'abord pour que Coup d'œil s'ouvre vite.
-- [Images `srcset` ou chargées tardivement] → `currentSrc` donne la source réellement affichée.
-- [Le clic dans la vue web pourrait aussi sélectionner du texte] → le script ne bloque pas l'événement, la sélection reste possible.
-- [Une image dont la source change après le chargement (chargement différé) n'est pas vue par l'écouteur de clics] → l'écouteur lit `currentSrc` au moment du clic, pas au chargement.
+- [The message handler receives data from a feed page] → only the app's script, in its own world, can write on this channel; the message is still validated (index within bounds, addresses filtered by `quickLookImages`).
+- [Heavy or numerous images] → limit of 50 images and 20 MB per image; the clicked image is downloaded first so that Quick Look opens quickly.
+- [`srcset` or lazily loaded images] → `currentSrc` gives the source actually displayed.
+- [The click in the web view could also select text] → the script does not block the event, selection stays possible.
+- [An image whose source changes after loading (lazy loading) is not seen by the click listener] → the listener reads `currentSrc` at the time of the click, not at load.

@@ -2,25 +2,25 @@
 
 ## Why
 
-Les images d'un article (schémas, captures, graphiques) sont limitées à la largeur de la colonne de lecture, souvent trop petite pour les lire. Il faut aujourd'hui ouvrir l'article dans le navigateur pour les agrandir. Coup d'œil (Quick Look) est la manière macOS de regarder une image en grand, et de passer aux suivantes.
+The images of an article (diagrams, screenshots, charts) are limited to the width of the reading column, often too small to read them. Today you have to open the article in the browser to enlarge them. Quick Look is the macOS way to view an image large, and to move on to the next ones.
 
 ## What Changes
 
-- Cliquer sur une image de l'article l'ouvre dans Coup d'œil, en grand. Les autres images de l'article y sont parcourables avec les flèches.
-- Une image qui est aussi un lien garde son comportement de lien : le clic ouvre le lien dans le navigateur.
-- Le contenu des flux reste sans script : le clic est détecté par un script de l'app, isolé de la page, comme le surlignage de la recherche.
+- Clicking an image of the article opens it in Quick Look, large. The article's other images can be browsed there with the arrows.
+- An image that is also a link keeps its link behavior: the click opens the link in the browser.
+- Feed content stays script-free: the click is detected by an app script, isolated from the page, like the search highlighting.
 
 ## Capabilities
 
 ### New Capabilities
 
 ### Modified Capabilities
-- `article-reading`: ajout d'une exigence « Agrandir une image avec Coup d'œil ». « Afficher un article » ne change pas : aucun script de l'article ne s'exécute.
+- `article-reading`: addition of an "Enlarge an image with Quick Look" requirement. "Display an article" does not change: no article script runs.
 
 ## Impact
 
-- `App/HTMLView.swift` : un script utilisateur dans le monde de l'app et un gestionnaire de messages sur la `WebPage`, et l'affichage de Coup d'œil (`.quickLookPreview`).
-- Téléchargement des images de l'article vers un dossier temporaire, effacé au changement d'article.
-- `CairnCore` : une fonction pure qui choisit les adresses d'images acceptées et leur nom de fichier, avec ses tests.
-- Aucune dépendance ajoutée.
-- Hors périmètre : enregistrer ou partager une image depuis Cairn (Coup d'œil propose déjà de l'ouvrir dans Aperçu), vidéos.
+- `App/HTMLView.swift`: a user script in the app's world and a message handler on the `WebPage`, and the display of Quick Look (`.quickLookPreview`).
+- Download of the article's images to a temporary folder, erased when the article changes.
+- `CairnCore`: a pure function that chooses the accepted image addresses and their file name, with its tests.
+- No dependency added.
+- Out of scope: saving or sharing an image from Cairn (Quick Look already offers to open it in Preview), videos.

@@ -1,17 +1,17 @@
 ## ADDED Requirements
 
-### Requirement: Notifier les nouveaux articles d'un abonnement
-Le système SHALL permettre d'activer, depuis le menu contextuel d'un ou plusieurs abonnements, « Notifier les nouveaux articles » (désactivé par défaut). Après un rafraîchissement, chaque abonnement ainsi réglé qui a reçu de nouveaux articles MUST poster une notification portant son nom et le titre de l'article, ou leur nombre s'il y en a plusieurs. Un clic sur la notification SHALL afficher cet abonnement. L'ajout d'un abonnement MUST NOT notifier.
+### Requirement: Notify of a subscription's new articles
+The system SHALL allow enabling, from the context menu of one or several subscriptions, "Notify of new articles" (off by default). After a refresh, each subscription so set that received new articles MUST post a notification carrying its name and the article's title, or their number if there are several. A click on the notification SHALL display that subscription. Adding a subscription MUST NOT notify.
 
-#### Scenario: Un nouvel article
-- **GIVEN** l'abonnement « Blog » est réglé pour notifier
-- **WHEN** un rafraîchissement lui ajoute l'article « Sortie 2.0 »
-- **THEN** une notification « Blog » annonce « Sortie 2.0 »
+#### Scenario: One new article
+- **GIVEN** the subscription "Blog" is set to notify
+- **WHEN** a refresh adds the article "Release 2.0" to it
+- **THEN** a "Blog" notification announces "Release 2.0"
 
-#### Scenario: Abonnement non réglé
-- **WHEN** un rafraîchissement ajoute des articles à un abonnement non réglé pour notifier
-- **THEN** aucune notification n'est postée
+#### Scenario: Subscription not set
+- **WHEN** a refresh adds articles to a subscription not set to notify
+- **THEN** no notification is posted
 
-#### Scenario: Clic sur la notification
-- **WHEN** l'utilisateur clique sur la notification de « Blog »
-- **THEN** Cairn passe au premier plan et affiche l'abonnement « Blog »
+#### Scenario: Click on the notification
+- **WHEN** the user clicks the "Blog" notification
+- **THEN** Cairn comes to the foreground and displays the "Blog" subscription

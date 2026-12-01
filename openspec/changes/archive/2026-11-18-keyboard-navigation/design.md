@@ -2,26 +2,26 @@
 
 ## Context
 
-`ArticleListView` gère déjà Espace et N avec `list.onKeyPress(keys:)` quand la liste a le focus, en sélectionnant l'article comme un clic (la sélection mémorisée le marque lu) et en défilant avec `ScrollViewProxy`. `Library.nextUnread(after:in:)` porte la logique, testée dans CairnCore. « Garder » passe par `Library.keep(_:in:)` et `KeepButton.unkeep(_:confirming:)`, dont la confirmation (`unkeepConfirmation`) est déjà branchée sur la liste. Voir proposal.md pour la motivation.
+`ArticleListView` already handles Space and N with `list.onKeyPress(keys:)` when the list has focus, selecting the article like a click (the remembered selection marks it read) and scrolling with `ScrollViewProxy`. `Library.nextUnread(after:in:)` carries the logic, tested in CairnCore. "Keep" goes through `Library.keep(_:in:)` and `KeepButton.unkeep(_:confirming:)`, whose confirmation (`unkeepConfirmation`) is already wired to the list. See proposal.md for the motivation.
 
 ## Goals / Non-Goals
 
 **Goals:**
-- Réutiliser le chemin d'Espace et N, et celui du bouton Garder, sans nouvelle donnée.
+- Reuse the path of Space and N, and that of the Keep button, with no new data.
 
 **Non-Goals:**
-- Touches actives quand le focus est dans l'article (la vue web garde ses propres touches, comme pour Espace).
+- Keys active when the focus is in the article (the web view keeps its own keys, as for Space).
 
 ## Decisions
 
-- **Logique pure dans CairnCore** : `Library.neighbor(of:in:offset:)` renvoie l'article à `offset` (+1 ou −1) de l'article courant dans la liste, le premier quand il n'y a pas d'article courant (quelle que soit la direction), nil au bout. `Library.lastUsedCairn(context:)` renvoie le cairn de l'article de plus grand `keptAt`, sinon le premier cairn par nom. Testables sans interface, comme `nextUnread`.
-- **`k` descend, `j` remonte** : choix de l'utilisateur, inverse de la convention vim ; `k` appelle `neighbor` avec +1, `j` avec −1.
-- **Une seule gestion des touches** : `onKeyPress(keys: [.space, "n", "j", "k", "s"])` avec un `switch` sur la touche. `j`/`k` sélectionnent et font défiler comme `openNextUnread`, et sonnent au bout de la liste.
-- **Le dernier cairn se déduit, sans réglage stocké** : `keptAt` est déjà posé à chaque fois qu'on garde ; l'article gardé le plus récemment désigne le cairn. Alternative écartée : mémoriser le dernier cairn dans `@AppStorage`, qui duplique une information déjà là et se périme quand un cairn est supprimé.
-- **`s` agit sur l'article affiché seul** : avec plusieurs articles sélectionnés, la touche est ignorée (le menu Article et ⇧⌘L restent là pour une sélection). Retirer passe par `KeepButton.unkeep`, donc la même confirmation.
-- **Touches sans modificateur, seulement quand la liste a le focus** : aucun conflit avec le champ de recherche ni la note, qui ont le focus quand on y tape.
+- **Pure logic in CairnCore**: `Library.neighbor(of:in:offset:)` returns the article at `offset` (+1 or −1) from the current article in the list, the first when there is no current article (whatever the direction), nil at the end. `Library.lastUsedCairn(context:)` returns the cairn of the article with the greatest `keptAt`, otherwise the first cairn by name. Testable without an interface, like `nextUnread`.
+- **`k` goes down, `j` goes up**: user's choice, the inverse of the vim convention; `k` calls `neighbor` with +1, `j` with −1.
+- **A single key handler**: `onKeyPress(keys: [.space, "n", "j", "k", "s"])` with a `switch` on the key. `j`/`k` select and scroll like `openNextUnread`, and sound at the end of the list.
+- **The last cairn is deduced, with no stored setting**: `keptAt` is already set each time something is kept; the most recently kept article designates the cairn. Alternative rejected: remembering the last cairn in `@AppStorage`, which duplicates information already there and goes stale when a cairn is deleted.
+- **`s` acts on the single displayed article**: with several articles selected, the key is ignored (the Article menu and ⇧⌘L remain for a selection). Removal goes through `KeepButton.unkeep`, hence the same confirmation.
+- **Keys without modifier, only when the list has focus**: no conflict with the search field or the note, which have focus when typing in them.
 
 ## Risks / Trade-offs
 
-- [Le dernier cairn utilisé surprend si l'article le plus récemment gardé a été déplacé à la main dans un autre cairn] → `keep(_:in:)` ne change pas `keptAt` lors d'un déplacement, donc le cairn retenu reste celui où l'on a gardé en dernier ; comportement documenté dans la spec par « l'article gardé le plus récemment ».
-- [Clavier non QWERTY/AZERTY] → `j`, `k`, `s` sont aux mêmes caractères ; `onKeyPress` compare le caractère produit, pas la position.
+- [The last used cairn surprises if the most recently kept article was moved by hand to another cairn] → `keep(_:in:)` does not change `keptAt` during a move, so the retained cairn stays the one where something was last kept; behavior documented in the spec by "the most recently kept article".
+- [Non-QWERTY/AZERTY keyboard] → `j`, `k`, `s` are at the same characters; `onKeyPress` compares the produced character, not the position.

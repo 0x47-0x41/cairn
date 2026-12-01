@@ -1,10 +1,10 @@
 # Tasks
 
-## 1. Lien
+## 1. Link
 
-- [x] 1.1 `Library.address(fromFeedLink:)` pour `feed:https://…` et `feed://…` ; test
-- [x] 1.2 Schéma `feed` dans `project.yml` ; `onOpenURL` pré-remplit et ouvre « Ajouter un abonnement » ; vérifier avec `open feed://…` dans Cairn Dev
+- [x] 1.1 `Library.address(fromFeedLink:)` for `feed:https://…` and `feed://…`; test
+- [x] 1.2 `feed` scheme in `project.yml`; `onOpenURL` pre-fills and opens "Add Subscription"; verify with `open feed://…` in Cairn Dev
 
-## 2. Intégration
+## 2. Integration
 
-- [x] 2.1 `swift test` vert et `BUILD SUCCEEDED`
+- [x] 2.1 `swift test` green and `BUILD SUCCEEDED`

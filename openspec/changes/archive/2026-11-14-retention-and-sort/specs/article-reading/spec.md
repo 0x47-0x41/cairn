@@ -1,32 +1,32 @@
 ## MODIFIED Requirements
 
-### Requirement: Purger les articles non gardés
-Le système SHALL supprimer automatiquement, au lancement, les articles non gardés dont la date de publication dépasse la durée de conservation réglée (« Conserver les articles non gardés » : 7, 14 ou 30 jours, 2, 3 ou 6 mois, 1 an ; 30 jours par défaut). Les articles gardés MUST NOT être purgés.
+### Requirement: Purge unkept articles
+The system SHALL automatically delete, at launch, unkept articles whose publication date exceeds the configured retention period ("Retain unkept articles": 7, 14 or 30 days, 2, 3 or 6 months, 1 year; 30 days by default). Kept articles MUST NOT be purged.
 
-#### Scenario: Article ancien non gardé
-- **GIVEN** la durée de conservation est de 30 jours
-- **WHEN** l'application démarre et qu'un article non gardé a plus de 30 jours
-- **THEN** cet article est supprimé
+#### Scenario: Old unkept article
+- **GIVEN** the retention period is 30 days
+- **WHEN** the application starts and an unkept article is more than 30 days old
+- **THEN** that article is deleted
 
-#### Scenario: Article ancien gardé
-- **WHEN** l'application démarre et qu'un article gardé dépasse la durée de conservation
-- **THEN** cet article est conservé
+#### Scenario: Old kept article
+- **WHEN** the application starts and a kept article exceeds the retention period
+- **THEN** that article is kept
 
-#### Scenario: Durée allongée
-- **GIVEN** la durée de conservation est de 3 mois
-- **WHEN** l'application démarre et qu'un article non gardé a 45 jours
-- **THEN** cet article est conservé
+#### Scenario: Extended period
+- **GIVEN** the retention period is 3 months
+- **WHEN** the application starts and an unkept article is 45 days old
+- **THEN** that article is kept
 
 ## ADDED Requirements
 
-### Requirement: Ordre des articles
-Le système SHALL proposer dans le menu Présentation « Ordre des articles » : « Plus récents d'abord » (par défaut) ou « Plus anciens d'abord ». Le choix MUST s'appliquer à toutes les listes d'articles et être conservé entre les lancements.
+### Requirement: Article order
+The system SHALL offer in the View menu "Article Order": "Newest First" (default) or "Oldest First". The choice MUST apply to all article lists and be kept between launches.
 
-#### Scenario: Plus anciens d'abord
-- **WHEN** l'utilisateur choisit « Plus anciens d'abord »
-- **THEN** la liste affichée commence par l'article le plus ancien
+#### Scenario: Oldest first
+- **WHEN** the user chooses "Oldest First"
+- **THEN** the displayed list starts with the oldest article
 
 #### Scenario: Cairn
-- **GIVEN** l'ordre est « Plus anciens d'abord »
-- **WHEN** l'utilisateur affiche un cairn
-- **THEN** ses articles commencent par le premier gardé
+- **GIVEN** the order is "Oldest First"
+- **WHEN** the user displays a cairn
+- **THEN** its articles start with the first one kept

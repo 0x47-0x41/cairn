@@ -2,64 +2,64 @@
 
 ## Purpose
 
-Permet de survoler rapidement les articles reçus, de les lire avec le contenu fourni par le flux ou dans le navigateur, et laisse s'effacer ce qui n'a pas été gardé.
+Lets the user quickly skim received articles, read them with the content provided by the feed or in the browser, and lets whatever has not been kept fade away.
 
 ## ADDED Requirements
 
-### Requirement: Lister les articles
-Le système SHALL afficher les articles de l'abonnement sélectionné, ou de tous les abonnements via une vue « Tous les articles », du plus récent au plus ancien. Chaque article MUST montrer son titre, sa source, sa date et s'il est lu ou non.
+### Requirement: List articles
+The system SHALL display the articles of the selected subscription, or of all subscriptions through an "All articles" view, from newest to oldest. Each article MUST show its title, its source, its date and whether it is read or not.
 
-#### Scenario: Vue de tous les articles
-- **WHEN** l'utilisateur sélectionne « Tous les articles »
-- **THEN** les articles de tous les abonnements sont listés du plus récent au plus ancien
+#### Scenario: All articles view
+- **WHEN** the user selects "All articles"
+- **THEN** the articles of all subscriptions are listed from newest to oldest
 
-#### Scenario: Vue d'un abonnement
-- **WHEN** l'utilisateur sélectionne un abonnement
-- **THEN** seuls les articles de cet abonnement sont listés
+#### Scenario: Single subscription view
+- **WHEN** the user selects a subscription
+- **THEN** only the articles of that subscription are listed
 
-### Requirement: Filtrer les non lus
-Le système SHALL permettre de n'afficher que les articles non lus dans la liste courante.
+### Requirement: Filter unread
+The system SHALL allow displaying only unread articles in the current list.
 
-#### Scenario: Filtre activé
-- **WHEN** l'utilisateur active le filtre « Non lus »
-- **THEN** seuls les articles non lus de la liste courante sont affichés
+#### Scenario: Filter enabled
+- **WHEN** the user enables the "Unread" filter
+- **THEN** only the unread articles of the current list are displayed
 
-### Requirement: Afficher un article
-Le système SHALL afficher le titre, la source, la date et le contenu fourni par le flux de l'article sélectionné, mis en forme (HTML rendu). Le contenu MUST être affiché sans exécuter de script ni charger de contenu distant autre que les images.
+### Requirement: Display an article
+The system SHALL display the title, source, date and feed-provided content of the selected article, formatted (rendered HTML). The content MUST be displayed without running any script or loading any remote content other than images.
 
-#### Scenario: Sélection d'un article
-- **WHEN** l'utilisateur sélectionne un article
-- **THEN** son contenu s'affiche dans le panneau de lecture
+#### Scenario: Selecting an article
+- **WHEN** the user selects an article
+- **THEN** its content is displayed in the reading pane
 
-#### Scenario: Article sans contenu
-- **WHEN** l'article sélectionné n'a ni contenu ni résumé dans le flux
-- **THEN** le panneau indique qu'aucun contenu n'est disponible et propose de l'ouvrir dans le navigateur
+#### Scenario: Article without content
+- **WHEN** the selected article has neither content nor summary in the feed
+- **THEN** the pane indicates that no content is available and offers to open it in the browser
 
-### Requirement: État lu / non lu
-Le système SHALL marquer un article comme lu quand il est affiché, et MUST permettre de le remettre manuellement en non lu ou de marquer tous les articles de la liste courante comme lus.
+### Requirement: Read / unread state
+The system SHALL mark an article as read when it is displayed, and MUST allow setting it back to unread manually or marking all articles of the current list as read.
 
-#### Scenario: Lecture d'un article
-- **WHEN** l'utilisateur affiche un article non lu
-- **THEN** l'article est marqué lu et le compteur de non lus de son abonnement diminue
+#### Scenario: Reading an article
+- **WHEN** the user displays an unread article
+- **THEN** the article is marked read and the unread counter of its subscription decreases
 
-#### Scenario: Tout marquer comme lu
-- **WHEN** l'utilisateur choisit « Tout marquer comme lu » sur la liste courante
-- **THEN** tous les articles de cette liste deviennent lus
+#### Scenario: Mark all as read
+- **WHEN** the user chooses "Mark all as read" on the current list
+- **THEN** all articles in that list become read
 
-### Requirement: Ouvrir dans le navigateur
-Le système SHALL permettre d'ouvrir le lien de l'article dans le navigateur par défaut.
+### Requirement: Open in the browser
+The system SHALL allow opening the article's link in the default browser.
 
-#### Scenario: Ouverture
-- **WHEN** l'utilisateur demande à ouvrir l'article dans le navigateur
-- **THEN** le navigateur par défaut s'ouvre sur le lien de l'article
+#### Scenario: Opening
+- **WHEN** the user asks to open the article in the browser
+- **THEN** the default browser opens on the article's link
 
-### Requirement: Purger les articles non gardés
-Le système SHALL supprimer automatiquement les articles non gardés dont la date de publication remonte à plus de 30 jours. Les articles gardés MUST NOT être purgés.
+### Requirement: Purge unkept articles
+The system SHALL automatically delete unkept articles whose publication date is more than 30 days old. Kept articles MUST NOT be purged.
 
-#### Scenario: Article ancien non gardé
-- **WHEN** l'application démarre et qu'un article non gardé a plus de 30 jours
-- **THEN** cet article est supprimé
+#### Scenario: Old unkept article
+- **WHEN** the application starts and an unkept article is more than 30 days old
+- **THEN** that article is deleted
 
-#### Scenario: Article ancien gardé
-- **WHEN** l'application démarre et qu'un article gardé a plus de 30 jours
-- **THEN** cet article est conservé
+#### Scenario: Old kept article
+- **WHEN** the application starts and a kept article is more than 30 days old
+- **THEN** that article is preserved

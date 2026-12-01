@@ -1,14 +1,14 @@
 ## ADDED Requirements
 
-### Requirement: Vue « Aujourd'hui »
-Le système SHALL proposer dans la barre latérale, sous « Tous les articles », une entrée « Aujourd'hui » qui affiche les articles de tous les abonnements publiés depuis minuit (heure locale), avec à côté le nombre de ces articles non lus, sans nombre quand il n'y en a aucun. Cette vue MUST se comporter comme « Tous les articles » pour la recherche, le filtre « Non lus », l'ordre et le prochain non lu.
+### Requirement: "Today" view
+The system SHALL offer in the sidebar, under "All articles", a "Today" entry that displays the articles of all subscriptions published since midnight (local time), with next to it the number of those articles that are unread, with no number when there are none. This view MUST behave like "All articles" for search, the "Unread" filter, order and next unread.
 
-#### Scenario: Articles du jour
-- **GIVEN** un article publié ce matin et un autre hier soir
-- **WHEN** l'utilisateur sélectionne « Aujourd'hui »
-- **THEN** seul l'article de ce matin est affiché
+#### Scenario: Articles of the day
+- **GIVEN** an article published this morning and another last night
+- **WHEN** the user selects "Today"
+- **THEN** only this morning's article is displayed
 
-#### Scenario: Compteur
-- **GIVEN** trois articles publiés aujourd'hui, dont deux non lus
-- **WHEN** l'utilisateur regarde la barre latérale
-- **THEN** « Aujourd'hui » affiche 2
+#### Scenario: Counter
+- **GIVEN** three articles published today, two of them unread
+- **WHEN** the user looks at the sidebar
+- **THEN** "Today" shows 2

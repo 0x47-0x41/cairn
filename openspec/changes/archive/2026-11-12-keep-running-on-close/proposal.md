@@ -2,26 +2,26 @@
 
 ## Why
 
-Fermer la fenêtre de Cairn quitte l'application. Le résumé quotidien ne peut alors plus se produire à l'heure prévue, et rouvrir Cairn relance tout le démarrage. Sur Mac, l'usage attendu d'une app de ce type (comme Mail) est qu'elle reste active sans fenêtre et ne s'arrête que sur ⌘Q.
+Closing Cairn's window quits the application. The daily digest can then no longer be produced at the scheduled time, and reopening Cairn replays the whole startup. On a Mac, the expected behavior of an app of this kind (like Mail) is that it stays active without a window and only stops on ⌘Q.
 
 ## What Changes
 
-- Fermer la fenêtre principale ne quitte plus l'application : elle reste dans le Dock et continue de tourner.
-- Cliquer sur l'icône du Dock (ou relancer l'app) rouvre la fenêtre principale.
-- ⌘Q (Cairn > Quitter Cairn) quitte toujours l'application, en enregistrant les modifications en cours.
-- Le travail de démarrage (préparation du cairn, purge, actualisation, programmation du résumé quotidien) ne s'exécute qu'une fois par lancement, même si la fenêtre est fermée puis rouverte.
-- Le résumé quotidien est produit à l'heure réglée tant que l'app tourne, fenêtre ouverte ou non.
-- Hors périmètre : icône dans la barre des menus, lancement à l'ouverture de session, actualisation automatique à la réouverture de la fenêtre.
+- Closing the main window no longer quits the application: it stays in the Dock and keeps running.
+- Clicking the Dock icon (or relaunching the app) reopens the main window.
+- ⌘Q (Cairn > Quit Cairn) still quits the application, saving the changes in progress.
+- The startup work (cairn preparation, purge, refresh, daily digest scheduling) only runs once per launch, even if the window is closed then reopened.
+- The daily digest is produced at the set time as long as the app is running, window open or not.
+- Out of scope: menu bar icon, launch at login, automatic refresh when the window is reopened.
 
 ## Capabilities
 
 ### New Capabilities
-- `app-lifecycle` : cycle de vie de l'application — fermeture de la fenêtre, réouverture, sortie, démarrage unique.
+- `app-lifecycle`: application lifecycle — window closing, reopening, quitting, single startup.
 
 ### Modified Capabilities
-- `daily-digest` : l'exigence « Heure du résumé quotidien » précise que le résumé est produit tant que l'app tourne, même sans fenêtre ouverte.
+- `daily-digest`: the "Daily digest time" requirement specifies that the digest is produced as long as the app is running, even with no window open.
 
 ## Impact
 
-- App : `CairnApp.swift` (délégué d'application qui garde l'app active à la fermeture de la dernière fenêtre), `AppState.swift` (`launch()` exécuté une seule fois).
-- Aucune nouvelle dépendance, aucun changement de `CairnCore` ni des données.
+- App: `CairnApp.swift` (application delegate that keeps the app active when the last window closes), `AppState.swift` (`launch()` executed only once).
+- No new dependency, no change to `CairnCore` or to the data.

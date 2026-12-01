@@ -2,28 +2,28 @@
 
 ## Why
 
-« Surligner » ne laisse aucune trace dans l'article : en le rouvrant, on ne voit pas ce qu'on avait retenu, alors que le mot promet une surbrillance. Et l'action n'existe que dans le menu Édition (⇧⌘H), où il faut la chercher.
+"Highlight" leaves no trace in the article: when reopening it, you cannot see what you kept, although the word promises a highlight. And the action only exists in the Edit menu (⇧⌘H), where you have to look for it.
 
 ## What Changes
 
-- Les passages cités dans la note (blocs `> …`) restent surlignés dans l'article, d'une couleur distincte de celle de la recherche. La note reste la seule source : effacer ou modifier une citation retire sa surbrillance, sans rien stocker de plus.
-- Un bouton « Surligner » (surligneur) rejoint la barre d'outils du lecteur, avec la même règle que le menu : direct avec un cairn ou sur un article gardé, menu des cairns sinon. Il est grisé sans article, comme les autres boutons de lecture.
-- Une note vide indique le geste : « Sélectionnez un passage puis ⇧⌘H pour le citer ici ».
-- Remplace l'exigence « le passage MUST NOT rester surligné dans l'article ».
+- Passages quoted in the note (`> …` blocks) stay highlighted in the article, in a color distinct from the search one. The note remains the only source: erasing or editing a quote removes its highlight, with nothing more stored.
+- A "Highlight" button (highlighter) joins the reader toolbar, with the same rule as the menu: direct with one cairn or on a kept article, cairn menu otherwise. It is grayed out without an article, like the other reading buttons.
+- An empty note hints at the gesture: "Select a passage then ⇧⌘H to quote it here".
+- Replaces the requirement "the passage MUST NOT stay highlighted in the article".
 
 ## Capabilities
 
 ### New Capabilities
 
-Aucune.
+None.
 
 ### Modified Capabilities
 
-- `cairn` : les passages cités restent surlignés dans l'article ; « Surligner » dans la barre d'outils ; indication dans la note vide.
+- `cairn`: quoted passages stay highlighted in the article; "Highlight" in the toolbar; hint in the empty note.
 
 ## Impact
 
-- `CairnCore/Sources/CairnCore/Library.swift` : extraction des citations d'une note (fonction pure, testée).
-- `App/HTMLView.swift` : script qui surligne les citations dans la page, à travers les nœuds texte.
-- `App/ArticleDetailView.swift` : passe les citations au lecteur, bouton dans `ReaderToolbar` (et sa version grisée), indication dans la note de `KeptEditor`.
-- Pas de changement de modèle ni de migration.
+- `CairnCore/Sources/CairnCore/Library.swift`: extraction of the quotes of a note (pure, tested function).
+- `App/HTMLView.swift`: script that highlights the quotes in the page, across text nodes.
+- `App/ArticleDetailView.swift`: passes the quotes to the reader, button in `ReaderToolbar` (and its grayed-out version), hint in the note of `KeptEditor`.
+- No model change or migration.

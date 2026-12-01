@@ -2,45 +2,45 @@
 
 ## Context
 
-- `AppState.launch()` lance une boucle qui vérifie chaque minute `DigestSettings.isDue` puis appelle `makeDigest()`. Cette fonction note la tentative (`digestLastAttempt`) avant même de rafraîchir, quel que soit le résultat.
-- Sur Mac, l'app continue de tourner fenêtre fermée (`AppDelegate`), donc la boucle suffit à produire le résumé. Il ne manque que la notification.
-- Sur iOS, l'app est suspendue en arrière-plan, et la boucle s'arrête avec elle.
-- Les deux moteurs ont des contraintes différentes. Ollama est un appel HTTP, faisable en arrière-plan dans le temps accordé. Le modèle d'Apple (FoundationModels) n'est pas garanti hors premier plan.
+- `AppState.launch()` starts a loop that checks `DigestSettings.isDue` every minute then calls `makeDigest()`. This function records the attempt (`digestLastAttempt`) even before refreshing, whatever the result.
+- On Mac, the app keeps running with its window closed (`AppDelegate`), so the loop is enough to produce the digest. Only the notification is missing.
+- On iOS, the app is suspended in the background, and the loop stops with it.
+- The two engines have different constraints. Ollama is an HTTP call, feasible in the background within the allotted time. Apple's model (FoundationModels) is not guaranteed outside the foreground.
 
 ## Goals / Non-Goals
 
 **Goals:**
-- Réutiliser `refresh()` et `makeDigest()` tels quels depuis une tâche d'arrière-plan iOS.
-- Une seule notification par résumé automatique, avec un lien profond vers ce résumé.
+- Reuse `refresh()` and `makeDigest()` as is from an iOS background task.
+- A single notification per automatic digest, with a deep link to that digest.
 
 **Non-Goals:**
-- Lancer Cairn à l'ouverture de session sur Mac, ou produire le résumé quand l'app est quittée.
-- Notifier les nouveaux articles : seul le résumé quotidien déclenche une notification.
-- Notifications distantes (push) ou serveur : tout reste sur l'appareil.
+- Launching Cairn at login on Mac, or producing the digest when the app is quit.
+- Notifying new articles: only the daily digest triggers a notification.
+- Remote (push) notifications or a server: everything stays on the device.
 
 ## Decisions
 
-1. **Deux tâches iOS sur la `WindowGroup`.** `.backgroundTask(.appRefresh("dev.cairn.refresh"))` rafraîchit les abonnements, environ toutes les heures. `.backgroundTask(.processingTask("dev.cairn.digest"))` produit le résumé : il rafraîchit, résume s'il est dû, enregistre. Les deux sont reprogrammées au passage en arrière-plan et à la fin de chaque tâche. La tâche du résumé part au plus tôt à l'heure réglée (tout de suite s'il est dû), avec réseau requis mais sans exiger la recharge.
-   - *Pourquoi pas une seule actualisation :* elle dure environ 30 s, et le modèle d'Apple est bien plus lent en arrière-plan qu'au premier plan. Mesuré sur iPad : 11 s au premier plan, plus de 25 s en arrière-plan pour 4 articles, donc coupé. Sur iPhone : 26 s, de justesse.
-   - *Compromis :* iOS lance une tâche de traitement quand l'appareil est au repos. Le résumé arrive donc souvent un peu après l'heure réglée, pas à la minute près.
-2. **Une tentative en arrière-plan ne compte que si le moteur a réellement pu travailler.** `makeDigest()` ne notera plus la tentative en premier : il la notera après l'appel au moteur, qu'il réussisse ou échoue pour une raison « normale » (Ollama injoignable, erreur du modèle). Une indisponibilité liée à l'arrière-plan ne la note pas : modèle d'Apple refusé hors premier plan, ou temps accordé expiré. Le rattrapage au retour dans l'app s'en charge alors.
-   - *Alternative :* forcer Ollama en arrière-plan et toujours différer le modèle d'Apple. C'est plus simple, mais cela supposerait le comportement d'Apple sans le vérifier.
-3. **Notification locale (`UNUserNotificationCenter`), envoyée par `makeDigest()` quand trois conditions sont réunies :** le résumé n'est pas manuel, il a réussi, et la scène n'est pas active (Mac : `NSApp.isActive == false` ; iOS : `scenePhase != .active`). Le titre est « Ton résumé du jour est prêt », le corps reprend la première ligne utile du résumé, et `userInfo` contient l'identifiant du résumé.
-4. **Lien profond :** le délégué de notifications enregistre l'identifiant dans `AppState`. `ContentView` sélectionne alors l'entrée « Résumés quotidiens » et le résumé, comme le fait déjà la sélection mémorisée par entrée. Sur Mac, l'action rouvre aussi la fenêtre (`openWindow(id: "main")`).
-5. **Réglage `DigestSettings.notifyKey`, désactivé par défaut.** La demande d'autorisation (`requestAuthorization(options: [.alert, .sound])`) n'a lieu qu'au moment où l'utilisateur active l'interrupteur, pas au lancement.
+1. **Two iOS tasks on the `WindowGroup`.** `.backgroundTask(.appRefresh("dev.cairn.refresh"))` refreshes the subscriptions, about every hour. `.backgroundTask(.processingTask("dev.cairn.digest"))` produces the digest: it refreshes, summarizes if due, saves. Both are rescheduled when going to the background and at the end of each task. The digest task starts at the earliest at the set time (immediately if due), with network required but without requiring charging.
+   - *Why not a single refresh:* it lasts about 30 s, and Apple's model is much slower in the background than in the foreground. Measured on iPad: 11 s in the foreground, more than 25 s in the background for 4 articles, so cut off. On iPhone: 26 s, just barely.
+   - *Trade-off:* iOS launches a processing task when the device is idle. The digest therefore often arrives a little after the set time, not to the minute.
+2. **A background attempt only counts if the engine could actually work.** `makeDigest()` will no longer record the attempt first: it will record it after the call to the engine, whether it succeeds or fails for a "normal" reason (Ollama unreachable, model error). An unavailability linked to the background does not record it: Apple's model refused outside the foreground, or allotted time expired. The catch-up on return to the app then takes care of it.
+   - *Alternative:* force Ollama in the background and always defer Apple's model. It is simpler, but it would assume Apple's behavior without verifying it.
+3. **Local notification (`UNUserNotificationCenter`), sent by `makeDigest()` when three conditions are met:** the digest is not manual, it succeeded, and the scene is not active (Mac: `NSApp.isActive == false`; iOS: `scenePhase != .active`). The title is "Your daily digest is ready", the body takes the first useful line of the digest, and `userInfo` contains the digest identifier.
+4. **Deep link:** the notification delegate records the identifier in `AppState`. `ContentView` then selects the "Daily digests" entry and the digest, as the per-entry remembered selection already does. On Mac, the action also reopens the window (`openWindow(id: "main")`).
+5. **`DigestSettings.notifyKey` setting, off by default.** The permission request (`requestAuthorization(options: [.alert, .sound])`) only happens when the user turns the switch on, not at launch.
 
 ## Risks / Trade-offs
 
-- **[Risque]** iOS accorde du temps d'arrière-plan selon l'usage de l'app, et parfois pas du tout. → Le rattrapage au retour dans l'app reste en place, et la spec ne promet aucune heure.
-- **[Risque]** Même une tâche de traitement peut expirer sur un très long prompt. → `expirationHandler` annule la tâche sans noter la tentative, et le résumé est refait au premier plan.
-- **[Risque]** L'enregistrement SwiftData en arrière-plan peut être interrompu. → Enregistrer avant de finir la tâche, comme le fait déjà le passage en `.background`.
-- **[Compromis]** Pas de notification quand l'app est au premier plan, pour ne pas faire doublon avec la liste des résumés qui se met à jour.
+- **[Risk]** iOS grants background time depending on app usage, and sometimes none at all. → The catch-up on return to the app stays in place, and the spec promises no time.
+- **[Risk]** Even a processing task can expire on a very long prompt. → `expirationHandler` cancels the task without recording the attempt, and the digest is redone in the foreground.
+- **[Risk]** The SwiftData save in the background can be interrupted. → Save before finishing the task, as the switch to `.background` already does.
+- **[Trade-off]** No notification when the app is in the foreground, so as not to duplicate the digests list that updates.
 
 ## Migration Plan
 
-- Aucune migration de données : le réglage est désactivé par défaut et la clé `digestLastAttempt` ne change pas.
-- Retour arrière : retirer la tâche d'arrière-plan suffit à revenir au comportement actuel.
+- No data migration: the setting is off by default and the `digestLastAttempt` key does not change.
+- Rollback: removing the background task is enough to return to the current behavior.
 
 ## Open Questions
 
-- Résolu : FoundationModels répond en arrière-plan, mais trop lentement pour une actualisation (voir décision 1).
+- Resolved: FoundationModels responds in the background, but too slowly for a refresh (see decision 1).

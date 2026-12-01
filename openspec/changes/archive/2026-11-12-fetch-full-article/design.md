@@ -2,56 +2,56 @@
 
 ## Context
 
-- `Article.content` contient le HTML fourni par le flux. `HTMLView` l'affiche avec WebKit (`WebPage`), sans JavaScript ; seules les images distantes sont chargées, et les liens s'ouvrent dans le navigateur.
-- `Library.isExcerpt` juge qu'un contenu est un extrait s'il fait moins de 500 caractères de texte. `articleSummaryPrompt` et `digestPrompt` lisent `content`.
-- `FeedIconFetcher.download` sait déjà télécharger une page en HTTP(S), avec une limite de taille.
-- Le schéma SwiftData est compatible CloudKit : chaque propriété a une valeur par défaut ou est optionnelle.
+- `Article.content` contains the HTML provided by the feed. `HTMLView` displays it with WebKit (`WebPage`), without JavaScript; only remote images are loaded, and links open in the browser.
+- `Library.isExcerpt` judges that content is an excerpt if it has fewer than 500 characters of text. `articleSummaryPrompt` and `digestPrompt` read `content`.
+- `FeedIconFetcher.download` already knows how to download a page over HTTP(S), with a size limit.
+- The SwiftData schema is CloudKit-compatible: every property has a default value or is optional.
 
 ## Goals / Non-Goals
 
 **Goals:**
-- Une extraction fiable sur la plupart des sites d'actualité et des blogs, sans écrire d'heuristique maison.
-- Le même rendu et les mêmes protections que le contenu du flux.
+- Reliable extraction on most news sites and blogs, without writing a home-grown heuristic.
+- The same rendering and the same protections as the feed content.
 
 **Non-Goals:**
-- Les pages derrière connexion ou paywall : on ne transmet ni cookies ni identifiants.
-- Les articles sur plusieurs pages, ou les sites qui affichent leur contenu uniquement par JavaScript.
-- Charger d'office le texte intégral de tous les articles : c'est opt-in, par abonnement.
+- Pages behind a login or paywall: we pass neither cookies nor credentials.
+- Multi-page articles, or sites that display their content only through JavaScript.
+- Loading the full text of all articles by default: it is opt-in, per subscription.
 
 ## Decisions
 
-1. **Extraction avec Readability.js de Mozilla, embarqué dans l'app et exécuté dans un `WebPage` invisible.**
-   - La page est chargée comme une chaîne HTML (`load(html:baseURL:)`), avec le JavaScript de la page désactivé (`allowsContentJavaScript = false`). Notre script tourne alors dans un monde isolé (`callJavaScript(_:contentWorld:)`) : `new Readability(document).parse()`. Il en ressort `content` (HTML nettoyé), `title` et `length`.
-   - **Pourquoi :** c'est l'algorithme du mode Lecture de Firefox. Il est éprouvé, sous licence Apache 2.0, et WebKit est déjà utilisé par l'app.
-   - **Alternative écartée :** une heuristique en Swift par expressions régulières (comme `FeedIcon.declaredIcons`). Elle est fragile sur du HTML réel.
-   - **Alternative écartée :** SwiftSoup, plus un portage de Readability. C'est une dépendance de plus, et un portage à maintenir.
-2. **Téléchargement sans cookies.**
-   - Il passe par une `URLSession` éphémère (`.ephemeral`, sans cookies), avec un `User-Agent` de navigateur générique, une limite de 5 Mo et un délai de 20 s.
-   - Le HTML obtenu est passé à `WebPage`. WebKit ne fait donc aucune requête de navigation vers le site ; il ne charge que les images au rendu.
-3. **Le résultat est lui aussi passé par `HTMLView`.** Les mêmes règles s'appliquent : pas de script, liens vers le navigateur. Le HTML issu de Readability est stocké tel quel ; on ne le réinterprète pas.
-4. **Modèle de données :**
-   - `Article.fullContent: String?` et `Article.fullContentFetchedAt: Date?` ;
-   - `Feed.loadsFullContentSince: Date?`, la date d'activation de l'option (nil quand elle est désactivée), pour ne charger que les articles arrivés après ;
-   - un état d'affichage `Article.showsFeedContent: Bool = false`, pour revenir au contenu du flux et le retenir d'une consultation à l'autre.
+1. **Extraction with Mozilla's Readability.js, embedded in the app and run in an invisible `WebPage`.**
+   - The page is loaded as an HTML string (`load(html:baseURL:)`), with the page's JavaScript disabled (`allowsContentJavaScript = false`). Our script then runs in an isolated world (`callJavaScript(_:contentWorld:)`): `new Readability(document).parse()`. It returns `content` (cleaned HTML), `title` and `length`.
+   - **Why:** it is the algorithm of Firefox's Reader mode. It is proven, under the Apache 2.0 license, and WebKit is already used by the app.
+   - **Rejected alternative:** a Swift heuristic based on regular expressions (like `FeedIcon.declaredIcons`). It is fragile on real-world HTML.
+   - **Rejected alternative:** SwiftSoup, plus a port of Readability. It is one more dependency, and a port to maintain.
+2. **Download without cookies.**
+   - It goes through an ephemeral `URLSession` (`.ephemeral`, no cookies), with a generic browser `User-Agent`, a 5 MB limit and a 20 s timeout.
+   - The resulting HTML is passed to `WebPage`. WebKit therefore makes no navigation request to the site; it only loads images at render time.
+3. **The result also goes through `HTMLView`.** The same rules apply: no script, links to the browser. The HTML coming from Readability is stored as is; we do not reinterpret it.
+4. **Data model:**
+   - `Article.fullContent: String?` and `Article.fullContentFetchedAt: Date?`;
+   - `Feed.loadsFullContentSince: Date?`, the date the option was activated (nil when it is disabled), to load only the articles that arrived afterwards;
+   - a display state `Article.showsFeedContent: Bool = false`, to go back to the feed content and remember it from one viewing to the next.
 
-   Toutes ces propriétés ont une valeur par défaut. La migration SwiftData est légère, et la purge supprime le texte intégral avec l'article.
-5. **Choix du contenu utilisé.**
-   - Une fonction `Library.readableContent(_:)` renvoie le texte intégral s'il existe, sinon le contenu du flux.
-   - Elle sert à l'affichage (sauf si l'utilisateur a choisi le contenu du flux), au prompt de résumé d'article, et à l'extrait de 200 caractères du résumé quotidien.
-   - `isExcerpt` reste calculé sur le contenu effectivement résumé.
-6. **Chargement automatique :**
-   - Après `refreshAll`, on charge le texte intégral des articles des abonnements en mode automatique publiés depuis l'activation et jamais tentés (`fullContentFetchedAt` nil). Une tentative, réussie ou non, renseigne `fullContentFetchedAt`.
-   - Au plus 3 chargements à la fois, en tâche séparée qui ne retarde pas la fin du rafraîchissement.
-   - Un échec reste silencieux, et il n'y a pas de nouvelle tentative automatique.
+   All these properties have a default value. The SwiftData migration is lightweight, and the purge deletes the full text along with the article.
+5. **Choice of the content used.**
+   - A `Library.readableContent(_:)` function returns the full text if it exists, otherwise the feed content.
+   - It is used for display (unless the user chose the feed content), for the article summary prompt, and for the 200-character excerpt of the daily digest.
+   - `isExcerpt` remains computed on the content actually summarized.
+6. **Automatic loading:**
+   - After `refreshAll`, we load the full text of the articles of automatic-mode subscriptions published since activation and never attempted (`fullContentFetchedAt` nil). An attempt, successful or not, sets `fullContentFetchedAt`.
+   - At most 3 loads at a time, in a separate task that does not delay the end of the refresh.
+   - A failure stays silent, and there is no automatic retry.
 
 ## Risks / Trade-offs
 
-- **[Risque]** Readability n'extrait rien sur les pages rendues côté client. → Le message « aucun contenu principal » s'affiche, et le contenu du flux reste visible.
-- **[Risque]** Certains sites bloquent les clients qui ne sont pas des navigateurs (403). → On le traite comme un échec ordinaire, et l'utilisateur peut ouvrir l'article dans le navigateur.
-- **[Risque]** Le texte intégral des abonnements en mode automatique fait grossir la base. → C'est opt-in, et la purge de 30 jours s'applique déjà aux articles non gardés.
-- **[Compromis]** Le script embarqué (~90 Ko) est à mettre à jour de temps en temps. Sa version est épinglée dans le dépôt, avec sa licence.
+- **[Risk]** Readability extracts nothing on client-side rendered pages. → The "no main content" message is shown, and the feed content stays visible.
+- **[Risk]** Some sites block clients that are not browsers (403). → We treat it as an ordinary failure, and the user can open the article in the browser.
+- **[Risk]** The full text of automatic-mode subscriptions makes the database grow. → It is opt-in, and the 30-day purge already applies to unkept articles.
+- **[Trade-off]** The embedded script (~90 KB) has to be updated from time to time. Its version is pinned in the repository, with its license.
 
 ## Migration Plan
 
-- Nouvelles propriétés optionnelles : migration automatique, sans étape manuelle.
-- Retour arrière : les colonnes ajoutées sont ignorées par une version précédente.
+- New optional properties: automatic migration, no manual step.
+- Rollback: the added columns are ignored by a previous version.

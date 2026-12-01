@@ -2,37 +2,37 @@
 
 ## Why
 
-Beaucoup de flux ne fournissent qu'un court extrait de chaque article. Il faut alors ouvrir le navigateur pour lire la suite, et les résumés IA ne portent que sur l'extrait : l'encadré l'indique, mais le résumé reste pauvre. Récupérer la page de l'article et en extraire le contenu principal donne une vraie lecture dans Cairn et de meilleurs résumés.
+Many feeds only provide a short excerpt of each article. You then have to open the browser to read the rest, and AI summaries cover only the excerpt: the panel says so, but the summary remains thin. Fetching the article's page and extracting its main content gives real reading in Cairn and better summaries.
 
 ## What Changes
 
-- Action « Charger l'article complet » dans le panneau de lecture : Cairn télécharge la page de l'article, en extrait le texte principal (sans menus, publicités ni commentaires) et l'affiche à la place de l'extrait.
-- Le texte intégral est conservé avec l'article, comme le contenu du flux, et peut être réaffiché sans nouveau téléchargement. Une commande permet de revenir au contenu fourni par le flux.
-- Option par abonnement « Toujours charger l'article complet » : le texte intégral des nouveaux articles de cet abonnement est récupéré au rafraîchissement.
-- Les résumés d'article et le résumé quotidien utilisent le texte intégral quand il est disponible.
-- Mac, iPhone et iPad.
+- "Load the full article" action in the reading pane: Cairn downloads the article's page, extracts the main text (without menus, ads or comments) and displays it in place of the excerpt.
+- The full text is kept with the article, like the feed content, and can be displayed again without a new download. A command lets you go back to the content provided by the feed.
+- Per-subscription option "Always load full articles": the full text of the new articles of that subscription is fetched at refresh.
+- Article summaries and the daily digest use the full text when it is available.
+- Mac, iPhone and iPad.
 
 ## Capabilities
 
 ### New Capabilities
 
-- `full-article` : récupération, affichage et conservation du texte intégral d'un article à partir de sa page web, à la demande ou automatiquement par abonnement.
+- `full-article`: fetching, displaying and keeping the full text of an article from its web page, on demand or automatically per subscription.
 
 ### Modified Capabilities
 
-- `article-summary` : le résumé d'un article porte sur le texte intégral quand il est chargé, et l'encadré ne mentionne l'extrait que lorsque le résumé porte sur l'extrait.
+- `article-summary`: an article's summary covers the full text when it is loaded, and the panel mentions the excerpt only when the summary covers the excerpt.
 
 ## Impact
 
-- **CairnCore :**
-  - modèle `Article`, avec le texte intégral et sa date de récupération ;
-  - modèle `Feed`, avec l'option par abonnement ;
-  - `Library`, pour les prompts et le rafraîchissement ;
-  - extraction du contenu (nouveau module).
-- **App :**
-  - `ArticleDetailView` : action, bascule et état de chargement ;
-  - menu contextuel des abonnements dans `SidebarView` ;
-  - `AppState`, pour le chargement.
-- **Ressource embarquée :** Readability.js de Mozilla (licence Apache 2.0), exécuté par WebKit.
-- **Données :** nouvelles propriétés optionnelles. La migration SwiftData est légère et automatique, et le schéma reste compatible CloudKit.
-- **Confidentialité :** charger un article complet contacte le site de l'article, comme l'ouverture dans le navigateur, mais sans cookies ni exécution de script de la page.
+- **CairnCore:**
+  - `Article` model, with the full text and its fetch date;
+  - `Feed` model, with the per-subscription option;
+  - `Library`, for the prompts and the refresh;
+  - content extraction (new module).
+- **App:**
+  - `ArticleDetailView`: action, toggle and loading state;
+  - subscriptions' context menu in `SidebarView`;
+  - `AppState`, for the loading.
+- **Embedded resource:** Mozilla's Readability.js (Apache 2.0 license), run by WebKit.
+- **Data:** new optional properties. The SwiftData migration is lightweight and automatic, and the schema remains CloudKit-compatible.
+- **Privacy:** loading a full article contacts the article's site, like opening it in the browser, but without cookies or running the page's scripts.

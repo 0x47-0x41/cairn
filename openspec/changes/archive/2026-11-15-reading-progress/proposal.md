@@ -2,26 +2,26 @@
 
 ## Why
 
-Dans un long article, rien n'indique où l'on en est : la barre de défilement de macOS est masquée tant qu'on ne fait pas défiler. Une barre de progression donne la longueur restante d'un coup d'œil.
+In a long article, nothing shows where you are: the macOS scroll bar is hidden unless you scroll. A progress bar gives the remaining length at a glance.
 
 ## What Changes
 
-- Une fine barre de progression sous l'en-tête de l'article, au-dessus du résumé, qui suit le défilement : vide en haut de l'article, pleine en bas.
-- Absente quand l'article tient entièrement dans le volet.
-- Rien n'est mémorisé : en rouvrant l'article, la lecture reprend en haut, comme aujourd'hui.
+- A thin progress bar under the article header, above the summary, that follows the scrolling: empty at the top of the article, full at the bottom.
+- Absent when the article fits entirely in the pane.
+- Nothing is remembered: on reopening the article, reading starts at the top, as today.
 
 ## Capabilities
 
 ### New Capabilities
 
-Aucune.
+None.
 
 ### Modified Capabilities
 
-- `article-reading` : barre de progression de lecture dans le volet de lecture.
+- `article-reading`: reading progress bar in the reading pane.
 
 ## Impact
 
-- `App/HTMLView.swift` : lecture de la géométrie de défilement du `WebView`.
-- `App/ArticleDetailView.swift` : affichage de la barre sur le séparateur sous l'en-tête.
-- Pas de changement de modèle, pas de JavaScript supplémentaire.
+- `App/HTMLView.swift`: reading of the `WebView` scroll geometry.
+- `App/ArticleDetailView.swift`: display of the bar on the separator under the header.
+- No model change, no additional JavaScript.

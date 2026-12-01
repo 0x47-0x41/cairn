@@ -2,17 +2,17 @@
 
 ## Purpose
 
-Permet d'envoyer un article de Cairn vers d'autres apps (Messages, Mail, Notes…) grâce au bouton Partager du système.
+Allows sending a Cairn article to other apps (Messages, Mail, Notes…) through the system Share button.
 
 ## ADDED Requirements
 
-### Requirement: Partager un article
-Le système SHALL proposer une action « Partager » dans la barre d'outils du panneau de lecture et dans le menu contextuel d'un article. Elle ouvre la feuille de partage du système avec le titre et le lien de l'article. L'action MUST être indisponible pour un article sans lien http ou https.
+### Requirement: Share an article
+The system SHALL offer a "Share" action in the reading pane toolbar and in an article's context menu. It opens the system share sheet with the article's title and link. The action MUST be unavailable for an article without an http or https link.
 
-#### Scenario: Envoyer un article par Messages
-- **WHEN** l'utilisateur choisit « Partager » sur un article, puis Messages
-- **THEN** un message est préparé avec le titre et le lien de l'article
+#### Scenario: Send an article by Messages
+- **WHEN** the user chooses "Share" on an article, then Messages
+- **THEN** a message is prepared with the article's title and link
 
-#### Scenario: Article sans lien web
-- **WHEN** l'article n'a pas de lien http ou https
-- **THEN** l'action « Partager » est indisponible
+#### Scenario: Article without a web link
+- **WHEN** the article has no http or https link
+- **THEN** the "Share" action is unavailable

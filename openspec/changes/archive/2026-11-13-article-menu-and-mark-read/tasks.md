@@ -1,18 +1,18 @@
 # Tasks
 
-## 1. Barre latérale
+## 1. Sidebar
 
-- [x] 1.1 Ajouter « Marquer tout comme lu » aux menus d'un abonnement et d'un dossier, et vérifier dans l'app que les compteurs tombent à zéro et que l'action est grisée sans non lus
+- [x] 1.1 Add "Mark all as read" to the menus of a subscription and of a folder, and check in the app that the counters drop to zero and that the action is grayed out without unread articles
 
 ## 2. Articles
 
-- [x] 2.1 Ajouter « Copier le lien » / « Copier les liens » à `ArticleMenuItems` et vérifier le contenu du presse-papiers
-- [x] 2.2 Ajouter le menu « Article » (`ArticleCommands`, `ArticleSelection`) avec ⇧⌘L, ⇧⌘U et ⌘↩, et vérifier qu'il est actif avec un article affiché, grisé sans sélection, et que ⇧⌘U bascule l'article affiché
+- [x] 2.1 Add "Copy link" / "Copy links" to `ArticleMenuItems` and check the clipboard contents
+- [x] 2.2 Add the "Article" menu (`ArticleCommands`, `ArticleSelection`) with ⇧⌘L, ⇧⌘U and ⌘↩, and check that it is enabled with an article displayed, grayed out without a selection, and that ⇧⌘U toggles the displayed article
 
-## 3. Intégration
+## 3. Integration
 
-- [x] 3.1 Construire l'app (`xcodebuild -scheme Cairn -destination 'platform=macOS' -derivedDataPath build build`) et vérifier `BUILD SUCCEEDED`
+- [x] 3.1 Build the app (`xcodebuild -scheme Cairn -destination 'platform=macOS' -derivedDataPath build build`) and check `BUILD SUCCEEDED`
 
 ## Workflow follow-up
 
-- Commiter, archiver le change en synchronisant les specs, puis fusionner dans `main`.
+- Commit, archive the change while syncing the specs, then merge into `main`.

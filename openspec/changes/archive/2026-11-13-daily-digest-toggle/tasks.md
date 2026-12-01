@@ -1,16 +1,16 @@
 # Tasks
 
-## 1. Réglage et planification
+## 1. Setting and scheduling
 
-- [x] 1.1 Ajouter à `DigestSettings` la clé `digestEnabled` (vraie par défaut) et faire renvoyer faux à `isDue` quand elle est fausse ; vérifier dans Cairn Dev qu'avec le réglage désactivé et une heure déjà passée sans tentative aujourd'hui, aucun résumé n'est produit dans la minute ni au lancement
-- [x] 1.2 Vérifier que « Générer un résumé » produit encore un résumé quand le réglage est désactivé
-- [x] 1.3 Vérifier qu'en réactivant le réglage après l'heure, sans tentative ce jour-là, le résumé du jour est produit dans la minute
+- [x] 1.1 Add the `digestEnabled` key to `DigestSettings` (true by default) and make `isDue` return false when it is false; check in Cairn Dev that with the setting disabled and a time already passed with no attempt today, no digest is produced within the minute nor at launch
+- [x] 1.2 Check that "Generate a digest" still produces a digest when the setting is disabled
+- [x] 1.3 Check that re-enabling the setting after the time, with no attempt that day, produces today's digest within the minute
 
 ## 2. Interface
 
-- [x] 2.1 Ajouter l'interrupteur « Résumé automatique » en tête de la section Résumé quotidien de `SettingsView`, griser l'heure et « Me prévenir quand le résumé est prêt » quand il est désactivé, adapter le pied de section ; vérifier sur capture que la fenêtre garde sa hauteur et que la conservation reste modifiable
-- [x] 2.2 Afficher « Résumé automatique désactivé. » dans le volet sans résumé (`DigestDetail`) quand le réglage est désactivé, et vérifier sur capture
+- [x] 2.1 Add the "Automatic digest" switch at the top of the Daily digest section of `SettingsView`, grey out the time and "Notify me when the digest is ready" when it is disabled, adapt the section footer; check on a screenshot that the window keeps its height and that retention stays editable
+- [x] 2.2 Display "Automatic digest turned off." in the pane without a digest (`DigestDetail`) when the setting is disabled, and check on a screenshot
 
-## 3. Intégration
+## 3. Integration
 
-- [x] 3.1 Construire l'app (`xcodebuild -scheme Cairn -destination 'platform=macOS' -derivedDataPath build build`) et vérifier `BUILD SUCCEEDED`
+- [x] 3.1 Build the app (`xcodebuild -scheme Cairn -destination 'platform=macOS' -derivedDataPath build build`) and check `BUILD SUCCEEDED`

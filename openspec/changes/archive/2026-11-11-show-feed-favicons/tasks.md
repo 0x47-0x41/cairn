@@ -1,36 +1,36 @@
 # Tasks
 
-## 1. Modèle et lecture du flux
+## 1. Model and feed reading
 
-- [x] 1.1 Ajouter `Feed.iconData` et `Article.sourceIconData` (`@Attribute(.externalStorage)`, optionnels) et `Feed.iconCheckedAt: Date?` ; vérifier que `swift test` passe toujours, en particulier `storeRoundTrip` sur une base en mémoire
-- [x] 1.2 Étendre `ParsedFeed` avec `siteURL` et `iconURL` remplis par `FeedParser` (RSS/RDF `channel.link` ; Atom `icon` et lien `alternate` du flux ; JSON Feed `favicon` puis `icon`, et `home_page_url`) ; ajouter `<icon>` à `atom.xml`, `favicon` et `home_page_url` à `feed.json`, et vérifier par des tests de `FeedParserTests` les valeurs lues pour les trois formats, y compris RSS sans icône
+- [x] 1.1 Add `Feed.iconData` and `Article.sourceIconData` (`@Attribute(.externalStorage)`, optional) and `Feed.iconCheckedAt: Date?`; check that `swift test` still passes, in particular `storeRoundTrip` on an in-memory store
+- [x] 1.2 Extend `ParsedFeed` with `siteURL` and `iconURL` filled in by `FeedParser` (RSS/RDF `channel.link`; Atom `icon` and the feed's `alternate` link; JSON Feed `favicon` then `icon`, and `home_page_url`); add `<icon>` to `atom.xml`, `favicon` and `home_page_url` to `feed.json`, and check with `FeedParserTests` the values read for the three formats, including RSS without an icon
 
-## 2. Recherche de l'icône
+## 2. Icon lookup
 
-- [x] 2.1 Implémenter l'extraction des `<link rel=…icon…>` d'une page HTML (expression régulière bornée à `</head>`, `href` résolu par rapport à l'URL de la page, commentaire `shortcut:` du design) ; vérifier par des tests unitaires : `rel="icon"`, `rel="shortcut icon"`, attributs dans un autre ordre, majuscules, `href` relatif et absolu, page sans icône
-- [x] 2.2 Implémenter dans `FeedFetcher` la recherche d'icône (icône déclarée par le flux, puis page d'accueil lue sur 256 Ko maximum, puis `/favicon.ico` ; candidat retenu seulement s'il fait au plus 512 Ko et se décode avec `NSImage(data:)`) ; ajouter au `StubProtocol` des hôtes servant une page avec `<link rel="icon">`, un `/favicon.ico` seul, une icône illisible et une icône trop grosse, et vérifier par un test chaque branche de l'ordre de recherche et le cas « aucune icône »
-- [x] 2.3 Implémenter `Library.refreshIcons(context:fetcher:now:)` (abonnements jamais vérifiés ou vérifiés il y a plus de 7 jours, 6 en parallèle, `iconData` remplacé seulement par une icône trouvée, `iconCheckedAt` toujours mis à jour) ; vérifier par des tests : une icône est enregistrée, une seconde exécution le même jour ne lance aucune requête, un échec conserve l'icône existante, un abonnement vérifié il y a 8 jours est revérifié
-- [x] 2.4 Classer les icônes déclarées par la page (`apple-touch-icon`, puis `sizes` décroissant), essayer `/apple-touch-icon.png` avant `/favicon.ico`, préférer JSON Feed `icon` à `favicon`, et rejeter une icône sans pixel au moins à moitié opaque ; vérifier par des tests l'ordre de préférence, le repli sur `/apple-touch-icon.png` et le rejet d'une icône quasi transparente
+- [x] 2.1 Implement the extraction of `<link rel=…icon…>` from an HTML page (regular expression bounded at `</head>`, `href` resolved against the page URL, `shortcut:` comment from the design); check with unit tests: `rel="icon"`, `rel="shortcut icon"`, attributes in another order, uppercase, relative and absolute `href`, page without an icon
+- [x] 2.2 Implement the icon lookup in `FeedFetcher` (icon declared by the feed, then home page read up to 256 KB at most, then `/favicon.ico`; a candidate is kept only if it is at most 512 KB and decodes with `NSImage(data:)`); add to `StubProtocol` hosts serving a page with `<link rel="icon">`, a lone `/favicon.ico`, an unreadable icon and an oversized icon, and check with a test each branch of the lookup order and the "no icon" case
+- [x] 2.3 Implement `Library.refreshIcons(context:fetcher:now:)` (subscriptions never checked or checked more than 7 days ago, 6 in parallel, `iconData` replaced only by a found icon, `iconCheckedAt` always updated); check with tests: an icon is stored, a second run on the same day makes no request, a failure keeps the existing icon, a subscription checked 8 days ago is checked again
+- [x] 2.4 Rank the icons declared by the page (`apple-touch-icon`, then decreasing `sizes`), try `/apple-touch-icon.png` before `/favicon.ico`, prefer JSON Feed `icon` over `favicon`, and reject an icon with no pixel at least half opaque; check with tests the order of preference, the fallback to `/apple-touch-icon.png` and the rejection of a nearly transparent icon
 
-## 3. Articles gardés orphelins
+## 3. Orphaned kept articles
 
-- [x] 3.1 Dans `Library.delete(_ feed:)`, copier `feed.iconData` dans `sourceIconData` de chaque article gardé avant la suppression ; étendre `deletingFeedKeepsKeptArticles` pour vérifier que l'article gardé conserve l'icône après `save()`
+- [x] 3.1 In `Library.delete(_ feed:)`, copy `feed.iconData` into `sourceIconData` of each kept article before the deletion; extend `deletingFeedKeepsKeptArticles` to check that the kept article keeps the icon after `save()`
 
-## 4. Déclenchement dans l'app
+## 4. Triggering in the app
 
-- [x] 4.1 Appeler `Library.refreshIcons` à la fin de `AppState.refresh()` (après l'enregistrement des articles) et après l'ajout d'un abonnement dans `AddFeedSheet`, puis enregistrer ; vérifier à la main qu'un abonnement ajouté affiche son icône sans ⌘R, et qu'un ⌘R immédiat ne déclenche pas de nouvelle requête d'icône (aucun accès à la page d'accueil dans la console réseau ou par un point d'arrêt)
+- [x] 4.1 Call `Library.refreshIcons` at the end of `AppState.refresh()` (after the articles are saved) and after a subscription is added in `AddFeedSheet`, then save; check by hand that an added subscription shows its icon without ⌘R, and that an immediate ⌘R triggers no new icon request (no access to the home page in the network console or via a breakpoint)
 
-## 5. Affichage
+## 5. Display
 
-- [x] 5.1 Créer la vue `SourceIcon` (données d'icône ou symbole générique `dot.radiowaves.up.forward`, à la taille d'un symbole dans le texte courant grâce à un symbole masqué, `scaledToFit`, cache en mémoire des images décodées) ; vérifier par un rendu `ImageRenderer` qu'une icône PNG, une icône ICO et des données absentes ou illisibles s'affichent à la même taille et alignées sur le texte
-- [x] 5.2 Afficher `SourceIcon` devant le nom de l'abonnement dans `SidebarView`, devant `sourceTitle` dans la ligne de `ArticleListView` et dans l'en-tête de `ArticleDetailView`, en lisant `article.feed?.iconData ?? article.sourceIconData` ; vérifier à la main dans l'app, avec de vrais abonnements, les trois emplacements, l'icône générique d'un abonnement sans icône et l'icône d'un article gardé dont l'abonnement a été supprimé
-- [x] 5.3 Présenter l'icône dans un cercle Liquid Glass partout, et dans la liste d'articles à gauche de la ligne, à un diamètre fixe égal à la hauteur d'une ligne au titre sur deux lignes ; vérifier dans l'app, en mesurant la capture, que tous les cercles de la liste ont le même diamètre et couvrent la hauteur d'une ligne de deux lignes
-- [x] 5.4 Adapter l'icône au cercle avec une marge systématique : carrée pleine rognée en rond à 80 % du diamètre, logo détouré centré à 62 % ; vérifier dans l'app, après une nouvelle recherche des icônes, qu'aucune icône ne touche le bord de son cercle (Korben, OVH) et que les logos restent centrés
+- [x] 5.1 Create the `SourceIcon` view (icon data or generic symbol `dot.radiowaves.up.forward`, at the size of a symbol in body text thanks to a hidden symbol, `scaledToFit`, in-memory cache of decoded images); check with an `ImageRenderer` rendering that a PNG icon, an ICO icon and missing or unreadable data are displayed at the same size and aligned with the text
+- [x] 5.2 Show `SourceIcon` before the subscription name in `SidebarView`, before `sourceTitle` in the `ArticleListView` row and in the `ArticleDetailView` header, reading `article.feed?.iconData ?? article.sourceIconData`; check by hand in the app, with real subscriptions, the three locations, the generic icon of a subscription without an icon and the icon of a kept article whose subscription was deleted
+- [x] 5.3 Present the icon in a Liquid Glass circle everywhere, and in the article list on the left of the row, at a fixed diameter equal to the height of a row whose title spans two lines; check in the app, by measuring the screenshot, that all circles in the list have the same diameter and cover the height of a two-line row
+- [x] 5.4 Fit the icon to the circle with a systematic margin: full square cropped to a circle at 80% of the diameter, cut-out logo centered at 62%; check in the app, after a new icon lookup, that no icon touches the edge of its circle (Korben, OVH) and that the logos stay centered
 
-## 6. Vérification d'ensemble
+## 6. Overall verification
 
-- [x] 6.1 Lancer `swift test` dans `CairnCore/` et construire l'app avec les commandes du README ; vérifier que les deux passent, puis lancer l'app sur la base existante et vérifier que la migration s'applique sans perte (abonnements, articles gardés, notes et tags toujours présents) et que les icônes apparaissent après le premier rafraîchissement
+- [x] 6.1 Run `swift test` in `CairnCore/` and build the app with the README commands; check that both pass, then launch the app on the existing database and check that the migration applies without loss (subscriptions, kept articles, notes and tags still present) and that the icons appear after the first refresh
 
 ## Workflow follow-up
 
-- Archiver le change une fois validé (`/opsx:archive`).
+- Archive the change once validated (`/opsx:archive`).

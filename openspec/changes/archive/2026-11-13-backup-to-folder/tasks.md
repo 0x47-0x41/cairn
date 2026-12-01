@@ -1,31 +1,31 @@
 # Tasks
 
-## 1. Format et logique (CairnCore)
+## 1. Format and logic (CairnCore)
 
-- [x] 1.1 Ajouter `CairnCore/Sources/CairnCore/Backup.swift` : structures `Codable` versionnées (abonnements, dossiers, cairns, articles gardés, réglages en valeurs JSON simples)
-- [x] 1.2 Ajouter `Library.makeBackup(context:settings:)` (abonnements, dossiers, cairns, articles gardés seulement)
-- [x] 1.3 Ajouter `Library.restore(_:context:)` : décode et valide avant toute suppression, supprime articles, abonnements, dossiers, étiquettes et cairns (pas les résumés quotidiens), recrée tout, puis `ensureCairn`
-- [x] 1.4 Tests dans `BackupTests` : aller-retour complet (dossiers, option articles complets, cairn, note, étiquettes, résumé), articles non gardés exclus, restauration qui remplace un abonnement absent, fichier illisible ou version inconnue sans effet, pas de doublon après ingestion d'un article gardé restauré ; `swift test` vert
+- [x] 1.1 Add `CairnCore/Sources/CairnCore/Backup.swift`: versioned `Codable` structures (subscriptions, folders, cairns, kept articles, settings as simple JSON values)
+- [x] 1.2 Add `Library.makeBackup(context:settings:)` (subscriptions, folders, cairns, kept articles only)
+- [x] 1.3 Add `Library.restore(_:context:)`: decodes and validates before any deletion, deletes articles, subscriptions, folders, tags and cairns (not the daily digests), recreates everything, then `ensureCairn`
+- [x] 1.4 Tests in `BackupTests`: full round trip (folders, full-articles option, cairn, note, tags, summary), unkept articles excluded, restore that replaces a subscription absent from the backup, unreadable file or unknown version with no effect, no duplicate after ingesting a restored kept article; `swift test` green
 
-## 2. Écriture dans le dossier (App)
+## 2. Writing to the folder (App)
 
-- [x] 2.1 Ajouter le droit `com.apple.security.files.bookmarks.app-scope` (dans `project.yml`, qui génère `App/Cairn.entitlements`)
-- [x] 2.2 Ajouter le choix du dossier (`fileImporter` sur `.folder`), le signet de sécurité dans `UserDefaults`, sa résolution (signet périmé recréé, illisible signalé)
-- [x] 2.3 Écrire la sauvegarde `Cairn <aaaa-MM-jj HHmm>.json` de façon atomique, puis supprimer les `Cairn ….json` au-delà des 7 plus récents ; vérifier dans Cairn Dev avec un dossier contenant un autre fichier
-- [x] 2.4 Planifier : au lancement après le premier rafraîchissement et dans une boucle d'une minute, si dossier choisi et dernière sauvegarde de plus de 24 h ; après un échec, attendre une heure ; vérifier en reculant `backupLastDate` dans Cairn Dev
+- [x] 2.1 Add the `com.apple.security.files.bookmarks.app-scope` entitlement (in `project.yml`, which generates `App/Cairn.entitlements`)
+- [x] 2.2 Add the folder choice (`fileImporter` on `.folder`), the security-scoped bookmark in `UserDefaults`, and its resolution (stale bookmark recreated, unreadable one reported)
+- [x] 2.3 Write the backup `Cairn <yyyy-MM-dd HHmm>.json` atomically, then delete the `Cairn ….json` files beyond the 7 most recent; verify in Cairn Dev with a folder containing another file
+- [x] 2.4 Schedule: at launch after the first refresh and in a one-minute loop, if a folder is chosen and the last backup is more than 24 h old; after a failure, wait one hour; verify by moving `backupLastDate` back in Cairn Dev
 
-## 3. Réglages et restauration
+## 3. Settings and restore
 
-- [x] 3.1 Ajouter la section « Sauvegarde » : dossier et « Choisir… », date de la dernière sauvegarde ou erreur, « Sauvegarder maintenant » ; vérifier sur capture
-- [x] 3.2 Ajouter « Restaurer… » : choix du fichier, confirmation destructive, restauration, sauvegarde du contexte, rafraîchissement ; vérifier dans Cairn Dev qu'après suppression d'un abonnement et d'un cairn, la restauration les ramène avec les réglages
-- [x] 3.3 Vérifier qu'un signet enregistré par un build se résout encore après un nouveau build de Cairn Dev ; sinon, noter le comportement constaté dans design.md
+- [x] 3.1 Add the "Backup" section: folder and "Choose…", date of the last backup or error, "Back up now"; verify on a screenshot
+- [x] 3.2 Add "Restore…": file choice, destructive confirmation, restore, context save, refresh; verify in Cairn Dev that after deleting a subscription and a cairn, the restore brings them back with the settings
+- [x] 3.3 Verify that a bookmark saved by one build still resolves after a new build of Cairn Dev; otherwise, note the observed behavior in design.md
 
-## 4. Tous les articles et icônes
+## 4. All articles and icons
 
-- [x] 4.1 Sauvegarder tous les articles (gardés ou non, avec `isKept`, cairn optionnel, `sourceIconData`) et l'icône des abonnements (`iconData`, `iconCheckedAt`) ; les restaurer
-- [x] 4.2 Tests : état lu d'un article non gardé restauré, icône d'abonnement restaurée, pas de doublon au rafraîchissement pour un article non gardé restauré ; `swift test` vert
-- [x] 4.3 Vérifier dans Cairn Dev qu'après restauration les articles non gardés retrouvent leur état lu et l'abonnement son icône
+- [x] 4.1 Back up all articles (kept or not, with `isKept`, optional cairn, `sourceIconData`) and the subscription icon (`iconData`, `iconCheckedAt`); restore them
+- [x] 4.2 Tests: read state of a restored unkept article, restored subscription icon, no duplicate on refresh for a restored unkept article; `swift test` green
+- [x] 4.3 Verify in Cairn Dev that after a restore, unkept articles get their read state back and the subscription its icon
 
-## 5. Intégration
+## 5. Integration
 
-- [x] 5.1 Construire l'app (`xcodebuild -scheme Cairn -destination 'platform=macOS' -derivedDataPath build build`) et vérifier `BUILD SUCCEEDED`
+- [x] 5.1 Build the app (`xcodebuild -scheme Cairn -destination 'platform=macOS' -derivedDataPath build build`) and verify `BUILD SUCCEEDED`

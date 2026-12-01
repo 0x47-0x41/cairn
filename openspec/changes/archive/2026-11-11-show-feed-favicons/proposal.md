@@ -2,27 +2,27 @@
 
 ## Why
 
-Dans la barre latérale, la liste d'articles et le panneau de lecture, les sources ne se distinguent que par leur nom en texte. Avec une vingtaine d'abonnements, repérer d'un coup d'œil d'où vient un article est lent. L'icône du site (favicon) est le repère visuel que tous les lecteurs de flux utilisent pour ça.
+In the sidebar, the article list and the reading pane, sources are only told apart by their name as text. With twenty or so subscriptions, spotting at a glance where an article comes from is slow. The site icon (favicon) is the visual cue all feed readers use for this.
 
 ## What Changes
 
-- Récupérer l'icône du site de chaque abonnement, la meilleure disponible : celle déclarée par le flux si elle existe, sinon la plus grande déclarée par la page d'accueil du site, sinon `/apple-touch-icon.png` puis `/favicon.ico`. Une icône quasi transparente est ignorée.
-- Conserver l'icône localement avec l'abonnement, pour qu'elle s'affiche hors ligne et sans retélécharger à chaque lancement. La revérifier périodiquement.
-- Afficher l'icône dans un cercle Liquid Glass, avec une marge : devant le nom de l'abonnement dans la barre latérale, à gauche de chaque ligne de la liste d'articles (même taille sur toutes les lignes), et devant la source dans l'en-tête de l'article affiché.
-- Afficher une icône générique quand un abonnement n'a pas d'icône (pas encore récupérée, introuvable ou illisible).
-- Un article gardé dont l'abonnement est supprimé conserve l'icône de sa source, comme il conserve déjà son nom.
+- Fetch the site icon of each subscription, the best one available: the one declared by the feed if there is one, otherwise the largest one declared by the site's home page, otherwise `/apple-touch-icon.png` then `/favicon.ico`. A nearly transparent icon is ignored.
+- Keep the icon locally with the subscription, so that it is displayed offline and without downloading it again at each launch. Check it again periodically.
+- Display the icon in a Liquid Glass circle, with a margin: before the subscription name in the sidebar, on the left of each row of the article list (same size on all rows), and before the source in the header of the displayed article.
+- Display a generic icon when a subscription has no icon (not yet fetched, not found or unreadable).
+- A kept article whose subscription is deleted keeps the icon of its source, as it already keeps its name.
 
 ## Capabilities
 
 ### New Capabilities
-- `feed-icons` : récupération, conservation et affichage de l'icône du site de chaque abonnement, avec icône générique de repli.
+- `feed-icons`: fetching, keeping and displaying the site icon of each subscription, with a generic fallback icon.
 
 ### Modified Capabilities
-<!-- Aucune : les exigences existantes (lister les abonnements, lister et afficher les articles, garder un article) restent vraies ; l'icône s'ajoute sans en changer le comportement. -->
+<!-- None: the existing requirements (list subscriptions, list and display articles, keep an article) remain true; the icon is added without changing their behavior. -->
 
 ## Impact
 
-- **Données** : deux nouvelles propriétés optionnelles sur l'abonnement (icône et date de dernière vérification) et une sur l'article (icône de la source conservée). Migration SwiftData légère automatique, schéma toujours compatible CloudKit.
-- **Réseau** : jusqu'à deux requêtes supplémentaires par abonnement (page d'accueil, icône) lors de la vérification, pas à chaque rafraîchissement.
-- **Code** : `CairnCore` (lecture des champs d'icône du flux, recherche et téléchargement de l'icône, conservation à la suppression d'un abonnement) ; `App` (barre latérale, ligne d'article, en-tête de l'article).
-- **Dépendances** : aucune nouvelle.
+- **Data**: two new optional properties on the subscription (icon and date of last check) and one on the article (icon of the kept source). Automatic lightweight SwiftData migration, schema still CloudKit-compatible.
+- **Network**: up to two additional requests per subscription (home page, icon) during the check, not at every refresh.
+- **Code**: `CairnCore` (reading the feed's icon fields, icon lookup and download, keeping it when a subscription is deleted); `App` (sidebar, article row, article header).
+- **Dependencies**: none new.

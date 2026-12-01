@@ -2,20 +2,20 @@
 
 ## Context
 
-« Ajouter un abonnement » est une alerte de `ContentView` (champ `newFeedURL`), qui passe l'adresse à `AppState.addFeed` : normalisation (schéma manquant → https), découverte, choix entre plusieurs flux. L'app n'a qu'une fenêtre (`Window`). Voir proposal.md.
+"Add Subscription" is an alert in `ContentView` (field `newFeedURL`), which passes the address to `AppState.addFeed`: normalization (missing scheme → https), discovery, choice among several feeds. The app has a single window (`Window`). See proposal.md.
 
 ## Goals / Non-Goals
 
-**Goals:** un lien `feed:` mène à l'ajout, sans contourner la confirmation ni la découverte.
+**Goals:** a `feed:` link leads to adding, without bypassing the confirmation or the discovery.
 
-**Non-Goals:** extension Safari ; schéma `feeds:` ; abonnement sans confirmation.
+**Non-Goals:** Safari extension; `feeds:` scheme; subscribing without confirmation.
 
 ## Decisions
 
-- **Deux formes reconnues.** `feed:https://x/rss` (adresse complète après `feed:`) et `feed://x/rss` (l'hôte suit, sans schéma) ; la seconde devient `x/rss` et la normalisation existante ajoute https. Fonction pure dans `CairnCore`, testée.
-- **`onOpenURL` sur `ContentView` pré-remplit l'alerte et l'ouvre.** L'utilisateur voit l'adresse avant de s'abonner. Alternative écartée : s'abonner directement, sans voir ce qu'un lien a déclenché.
-- **`CFBundleURLTypes` dans `project.yml`.** macOS enregistre le schéma à l'installation de l'app ; l'utilisateur peut choisir Cairn comme lecteur par défaut s'il en a plusieurs.
+- **Two recognized forms.** `feed:https://x/rss` (full address after `feed:`) and `feed://x/rss` (the host follows, without a scheme); the second becomes `x/rss` and the existing normalization adds https. Pure function in `CairnCore`, tested.
+- **`onOpenURL` on `ContentView` pre-fills the alert and opens it.** The user sees the address before subscribing. Alternative rejected: subscribing directly, without seeing what a link triggered.
+- **`CFBundleURLTypes` in `project.yml`.** macOS registers the scheme when the app is installed; the user can choose Cairn as the default reader if they have several.
 
 ## Risks / Trade-offs
 
-- [Un autre lecteur déjà installé reste celui du schéma] → macOS choisit ; Cairn n'impose rien.
+- [Another reader already installed remains the scheme's handler] → macOS chooses; Cairn imposes nothing.

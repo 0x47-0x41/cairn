@@ -1,21 +1,21 @@
 # Tasks
 
-## 1. Modèle et bibliothèque
+## 1. Model and library
 
-- [x] 1.1 Ajouter `Folder` (`name`, `key`, `feeds`, relation nullify inverse de `Feed.folder`) dans `CairnCore/Sources/CairnCore/Models.swift` et l'inscrire dans `CairnStore.container` ; ajouter dans `Library` `createFolder(named:)`, `rename(_:to:)`, `move(_:to:)`, `delete(_ folder:)` (nom vide ou doublon par clé → erreur `CairnError.duplicateFolder`/rejet) ; tests : création, doublon « swift »/« Swift », renommage, déplacement, suppression qui garde les abonnements à la racine ; `swift test` passe
+- [x] 1.1 Add `Folder` (`name`, `key`, `feeds`, nullify relationship inverse of `Feed.folder`) in `CairnCore/Sources/CairnCore/Models.swift` and register it in `CairnStore.container`; add to `Library` `createFolder(named:)`, `rename(_:to:)`, `move(_:to:)`, `delete(_ folder:)` (empty name or duplicate by key → `CairnError.duplicateFolder` error/rejection); tests: creation, duplicate "swift"/"Swift", renaming, moving, deletion that keeps the subscriptions at the root; `swift test` passes
 
-## 2. OPML avec dossiers
+## 2. OPML with folders
 
-- [x] 2.1 `OPMLFeed.folder` ; `OPML.parse` attribue à chaque flux son dossier de premier niveau, `OPML.export` regroupe les flux par dossier ; `Library.importOPML` crée/réutilise les dossiers par clé pour les seuls flux ajoutés, `exportOPML` transmet le dossier ; adapter `parseFlattensFolders` (Deep → « Swift », top level sans dossier), ajouter : dossier existant réutilisé, réimport sans changement de dossier, export puis réimport dans une base vide recrée les mêmes dossiers ; `swift test` passe
+- [x] 2.1 `OPMLFeed.folder`; `OPML.parse` assigns each feed its top-level folder, `OPML.export` groups feeds by folder; `Library.importOPML` creates/reuses folders by key for the added feeds only, `exportOPML` passes the folder along; adapt `parseFlattensFolders` (Deep → "Swift", top level without a folder), add: existing folder reused, reimport without folder change, export then reimport into an empty database recreates the same folders; `swift test` passes
 
-## 3. Barre latérale
+## 3. Sidebar
 
-- [x] 3.1 Dans `App/SidebarView.swift` : dossiers repliables (état replié conservé sur ce Mac) avec icône, total de non lus et menu contextuel « Renommer… » / « Supprimer le dossier », abonnements sans dossier à la racine ; « + » devient un menu « Ajouter un abonnement… » / « Nouveau dossier… » avec saisie du nom ; menu contextuel d'abonnement « Déplacer vers » (dossiers + « Aucun dossier ») ; glisser un abonnement sur un dossier ou sur l'en-tête de section ; vérifier que le build réussit
+- [x] 3.1 In `App/SidebarView.swift`: collapsible folders (collapsed state kept on this Mac) with icon, unread total and context menu "Rename…" / "Delete folder", subscriptions without a folder at the root; "+" becomes a menu "Add Subscription…" / "New folder…" with name entry; subscription context menu "Move to" (folders + "No folder"); drag a subscription onto a folder or onto the section header; check that the build succeeds
 
-## 4. Vue d'un dossier
+## 4. Folder view
 
-- [x] 4.1 Dans `App/ContentView.swift` : `SidebarItem.folder`, articles des abonnements du dossier, titre = nom du dossier, canonicalisation de l'identifiant au lancement et retour à « Tous les articles » si le dossier n'existe plus ou est supprimé pendant qu'il est affiché ; vérifier que le build réussit
+- [x] 4.1 In `App/ContentView.swift`: `SidebarItem.folder`, articles of the folder's subscriptions, title = folder name, identifier canonicalization at launch and return to "All articles" if the folder no longer exists or is deleted while displayed; check that the build succeeds
 
-## 5. Vérification
+## 5. Verification
 
-- [x] 5.1 Vérifier dans l'app par captures et base sqlite : la base existante s'ouvre avec tous ses abonnements et articles ; créer, renommer, supprimer un dossier (abonnements conservés) ; doublon refusé ; ranger par glisser-déposer et par « Déplacer vers » ; compteur du dossier = somme ; repli conservé après relancement ; vue dossier avec recherche, filtre et sélection mémorisée ; import d'un OPML à dossiers et export qui les contient
+- [x] 5.1 Check in the app with screenshots and the sqlite database: the existing database opens with all its subscriptions and articles; create, rename, delete a folder (subscriptions kept); duplicate refused; file by drag and drop and by "Move to"; folder counter = sum; collapsed state kept after relaunch; folder view with search, filter and remembered selection; import of an OPML with folders and export that contains them

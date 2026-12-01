@@ -2,30 +2,30 @@
 
 ## Why
 
-Sur iPhone et iPad, le résumé quotidien n'est produit que si Cairn est à l'écran : le matin, il faut ouvrir l'app puis attendre le rafraîchissement et le moteur d'IA. Sur Mac, le résumé se fait bien en tâche de fond, mais rien ne prévient qu'il est prêt. Un résumé quotidien n'est utile que s'il arrive de lui-même.
+On iPhone and iPad, the daily digest is only produced if Cairn is on screen: in the morning, you have to open the app then wait for the refresh and the AI engine. On Mac, the digest is produced fine in the background, but nothing tells you it is ready. A daily digest is only useful if it arrives on its own.
 
 ## What Changes
 
-- iOS : rafraîchissement des abonnements en arrière-plan, quand le système le permet, pour que la liste soit à jour à l'ouverture.
-- iOS : production du résumé quotidien en arrière-plan à l'heure réglée (au mieux : c'est iOS qui décide du moment exact). Si le moteur ne peut pas travailler en arrière-plan, le résumé est fait au retour dans l'app, comme aujourd'hui.
-- Mac et iOS : notification « Ton résumé du jour est prêt » quand un résumé automatique est produit alors que Cairn n'est pas au premier plan ; la toucher ouvre ce résumé.
-- Réglage « Me prévenir quand le résumé est prêt » dans la section Résumé quotidien, désactivé par défaut ; l'activer demande l'autorisation des notifications.
-- **BREAKING** (comportement) : l'exigence iOS « Résumé quotidien au premier plan » est remplacée.
+- iOS: background refresh of subscriptions, when the system allows it, so that the list is up to date on opening.
+- iOS: production of the daily digest in the background at the set time (best effort: iOS decides the exact moment). If the engine cannot work in the background, the digest is produced on return to the app, as today.
+- Mac and iOS: "Your daily digest is ready" notification when an automatic digest is produced while Cairn is not in the foreground; tapping it opens that digest.
+- "Notify me when the digest is ready" setting in the Daily digest section, off by default; turning it on requests notification permission.
+- **BREAKING** (behavior): the iOS requirement "Daily digest in the foreground" is replaced.
 
 ## Capabilities
 
 ### New Capabilities
 
-_Aucune._
+_None._
 
 ### Modified Capabilities
 
-- `daily-digest` : notification quand le résumé automatique est prêt, et son réglage.
-- `ios-app` : le résumé quotidien et le rafraîchissement peuvent se faire en arrière-plan ; « Résumé quotidien au premier plan » est retirée.
+- `daily-digest`: notification when the automatic digest is ready, and its setting.
+- `ios-app`: the daily digest and the refresh can happen in the background; "Daily digest in the foreground" is removed.
 
 ## Impact
 
-- `App/CairnApp.swift` (tâche d'arrière-plan de la scène iOS, délégué de notifications), `App/AppState.swift` (production du résumé hors premier plan, notification), `App/DigestViews.swift` (réglage), `DigestSettings`.
-- `project.yml` : iOS `UIBackgroundModes` (`fetch`) et `BGTaskSchedulerPermittedIdentifiers`.
-- Frameworks système : BackgroundTasks (iOS), UserNotifications (Mac et iOS). Aucune dépendance externe.
-- Rien côté macOS quand l'app est quittée : aucun processus ne tourne (inchangé).
+- `App/CairnApp.swift` (iOS scene background task, notification delegate), `App/AppState.swift` (digest production outside the foreground, notification), `App/DigestViews.swift` (setting), `DigestSettings`.
+- `project.yml`: iOS `UIBackgroundModes` (`fetch`) and `BGTaskSchedulerPermittedIdentifiers`.
+- System frameworks: BackgroundTasks (iOS), UserNotifications (Mac and iOS). No external dependency.
+- Nothing on the macOS side when the app is quit: no process runs (unchanged).

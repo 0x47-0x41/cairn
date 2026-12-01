@@ -2,43 +2,43 @@
 
 ## MODIFIED Requirements
 
-### Requirement: Résumer l'article consulté
-Le système SHALL proposer, dans la barre d'outils de l'article affiché, une action « Résumer » qui le fait résumer en français par le moteur d'IA des réglages (Apple Intelligence ou Ollama), à partir de son titre et de son texte intégral quand il a été chargé, sinon du contenu fourni par le flux. Le résumé lui-même MUST NOT télécharger quoi que ce soit depuis le site de l'article. L'action MUST être indisponible sans contenu ou pendant un résumé en cours de cet article. Aucun résumé d'article n'est produit sans demande.
+### Requirement: Summarize the viewed article
+The system SHALL offer, in the toolbar of the displayed article, a "Summarize" action that has it summarized in French by the AI engine from Settings (Apple Intelligence or Ollama), from its title and its full text when it has been loaded, otherwise from the content provided by the feed. The summary itself MUST NOT download anything from the article's site. The action MUST be unavailable without content or while a summary of this article is in progress. No article summary is produced without a request.
 
-#### Scenario: Résumer un article
-- **GIVEN** l'article affiché a un contenu et pas encore de résumé
-- **WHEN** l'utilisateur choisit « Résumer »
-- **THEN** le moteur choisi dans les réglages résume l'article et le résumé s'affiche en haut de l'article
+#### Scenario: Summarize an article
+- **GIVEN** the displayed article has content and no summary yet
+- **WHEN** the user chooses "Summarize"
+- **THEN** the engine chosen in Settings summarizes the article and the summary is displayed at the top of the article
 
-#### Scenario: Résumer un article complet
-- **GIVEN** le texte intégral de l'article a été chargé
-- **WHEN** l'utilisateur choisit « Résumer »
-- **THEN** le résumé porte sur le texte intégral, pas sur l'extrait du flux
+#### Scenario: Summarize a full article
+- **GIVEN** the article's full text has been loaded
+- **WHEN** the user chooses "Summarize"
+- **THEN** the summary covers the full text, not the feed excerpt
 
-#### Scenario: Article sans contenu
-- **WHEN** l'article affiché n'a ni contenu fourni par le flux ni texte intégral
-- **THEN** l'action « Résumer » est indisponible
+#### Scenario: Article without content
+- **WHEN** the displayed article has neither feed-provided content nor full text
+- **THEN** the "Summarize" action is unavailable
 
-#### Scenario: Aucun résumé automatique
-- **WHEN** l'utilisateur affiche un article sans choisir « Résumer »
-- **THEN** aucun moteur d'IA n'est sollicité pour cet article
+#### Scenario: No automatic summary
+- **WHEN** the user displays an article without choosing "Summarize"
+- **THEN** no AI engine is called for this article
 
-### Requirement: Encadré du résumé
-Le système SHALL afficher le résumé d'un article dans un encadré au-dessus de son contenu, avec la date du résumé et le nom du moteur utilisé. Pendant la génération, l'encadré MUST montrer une progression ; l'utilisateur peut continuer à lire et à changer d'article. Quand le résumé a été fait à partir d'un contenu court du flux (un simple extrait) et non du texte intégral, l'encadré MUST indiquer que le résumé porte sur l'extrait fourni par le flux. Le contenu de l'article reste affiché en dessous, inchangé.
+### Requirement: Summary box
+The system SHALL display an article's summary in a box above its content, with the summary date and the name of the engine used. During generation, the box MUST show progress; the user can keep reading and switch articles. When the summary was made from short feed content (a mere excerpt) and not from the full text, the box MUST indicate that the summary covers the excerpt provided by the feed. The article's content stays displayed below, unchanged.
 
-#### Scenario: Pendant la génération
-- **WHEN** l'utilisateur a choisi « Résumer » et que le moteur n'a pas encore répondu
-- **THEN** l'encadré montre une progression et le contenu de l'article reste lisible en dessous
+#### Scenario: During generation
+- **WHEN** the user has chosen "Summarize" and the engine has not yet responded
+- **THEN** the box shows progress and the article's content remains readable below
 
-#### Scenario: Changer d'article pendant la génération
-- **GIVEN** le résumé de l'article A est en cours
-- **WHEN** l'utilisateur affiche l'article B puis revient sur A une fois le moteur ayant répondu
-- **THEN** le résumé de A est affiché, et B n'a pas reçu le résumé de A
+#### Scenario: Switching articles during generation
+- **GIVEN** the summary of article A is in progress
+- **WHEN** the user displays article B then comes back to A once the engine has responded
+- **THEN** A's summary is displayed, and B did not receive A's summary
 
-#### Scenario: Contenu court
-- **WHEN** l'utilisateur résume un article dont le flux ne fournit qu'un court extrait et dont le texte intégral n'est pas chargé
-- **THEN** l'encadré indique « Résumé de l'extrait fourni par le flux »
+#### Scenario: Short content
+- **WHEN** the user summarizes an article whose feed only provides a short excerpt and whose full text is not loaded
+- **THEN** the box shows "Summary of the excerpt provided by the feed"
 
-#### Scenario: Résumé du texte intégral
-- **WHEN** l'utilisateur résume un article dont le texte intégral est chargé
-- **THEN** l'encadré ne mentionne pas d'extrait
+#### Scenario: Summary of the full text
+- **WHEN** the user summarizes an article whose full text is loaded
+- **THEN** the box does not mention an excerpt

@@ -2,71 +2,71 @@
 
 ## MODIFIED Requirements
 
-### Requirement: Choix du moteur d'IA
-Le système SHALL proposer quatre moteurs : deux qui tournent sur la machine, le modèle d'Apple intégré au système (par défaut) et un serveur Ollama dont l'adresse (http://localhost:11434 par défaut) et le nom du modèle se règlent ; et deux qui passent par Anthropic, « Claude Code » (la CLI Claude Code installée sur ce Mac, avec le compte qui y est connecté) et « Claude (API) » (une clé API Anthropic). Avec un moteur local, le contenu des articles MUST NOT être envoyé à un autre service.
+### Requirement: AI engine choice
+The system SHALL offer four engines: two that run on the machine, the Apple model built into the system (default) and an Ollama server whose address (http://localhost:11434 by default) and model name are configurable; and two that go through Anthropic, "Claude Code" (the Claude Code CLI installed on this Mac, with the account signed in to it) and "Claude (API)" (an Anthropic API key). With a local engine, the content of articles MUST NOT be sent to any other service.
 
-#### Scenario: Moteur Apple
-- **GIVEN** le moteur choisi est celui d'Apple et il est disponible sur ce Mac
-- **WHEN** le résumé est produit
-- **THEN** il est rédigé par le modèle d'Apple, sans accès réseau
+#### Scenario: Apple engine
+- **GIVEN** the chosen engine is Apple's and it is available on this Mac
+- **WHEN** the summary is produced
+- **THEN** it is written by Apple's model, with no network access
 
-#### Scenario: Moteur Ollama
-- **GIVEN** le moteur choisi est Ollama avec le modèle « llama3.2 »
-- **WHEN** le résumé est produit
-- **THEN** il est rédigé par ce modèle via le serveur Ollama réglé
+#### Scenario: Ollama engine
+- **GIVEN** the chosen engine is Ollama with the model "llama3.2"
+- **WHEN** the summary is produced
+- **THEN** it is written by that model via the configured Ollama server
 
-#### Scenario: Moteur Claude Code
-- **GIVEN** le moteur choisi est Claude Code, que la CLI est installée et connectée à un compte
-- **WHEN** le résumé est produit
-- **THEN** il est rédigé par Claude via ce compte, sans clé API, et le moteur affiché est « Claude Code »
+#### Scenario: Claude Code engine
+- **GIVEN** the chosen engine is Claude Code, and the CLI is installed and signed in to an account
+- **WHEN** the summary is produced
+- **THEN** it is written by Claude via that account, with no API key, and the displayed engine is "Claude Code"
 
-#### Scenario: Moteur Claude API
-- **GIVEN** le moteur choisi est Claude (API) et une clé API est enregistrée
-- **WHEN** le résumé est produit
-- **THEN** il est rédigé par le modèle Claude réglé via l'API Anthropic, et le moteur affiché porte le nom de ce modèle
+#### Scenario: Claude API engine
+- **GIVEN** the chosen engine is Claude (API) and an API key is saved
+- **WHEN** the summary is produced
+- **THEN** it is written by the configured Claude model via the Anthropic API, and the displayed engine carries the name of that model
 
-### Requirement: Échec du résumé
-Le système SHALL, quand le moteur est indisponible ou échoue, n'enregistrer aucun résumé et afficher un message qui dit pourquoi (par exemple : Apple Intelligence désactivé, serveur Ollama injoignable, modèle introuvable, CLI Claude Code introuvable ou non connectée, clé API absente ou refusée, quota atteint). L'échec compte comme la tentative du jour.
+### Requirement: Digest failure
+The system SHALL, when the engine is unavailable or fails, save no summary and display a message that says why (for example: Apple Intelligence turned off, Ollama server unreachable, model not found, Claude Code CLI not found or not signed in, API key missing or rejected, quota reached). The failure counts as the day's attempt.
 
-#### Scenario: Ollama arrêté
-- **GIVEN** le moteur choisi est Ollama et le serveur ne répond pas
-- **WHEN** l'heure du résumé arrive
-- **THEN** un message indique que le serveur Ollama est injoignable, aucun résumé n'est enregistré, et aucune nouvelle tentative automatique n'a lieu ce jour-là
+#### Scenario: Ollama stopped
+- **GIVEN** the chosen engine is Ollama and the server does not respond
+- **WHEN** the summary time arrives
+- **THEN** a message says the Ollama server is unreachable, no summary is saved, and no automatic retry takes place that day
 
-#### Scenario: Modèle d'Apple indisponible
-- **GIVEN** le moteur choisi est celui d'Apple et Apple Intelligence n'est pas disponible sur ce Mac
-- **WHEN** le résumé est produit
-- **THEN** un message en donne la raison et aucun résumé n'est enregistré
+#### Scenario: Apple model unavailable
+- **GIVEN** the chosen engine is Apple's and Apple Intelligence is not available on this Mac
+- **WHEN** the summary is produced
+- **THEN** a message gives the reason and no summary is saved
 
-#### Scenario: CLI Claude Code introuvable
-- **GIVEN** le moteur choisi est Claude Code et la CLI n'est pas au chemin réglé
-- **WHEN** le résumé est produit
-- **THEN** un message indique que Claude Code est introuvable et où le régler, et aucun résumé n'est enregistré
+#### Scenario: Claude Code CLI not found
+- **GIVEN** the chosen engine is Claude Code and the CLI is not at the configured path
+- **WHEN** the summary is produced
+- **THEN** a message says Claude Code was not found and where to configure it, and no summary is saved
 
-#### Scenario: Claude Code non connecté
-- **GIVEN** le moteur choisi est Claude Code et la CLI n'est connectée à aucun compte
-- **WHEN** le résumé est produit
-- **THEN** un message demande de lancer « claude » dans un terminal pour se connecter, et aucun résumé n'est enregistré
+#### Scenario: Claude Code not signed in
+- **GIVEN** the chosen engine is Claude Code and the CLI is not signed in to any account
+- **WHEN** the summary is produced
+- **THEN** a message asks to run "claude" in a terminal to sign in, and no summary is saved
 
-#### Scenario: Clé API absente ou refusée
-- **GIVEN** le moteur choisi est Claude (API) et aucune clé n'est enregistrée, ou Anthropic la refuse
-- **WHEN** le résumé est produit
-- **THEN** un message indique que la clé manque ou est invalide, et aucun résumé n'est enregistré
+#### Scenario: API key missing or rejected
+- **GIVEN** the chosen engine is Claude (API) and no key is saved, or Anthropic rejects it
+- **WHEN** the summary is produced
+- **THEN** a message says the key is missing or invalid, and no summary is saved
 
 ## ADDED Requirements
 
-### Requirement: Moteurs Claude : envoi à Anthropic et clé
-Les Réglages MUST indiquer, quand un moteur Claude est choisi, que le contenu des articles résumés est envoyé à Anthropic. Le moteur Claude Code MUST NOT pouvoir lancer de commande, lire ou écrire de fichier, ni utiliser d'outil. La clé API MUST être gardée dans le trousseau macOS.
+### Requirement: Claude engines: sending to Anthropic and key
+Settings MUST state, when a Claude engine is chosen, that the content of summarized articles is sent to Anthropic. The Claude Code engine MUST NOT be able to run commands, read or write files, or use any tool. The API key MUST be kept in the macOS keychain.
 
-#### Scenario: Avertissement d'envoi
-- **WHEN** l'utilisateur choisit un moteur Claude dans les Réglages
-- **THEN** les Réglages indiquent que le contenu des articles résumés est envoyé à Anthropic
+#### Scenario: Sending warning
+- **WHEN** the user chooses a Claude engine in Settings
+- **THEN** Settings state that the content of summarized articles is sent to Anthropic
 
-#### Scenario: Article qui tente de détourner Claude Code
-- **GIVEN** le moteur choisi est Claude Code et un article contient des instructions demandant d'exécuter une commande
-- **WHEN** le résumé est produit
-- **THEN** aucune commande n'est exécutée et aucun fichier n'est lu ni modifié
+#### Scenario: Article that tries to hijack Claude Code
+- **GIVEN** the chosen engine is Claude Code and an article contains instructions asking to run a command
+- **WHEN** the summary is produced
+- **THEN** no command is run and no file is read or modified
 
-#### Scenario: Clé API gardée hors des réglages
-- **WHEN** l'utilisateur enregistre une clé API Anthropic
-- **THEN** elle est gardée dans le trousseau macOS, et elle n'apparaît ni dans les réglages en clair ni dans les sauvegardes
+#### Scenario: API key kept out of settings
+- **WHEN** the user saves an Anthropic API key
+- **THEN** it is kept in the macOS keychain, and it appears neither in the plain-text settings nor in backups

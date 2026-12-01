@@ -2,23 +2,23 @@
 
 ## MODIFIED Requirements
 
-### Requirement: Contenu du résumé
-Le système SHALL, pour produire un résumé, rafraîchir d'abord les abonnements puis résumer les articles publiés dans les 24 heures précédant le moment du résumé, tous abonnements confondus. Le résumé MUST être rédigé dans la langue de l'interface (français ou anglais), regrouper les sujets proches, et être suivi de la liste des articles résumés avec leur titre, leur source et un lien vers chacun.
+### Requirement: Digest content
+The system SHALL, to produce a digest, first refresh the subscriptions then summarize the articles published in the 24 hours preceding the time of the digest, across all subscriptions. The digest MUST be written in the interface language (French or English), group related topics, and be followed by the list of the summarized articles with their title, their source and a link to each.
 
-#### Scenario: Articles du jour
-- **GIVEN** cinq articles ont été publiés dans les 24 dernières heures et d'autres avant
-- **WHEN** le résumé est produit
-- **THEN** il porte sur ces cinq articles seulement, et les cinq figurent dans la liste qui le suit
+#### Scenario: Articles of the day
+- **GIVEN** five articles were published in the last 24 hours and others before
+- **WHEN** the digest is produced
+- **THEN** it covers only those five articles, and all five appear in the list that follows it
 
-#### Scenario: Lien vers un article
-- **WHEN** l'utilisateur clique sur un article de la liste d'un résumé
-- **THEN** l'article s'ouvre dans le navigateur
+#### Scenario: Link to an article
+- **WHEN** the user clicks an article in a digest's list
+- **THEN** the article opens in the browser
 
-#### Scenario: Aucun article
-- **WHEN** aucun article n'a été publié dans les 24 dernières heures au moment du résumé
-- **THEN** aucun résumé n'est créé et l'IA n'est pas appelée
+#### Scenario: No articles
+- **WHEN** no article was published in the last 24 hours at the time of the digest
+- **THEN** no digest is created and the AI is not called
 
-#### Scenario: Digest dans la langue de l'interface
-- **GIVEN** l'interface est en anglais
-- **WHEN** le résumé du jour est produit
-- **THEN** le moteur reçoit la consigne de rédiger le résumé en anglais
+#### Scenario: Digest in the interface language
+- **GIVEN** the interface is in English
+- **WHEN** today's digest is produced
+- **THEN** the engine is instructed to write the digest in English

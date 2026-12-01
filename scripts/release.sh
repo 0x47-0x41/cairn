@@ -49,4 +49,4 @@ cat > "$out/appcast.xml" <<EOF
 EOF
 
 gh release upload "$tag" "$dmg" "$out/appcast.xml" --clobber
-echo "✓ $dmg et appcast.xml attachés à la release $tag"
+echo "✓ $dmg and appcast.xml attached to release $tag"

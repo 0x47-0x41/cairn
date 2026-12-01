@@ -2,35 +2,35 @@
 
 ## ADDED Requirements
 
-### Requirement: Notification du résumé prêt
-Le système SHALL, quand le réglage « Me prévenir quand le résumé est prêt » est activé, envoyer une notification « Ton résumé du jour est prêt » dès qu'un résumé automatique est produit alors que Cairn n'est pas au premier plan. Toucher ou cliquer la notification MUST ouvrir Cairn sur ce résumé. Aucune notification n'est envoyée pour un résumé demandé à la main, ni en cas d'échec.
+### Requirement: Digest ready notification
+The system SHALL, when the "Notify me when the digest is ready" setting is on, send a "Your daily digest is ready" notification as soon as an automatic digest is produced while Cairn is not in the foreground. Tapping or clicking the notification MUST open Cairn on that digest. No notification is sent for a digest requested manually, nor on failure.
 
-#### Scenario: Résumé produit fenêtre fermée sur Mac
-- **GIVEN** le réglage est activé et la fenêtre de Cairn est fermée sans quitter l'app
-- **WHEN** le résumé de 8 h est produit
-- **THEN** une notification annonce que le résumé du jour est prêt
+#### Scenario: Digest produced with the window closed on Mac
+- **GIVEN** the setting is on and the Cairn window is closed without quitting the app
+- **WHEN** the 8 a.m. digest is produced
+- **THEN** a notification announces that the daily digest is ready
 
-#### Scenario: Ouvrir le résumé depuis la notification
-- **WHEN** l'utilisateur touche la notification
-- **THEN** Cairn s'ouvre sur l'entrée « Résumés quotidiens » avec ce résumé affiché
+#### Scenario: Opening the digest from the notification
+- **WHEN** the user taps the notification
+- **THEN** Cairn opens on the "Daily digests" entry with that digest displayed
 
-#### Scenario: App au premier plan
-- **GIVEN** le réglage est activé et Cairn est au premier plan
-- **WHEN** le résumé du jour est produit
-- **THEN** aucune notification n'est envoyée
+#### Scenario: App in the foreground
+- **GIVEN** the setting is on and Cairn is in the foreground
+- **WHEN** the daily digest is produced
+- **THEN** no notification is sent
 
-#### Scenario: Réglage désactivé
-- **GIVEN** le réglage est désactivé
-- **WHEN** un résumé automatique est produit en arrière-plan
-- **THEN** aucune notification n'est envoyée
+#### Scenario: Setting off
+- **GIVEN** the setting is off
+- **WHEN** an automatic digest is produced in the background
+- **THEN** no notification is sent
 
-### Requirement: Réglage des notifications du résumé
-Le système SHALL proposer dans la section Résumé quotidien des Réglages un interrupteur « Me prévenir quand le résumé est prêt », désactivé par défaut. L'activer MUST demander l'autorisation des notifications au système ; si elle est refusée, l'interrupteur revient à désactivé et un message indique comment l'autoriser dans les réglages du système.
+### Requirement: Digest notification setting
+The system SHALL offer in the Daily digest section of Settings a "Notify me when the digest is ready" switch, off by default. Turning it on MUST request notification permission from the system; if it is refused, the switch returns to off and a message explains how to allow it in the system settings.
 
-#### Scenario: Autorisation accordée
-- **WHEN** l'utilisateur active l'interrupteur et accepte la demande du système
-- **THEN** l'interrupteur reste activé
+#### Scenario: Permission granted
+- **WHEN** the user turns the switch on and accepts the system request
+- **THEN** the switch stays on
 
-#### Scenario: Autorisation refusée
-- **WHEN** l'utilisateur active l'interrupteur et refuse la demande du système
-- **THEN** l'interrupteur revient à désactivé et un message explique comment autoriser les notifications
+#### Scenario: Permission refused
+- **WHEN** the user turns the switch on and refuses the system request
+- **THEN** the switch returns to off and a message explains how to allow notifications

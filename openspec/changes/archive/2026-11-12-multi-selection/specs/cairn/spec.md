@@ -2,44 +2,44 @@
 
 ## ADDED Requirements
 
-### Requirement: Garder plusieurs articles
-Le système SHALL permettre de garder toute la sélection dans un cairn choisi. Les articles pas encore gardés y sont gardés ; ceux déjà gardés dans un autre cairn y sont déplacés avec leur note et leurs tags. Quand il n'existe qu'un cairn, l'action « Garder dans le cairn » MUST garder les articles qui ne le sont pas encore, sans demander de cairn.
+### Requirement: Keep multiple articles
+The system SHALL allow keeping the whole selection in a chosen cairn. Articles not yet kept are kept there; those already kept in another cairn are moved there with their note and tags. When only one cairn exists, the "Keep in cairn" action MUST keep the articles that are not yet kept, without asking for a cairn.
 
-#### Scenario: Garder une sélection mixte
-- **GIVEN** il existe les cairns « Veille » et « Lire plus tard », et deux articles non gardés et un article gardé dans « Lire plus tard » sont sélectionnés
-- **WHEN** l'utilisateur choisit « Garder dans » puis « Veille »
-- **THEN** les trois articles sont dans « Veille », et l'article déplacé garde sa note et ses tags
+#### Scenario: Keep a mixed selection
+- **GIVEN** the cairns "Watch" and "Read later" exist, and two unkept articles and one article kept in "Read later" are selected
+- **WHEN** the user chooses "Keep in" then "Watch"
+- **THEN** the three articles are in "Watch", and the moved article keeps its note and tags
 
-#### Scenario: Un seul cairn
-- **GIVEN** il n'existe qu'un cairn et trois articles non gardés sont sélectionnés
-- **WHEN** l'utilisateur choisit « Garder dans le cairn »
-- **THEN** les trois articles sont gardés dans ce cairn
+#### Scenario: A single cairn
+- **GIVEN** only one cairn exists and three unkept articles are selected
+- **WHEN** the user chooses "Keep in cairn"
+- **THEN** the three articles are kept in that cairn
 
-### Requirement: Retirer plusieurs articles du cairn
-Le système SHALL proposer « Retirer du cairn » quand tous les articles sélectionnés sont gardés, et retirer alors toute la sélection. Si au moins un d'eux a une note ou des tags, le système MUST demander une seule confirmation pour tout le lot, qui indique combien d'articles perdront leur note ou leurs tags.
+### Requirement: Remove multiple articles from the cairn
+The system SHALL offer "Remove from cairn" when all selected articles are kept, and then remove the whole selection. If at least one of them has a note or tags, the system MUST ask for a single confirmation for the whole batch, which states how many articles will lose their note or tags.
 
-#### Scenario: Retirer sans note
-- **GIVEN** trois articles gardés sans note ni tag sont sélectionnés
-- **WHEN** l'utilisateur choisit « Retirer du cairn »
-- **THEN** les trois articles ne sont plus gardés, sans confirmation
+#### Scenario: Remove without notes
+- **GIVEN** three kept articles with no note or tag are selected
+- **WHEN** the user chooses "Remove from cairn"
+- **THEN** the three articles are no longer kept, without confirmation
 
-#### Scenario: Retirer avec des notes
-- **GIVEN** trois articles gardés sont sélectionnés et deux ont une note
-- **WHEN** l'utilisateur choisit « Retirer du cairn »
-- **THEN** une seule confirmation indique que 2 articles perdront leur note ou leurs tags, et les trois sont retirés si l'utilisateur confirme
+#### Scenario: Remove with notes
+- **GIVEN** three kept articles are selected and two have a note
+- **WHEN** the user chooses "Remove from cairn"
+- **THEN** a single confirmation states that 2 articles will lose their note or tags, and the three are removed if the user confirms
 
-#### Scenario: Sélection en partie non gardée
-- **WHEN** la sélection contient au moins un article non gardé
-- **THEN** « Retirer du cairn » n'est pas proposé
+#### Scenario: Partly unkept selection
+- **WHEN** the selection contains at least one unkept article
+- **THEN** "Remove from cairn" is not offered
 
-### Requirement: Supprimer plusieurs articles orphelins
-Le système SHALL permettre de supprimer d'un coup, après une seule confirmation, une sélection dont tous les articles ont perdu leur abonnement. Quand la sélection contient au moins un article d'un abonnement suivi, la suppression MUST NOT être proposée.
+### Requirement: Delete multiple orphan articles
+The system SHALL allow deleting at once, after a single confirmation, a selection in which all articles have lost their subscription. When the selection contains at least one article from a followed subscription, deletion MUST NOT be offered.
 
-#### Scenario: Supprimer trois orphelins
-- **GIVEN** trois articles dont l'abonnement a été supprimé sont sélectionnés
-- **WHEN** l'utilisateur choisit « Supprimer 3 articles… » ou appuie sur Supprimer, puis confirme
-- **THEN** les trois articles sont supprimés
+#### Scenario: Delete three orphans
+- **GIVEN** three articles whose subscription was deleted are selected
+- **WHEN** the user chooses "Delete 3 articles…" or presses Delete, then confirms
+- **THEN** the three articles are deleted
 
-#### Scenario: Sélection avec un article suivi
-- **WHEN** la sélection contient un article d'un abonnement suivi
-- **THEN** la suppression n'est pas proposée et la touche Supprimer est sans effet
+#### Scenario: Selection with a followed article
+- **WHEN** the selection contains an article from a followed subscription
+- **THEN** deletion is not offered and the Delete key has no effect

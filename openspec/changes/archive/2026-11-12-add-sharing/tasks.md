@@ -1,15 +1,15 @@
 # Tasks
 
-## 1. Partager un article
+## 1. Share an article
 
-- [x] 1.1 Ajouter `ShareLink` (titre et lien) dans la barre d'outils du panneau de lecture, avant « Ouvrir dans le navigateur ». Le rendre indisponible sans lien http(s). Vérifier sur Mac et sur le simulateur iPhone que la feuille de partage s'ouvre avec le titre et le lien.
-- [x] 1.2 Ajouter « Partager » au menu contextuel d'un article (`ArticleMenuItems`). Vérifier sur Mac (clic droit) et sur iPhone (appui long).
-- [x] 1.3 Ajouter le bouton grisé à `DisabledReaderToolbar`, à la même position. Vérifier par capture sur Mac que la barre d'outils garde la même disposition avec et sans article.
+- [x] 1.1 Add `ShareLink` (title and link) to the reading pane toolbar, before "Open in browser". Make it unavailable without an http(s) link. Check on Mac and on the iPhone simulator that the share sheet opens with the title and the link.
+- [x] 1.2 Add "Share" to an article's context menu (`ArticleMenuItems`). Check on Mac (right-click) and on iPhone (long press).
+- [x] 1.3 Add the greyed-out button to `DisabledReaderToolbar`, in the same position. Check with a screenshot on Mac that the toolbar keeps the same layout with and without an article.
 
-## 2. Vérification
+## 2. Verification
 
-- [x] 2.1 Vérifier que `openspec validate add-sharing --strict` passe et que les scénarios de la spec `sharing` sont vérifiés sur Mac, iPhone et iPad.
+- [x] 2.1 Check that `openspec validate add-sharing --strict` passes and that the scenarios of the `sharing` spec are verified on Mac, iPhone and iPad.
 
 ## Workflow follow-up
 
-- Archiver le changement une fois la PR fusionnée, avec création de la spec `sharing` et synchronisation de `article-reading`.
+- Archive the change once the PR is merged, creating the `sharing` spec and syncing `article-reading`.

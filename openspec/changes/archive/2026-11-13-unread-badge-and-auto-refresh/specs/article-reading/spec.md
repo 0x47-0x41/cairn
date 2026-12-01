@@ -1,41 +1,41 @@
 ## ADDED Requirements
 
-### Requirement: Badge des non-lus sur l'icône du Dock
-Le système SHALL afficher sur l'icône du Dock le nombre d'articles non lus, le même que celui de « Tous les articles », fenêtre ouverte ou fermée. Aucun badge n'est affiché quand il n'y a aucun article non lu.
+### Requirement: Unread badge on the Dock icon
+The system SHALL display on the Dock icon the number of unread articles, the same as that of "All articles", with the window open or closed. No badge is displayed when there is no unread article.
 
-#### Scenario: Articles non lus
-- **WHEN** la liste « Tous les articles » contient 7 articles non lus
-- **THEN** l'icône de Cairn dans le Dock affiche 7
+#### Scenario: Unread articles
+- **WHEN** the "All articles" list contains 7 unread articles
+- **THEN** Cairn's icon in the Dock shows 7
 
-#### Scenario: Lecture d'un article
-- **WHEN** l'utilisateur lit un article non lu
-- **THEN** le badge diminue de 1
+#### Scenario: Reading an article
+- **WHEN** the user reads an unread article
+- **THEN** the badge decreases by 1
 
-#### Scenario: Nouveaux articles fenêtre fermée
-- **GIVEN** l'application tourne sans fenêtre ouverte
-- **WHEN** un rafraîchissement apporte 3 nouveaux articles
-- **THEN** le badge augmente de 3
+#### Scenario: New articles with the window closed
+- **GIVEN** the application runs with no window open
+- **WHEN** a refresh brings 3 new articles
+- **THEN** the badge increases by 3
 
-#### Scenario: Tout est lu
-- **WHEN** aucun article n'est non lu
-- **THEN** l'icône du Dock n'affiche aucun badge
+#### Scenario: Everything read
+- **WHEN** no article is unread
+- **THEN** the Dock icon shows no badge
 
-### Requirement: Réglage du badge
-Le système SHALL proposer dans la section Affichage des Réglages un interrupteur « Badge sur l'icône », activé par défaut. Désactivé, l'icône du Dock MUST NOT afficher de badge. macOS n'affiche le badge qu'avec l'autorisation des pastilles : quand l'interrupteur est activé, le système MUST la demander, et MUST signaler dans les Réglages qu'elle a été refusée.
+### Requirement: Badge setting
+The system SHALL offer in the Display section of Settings a "Badge on the icon" switch, enabled by default. When disabled, the Dock icon MUST NOT show a badge. macOS only shows the badge with badge authorization: when the switch is turned on, the system MUST request it, and MUST flag in Settings that it was denied.
 
-#### Scenario: Premier lancement
-- **WHEN** l'utilisateur lance l'application pour la première fois
-- **THEN** macOS demande l'autorisation des notifications de Cairn, pastilles comprises
+#### Scenario: First launch
+- **WHEN** the user launches the application for the first time
+- **THEN** macOS asks for Cairn's notification authorization, badges included
 
-#### Scenario: Pastilles refusées
-- **GIVEN** les pastilles de Cairn sont désactivées dans Réglages Système
-- **WHEN** l'utilisateur ouvre les Réglages avec « Badge sur l'icône » activé
-- **THEN** un texte indique que les pastilles sont désactivées et comment les autoriser
+#### Scenario: Badges denied
+- **GIVEN** Cairn's badges are turned off in System Settings
+- **WHEN** the user opens Settings with "Badge on the icon" enabled
+- **THEN** a text says badges are turned off and how to allow them
 
-#### Scenario: Désactiver le badge
-- **WHEN** l'utilisateur désactive « Badge sur l'icône »
-- **THEN** le badge disparaît aussitôt de l'icône du Dock
+#### Scenario: Disable the badge
+- **WHEN** the user disables "Badge on the icon"
+- **THEN** the badge disappears from the Dock icon immediately
 
-#### Scenario: Réactiver le badge
-- **WHEN** l'utilisateur réactive « Badge sur l'icône » alors que 7 articles sont non lus
-- **THEN** l'icône du Dock affiche 7 aussitôt
+#### Scenario: Re-enable the badge
+- **WHEN** the user re-enables "Badge on the icon" while 7 articles are unread
+- **THEN** the Dock icon shows 7 immediately

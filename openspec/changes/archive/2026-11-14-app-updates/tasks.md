@@ -1,17 +1,17 @@
 # Tasks
 
-## 1. Clés et configuration
+## 1. Keys and configuration
 
-- [x] 1.1 Paquet Sparkle ; clé EdDSA générée, clé publique et réglages Sparkle dans `project.yml` ; exceptions du sandbox
+- [x] 1.1 Sparkle package; EdDSA key generated, public key and Sparkle settings in `project.yml`; sandbox exceptions
 
 ## 2. App
 
-- [x] 2.1 Contrôleur Sparkle au lancement (release seulement) et « Rechercher les mises à jour… » dans le menu Cairn ; vérifier le build Release et le menu
+- [x] 2.1 Sparkle controller at launch (release only) and "Check for Updates…" in the Cairn menu; verify the Release build and the menu
 
 ## 3. Release
 
-- [x] 3.1 `release.sh` signe le DMG, écrit `appcast.xml` et l'attache à la release ; tester la génération de l'appcast sans publier
+- [x] 3.1 `release.sh` signs the DMG, writes `appcast.xml` and attaches it to the release; test the appcast generation without publishing
 
-## 4. Intégration
+## 4. Integration
 
-- [x] 4.1 `swift test` vert et `BUILD SUCCEEDED` (Debug et Release)
+- [x] 4.1 `swift test` green and `BUILD SUCCEEDED` (Debug and Release)

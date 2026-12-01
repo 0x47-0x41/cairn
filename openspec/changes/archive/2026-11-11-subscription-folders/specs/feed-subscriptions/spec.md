@@ -1,71 +1,71 @@
 ## ADDED Requirements
 
-### Requirement: Classer les abonnements dans des dossiers
-Le système SHALL permettre de créer des dossiers nommés et d'y ranger les abonnements, sur un seul niveau. Un abonnement MUST être dans au plus un dossier ; les abonnements sans dossier restent à la racine. Deux dossiers MUST NOT porter le même nom (casse et accents ignorés). Chaque dossier MUST afficher le total des articles non lus de ses abonnements.
+### Requirement: Organize subscriptions in folders
+The system SHALL allow creating named folders and filing subscriptions in them, on a single level. A subscription MUST be in at most one folder; subscriptions without a folder stay at the root. Two folders MUST NOT have the same name (case and accents ignored). Each folder MUST display the total of unread articles of its subscriptions.
 
-#### Scenario: Créer un dossier
-- **WHEN** l'utilisateur choisit « Nouveau dossier… » et saisit « Swift »
-- **THEN** un dossier « Swift » vide apparaît dans la section Abonnements
+#### Scenario: Create a folder
+- **WHEN** the user chooses "New folder…" and enters "Swift"
+- **THEN** an empty folder "Swift" appears in the Subscriptions section
 
-#### Scenario: Nom déjà pris
-- **WHEN** l'utilisateur crée ou renomme un dossier avec le nom « swift » alors qu'un dossier « Swift » existe
-- **THEN** aucun dossier n'est créé ni renommé et l'utilisateur en est informé
+#### Scenario: Name already taken
+- **WHEN** the user creates or renames a folder with the name "swift" while a folder "Swift" exists
+- **THEN** no folder is created or renamed and the user is informed
 
-#### Scenario: Ranger par glisser-déposer
-- **WHEN** l'utilisateur fait glisser un abonnement sur le dossier « Swift »
-- **THEN** l'abonnement apparaît dans « Swift » et n'est plus à la racine ni dans son ancien dossier
+#### Scenario: File by drag and drop
+- **WHEN** the user drags a subscription onto the folder "Swift"
+- **THEN** the subscription appears in "Swift" and is no longer at the root or in its previous folder
 
-#### Scenario: Ranger par le menu contextuel
-- **WHEN** l'utilisateur choisit « Déplacer vers » > « Aucun dossier » sur un abonnement rangé
-- **THEN** l'abonnement revient à la racine de la section Abonnements
+#### Scenario: File via the context menu
+- **WHEN** the user chooses "Move to" > "No folder" on a filed subscription
+- **THEN** the subscription goes back to the root of the Subscriptions section
 
-#### Scenario: Compteur du dossier
-- **WHEN** le dossier « Swift » contient deux abonnements avec 3 et 4 articles non lus
-- **THEN** le dossier affiche 7
+#### Scenario: Folder counter
+- **WHEN** the folder "Swift" contains two subscriptions with 3 and 4 unread articles
+- **THEN** the folder displays 7
 
-#### Scenario: Replier un dossier
-- **WHEN** l'utilisateur replie le dossier « Swift »
-- **THEN** ses abonnements sont masqués dans la barre latérale et son compteur reste visible
+#### Scenario: Collapse a folder
+- **WHEN** the user collapses the folder "Swift"
+- **THEN** its subscriptions are hidden in the sidebar and its counter stays visible
 
-### Requirement: Renommer et supprimer un dossier
-Le système SHALL permettre de renommer un dossier et de le supprimer. La suppression d'un dossier MUST conserver ses abonnements et leurs articles, qui reviennent à la racine.
+### Requirement: Rename and delete a folder
+The system SHALL allow renaming a folder and deleting it. Deleting a folder MUST keep its subscriptions and their articles, which go back to the root.
 
-#### Scenario: Renommer
-- **WHEN** l'utilisateur renomme le dossier « Swift » en « Apple »
-- **THEN** le dossier s'appelle « Apple » et garde ses abonnements
+#### Scenario: Rename
+- **WHEN** the user renames the folder "Swift" to "Apple"
+- **THEN** the folder is called "Apple" and keeps its subscriptions
 
-#### Scenario: Supprimer
-- **WHEN** l'utilisateur supprime un dossier contenant deux abonnements
-- **THEN** le dossier disparaît, les deux abonnements sont à la racine avec tous leurs articles
+#### Scenario: Delete
+- **WHEN** the user deletes a folder containing two subscriptions
+- **THEN** the folder disappears, the two subscriptions are at the root with all their articles
 
 ## MODIFIED Requirements
 
-### Requirement: Importer un fichier OPML
-Le système SHALL permettre d'importer un fichier OPML et de créer un abonnement pour chaque flux qu'il contient, y compris les flux imbriqués dans des dossiers. Chaque nouvel abonnement MUST être rangé dans le dossier de premier niveau qui le contient, créé s'il n'existe pas (même nom, casse et accents ignorés) ; les sous-dossiers sont fusionnés dans ce dossier. Les flux déjà suivis MUST être ignorés et garder leur dossier actuel.
+### Requirement: Import an OPML file
+The system SHALL allow importing an OPML file and creating a subscription for each feed it contains, including feeds nested in folders. Each new subscription MUST be filed in the top-level folder that contains it, created if it does not exist (same name, case and accents ignored); subfolders are merged into that folder. Feeds already followed MUST be ignored and keep their current folder.
 
-#### Scenario: Import d'un OPML avec dossiers
-- **WHEN** l'utilisateur importe un OPML contenant des flux répartis dans des dossiers
-- **THEN** un abonnement est créé pour chaque flux, rangé dans un dossier du même nom que son dossier de premier niveau
+#### Scenario: Import an OPML with folders
+- **WHEN** the user imports an OPML containing feeds spread across folders
+- **THEN** a subscription is created for each feed, filed in a folder with the same name as its top-level folder
 
-#### Scenario: Sous-dossier
-- **WHEN** l'OPML contient un flux dans le dossier « Inner », lui-même dans le dossier « Swift »
-- **THEN** l'abonnement est rangé dans le dossier « Swift »
+#### Scenario: Subfolder
+- **WHEN** the OPML contains a feed in the folder "Inner", itself in the folder "Swift"
+- **THEN** the subscription is filed in the folder "Swift"
 
-#### Scenario: Dossier existant
-- **WHEN** l'OPML contient un dossier « swift » et qu'un dossier « Swift » existe déjà
-- **THEN** les nouveaux abonnements sont rangés dans « Swift » et aucun dossier n'est ajouté
+#### Scenario: Existing folder
+- **WHEN** the OPML contains a folder "swift" and a folder "Swift" already exists
+- **THEN** the new subscriptions are filed in "Swift" and no folder is added
 
-#### Scenario: Réimport du même fichier
-- **WHEN** l'utilisateur importe un OPML dont tous les flux sont déjà suivis
-- **THEN** aucun abonnement n'est ajouté, aucun abonnement ne change de dossier et l'utilisateur voit le nombre de flux ignorés
+#### Scenario: Reimport of the same file
+- **WHEN** the user imports an OPML whose feeds are all already followed
+- **THEN** no subscription is added, no subscription changes folder and the user sees the number of feeds ignored
 
-#### Scenario: Fichier OPML illisible
-- **WHEN** l'utilisateur importe un fichier qui n'est pas un OPML valide
-- **THEN** aucun abonnement n'est créé et un message d'erreur est affiché
+#### Scenario: Unreadable OPML file
+- **WHEN** the user imports a file that is not a valid OPML
+- **THEN** no subscription is created and an error message is displayed
 
-### Requirement: Exporter les abonnements en OPML
-Le système SHALL permettre d'exporter tous les abonnements dans un fichier OPML 2.0 que l'utilisateur enregistre où il le souhaite. Chaque flux MUST y figurer avec son nom et son URL, à l'intérieur de son dossier s'il en a un.
+### Requirement: Export subscriptions as OPML
+The system SHALL allow exporting all subscriptions to an OPML 2.0 file that the user saves wherever they wish. Each feed MUST appear in it with its name and URL, inside its folder if it has one.
 
-#### Scenario: Export puis réimport
-- **WHEN** l'utilisateur exporte ses abonnements puis réimporte le fichier dans une base vide
-- **THEN** les mêmes abonnements sont recréés, dans les mêmes dossiers
+#### Scenario: Export then reimport
+- **WHEN** the user exports their subscriptions then reimports the file into an empty database
+- **THEN** the same subscriptions are recreated, in the same folders

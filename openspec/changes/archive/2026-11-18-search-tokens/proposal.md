@@ -2,26 +2,26 @@
 
 ## Why
 
-La recherche de la liste d'articles ne filtre que par texte libre : on ne peut pas dire « les articles de Korben non lus » ou « mes articles gardés tagués swift » sans changer de vue. macOS propose des jetons de recherche natifs (comme Mail et le Finder), qui rendent ces filtres visibles et combinables dans le champ de recherche.
+The article list search filters only by free text: you cannot say "unread articles from Korben" or "my kept articles tagged swift" without changing view. macOS offers native search tokens (like Mail and the Finder), which make these filters visible and combinable in the search field.
 
 ## What Changes
 
-- Le champ de recherche des listes d'articles accepte des jetons : une source (abonnement), un tag, « Non lus », « Gardés ».
-- Pendant la frappe, le champ propose les jetons qui correspondent au texte (sources et tags présents dans la liste affichée, et les deux jetons fixes) ; le préfixe `source:` ou `tag:` restreint les propositions à ce type.
-- Les jetons se combinent entre eux et avec le texte recherché : deux jetons du même type élargissent (une source ou l'autre), deux types différents restreignent.
-- Changer d'entrée dans la barre latérale vide les jetons comme le texte.
-- La vue « Résumés quotidiens » garde la recherche par texte seul.
+- The search field of the article lists accepts tokens: a source (subscription), a tag, "Unread", "Kept".
+- While typing, the field suggests the tokens that match the text (sources and tags present in the displayed list, and the two fixed tokens); the `source:` or `tag:` prefix restricts the suggestions to that type.
+- Tokens combine with each other and with the searched text: two tokens of the same type widen (one source or the other), two different types narrow.
+- Changing entry in the sidebar clears the tokens like the text.
+- The "Daily digests" view keeps text-only search.
 
 ## Capabilities
 
 ### New Capabilities
 
 ### Modified Capabilities
-- `article-reading`: ajout d'une exigence « Filtrer par jetons de recherche » à côté de « Rechercher dans la liste courante » ; le scénario « Changement d'entrée » de cette dernière s'étend aux jetons.
+- `article-reading`: addition of a "Filter by search tokens" requirement next to "Search the current list"; the "Entry change" scenario of the latter extends to tokens.
 
 ## Impact
 
-- `CairnCore` : un type de jeton et une fonction pure de filtrage (et de suggestions), avec leurs tests.
-- `App/ContentView.swift` : `.searchable(text:tokens:suggestedTokens:…)` à la place de `.searchable(text:)` pour la liste d'articles, et remise à zéro des jetons au changement d'entrée.
-- Aucune dépendance ajoutée, aucun changement du modèle de données.
-- Hors périmètre : jetons de date, recherches enregistrées (une autre idée du backlog), jetons dans les résumés quotidiens.
+- `CairnCore`: a token type and a pure filtering (and suggestions) function, with their tests.
+- `App/ContentView.swift`: `.searchable(text:tokens:suggestedTokens:…)` in place of `.searchable(text:)` for the article list, and tokens reset on entry change.
+- No dependency added, no data model change.
+- Out of scope: date tokens, saved searches (another backlog idea), tokens in the daily digests.

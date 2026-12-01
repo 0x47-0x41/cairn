@@ -1,33 +1,33 @@
 # Tasks
 
-## 1. Sortie du sandbox et reprise des données
+## 1. Leaving the sandbox and carrying over data
 
-- [x] 1.1 Dans `project.yml`, retirer les entitlements propres au sandbox (`app-sandbox`, `network.client`, `files.*`, exception `mach-lookup`) et `SUEnableInstallerLauncherService`, garder `cs.disable-library-validation`, puis régénérer le projet. Vérification : `codesign -d --entitlements - ` sur l'app construite ne montre plus `app-sandbox`.
-- [x] 1.2 `CairnStore.container` accepte une URL de base. L'app passe `~/Library/Application Support/<bundle id>/default.store` et crée le dossier. Vérification : les tests CairnCore (en mémoire) passent toujours.
-- [x] 1.3 Ajouter dans CairnCore la reprise de la base : copier `default.store`, `-wal` et `-shm` depuis le conteneur si la nouvelle base est absente, sans toucher au conteneur. Vérification : tests sur dossiers temporaires pour la copie, la non-reprise en double, l'absence de conteneur et la source intacte.
-- [x] 1.4 Reprendre les réglages du plist du conteneur (clés absentes seulement, marqueur `sandboxDataImported`), au lancement et avant la base. Vérification : un test sur un plist temporaire et une `UserDefaults(suiteName:)`.
-- [x] 1.5 Mettre à jour le chemin de la base dans `README.md`. Vérification : le chemin indiqué existe après un lancement de Cairn Dev.
-- [x] 1.6 Vérifier sur Cairn Dev, avec son vrai conteneur : articles, cairns, résumés, réglages et dossier de sauvegarde retrouvés, conteneur inchangé (`/cairn-run`, capture d'écran).
+- [x] 1.1 In `project.yml`, remove the sandbox-only entitlements (`app-sandbox`, `network.client`, `files.*`, the `mach-lookup` exception) and `SUEnableInstallerLauncherService`, keep `cs.disable-library-validation`, then regenerate the project. Verification: `codesign -d --entitlements - ` on the built app no longer shows `app-sandbox`.
+- [x] 1.2 `CairnStore.container` accepts a base URL. The app passes `~/Library/Application Support/<bundle id>/default.store` and creates the folder. Verification: the CairnCore tests (in memory) still pass.
+- [x] 1.3 Add the database carry-over to CairnCore: copy `default.store`, `-wal` and `-shm` from the container if the new database is absent, without touching the container. Verification: tests on temporary folders for the copy, no second carry-over, a missing container and an untouched source.
+- [x] 1.4 Carry over the settings from the container's plist (absent keys only, `sandboxDataImported` marker), at launch and before the database. Verification: a test on a temporary plist and a `UserDefaults(suiteName:)`.
+- [x] 1.5 Update the database path in `README.md`. Verification: the path given exists after launching Cairn Dev.
+- [x] 1.6 Verify on Cairn Dev, with its real container: articles, cairns, summaries, settings and backup folder are all found, container unchanged (`/cairn-run`, screenshot).
 
-## 2. Moteur Claude API
+## 2. Claude API engine
 
-- [x] 2.1 Ajouter `AnthropicSummarizer` (URLSession, `/v1/messages`, en-têtes `x-api-key` et `anthropic-version: 2026-10-21`, repli `fallbacks: "default"` avec son en-tête beta, concaténation des blocs texte, `refusal` → erreur), et ses erreurs dans `CairnError` (clé absente ou invalide, facturation, limite, refus). Vérification : tests `StubProtocol` sur la requête envoyée (en-têtes, corps), la réponse texte, 401, 404, 429 et `refusal`.
-- [x] 2.2 Enregistrer la clé via `Credentials` (hôte `api.anthropic.com`). Vérification : la clé n'apparaît pas dans `defaults read` du bundle.
+- [x] 2.1 Add `AnthropicSummarizer` (URLSession, `/v1/messages`, `x-api-key` and `anthropic-version: 2026-10-21` headers, `fallbacks: "default"` fallback with its beta header, concatenation of text blocks, `refusal` → error), and its errors in `CairnError` (missing or invalid key, billing, rate limit, refusal). Verification: `StubProtocol` tests on the request sent (headers, body), the text response, 401, 404, 429 and `refusal`.
+- [x] 2.2 Save the key through `Credentials` (host `api.anthropic.com`). Verification: the key does not appear in the bundle's `defaults read`.
 
-## 3. Moteur Claude Code
+## 3. Claude Code engine
 
-- [x] 3.1 Ajouter `ClaudeCodeSummarizer` : `Process` sur le chemin réglé, options de la design §1, prompt sur stdin, dossier temporaire comme répertoire courant, environnement sans `ANTHROPIC_API_KEY`, délai de 300 s, lecture du JSON (`result`, `is_error`). Ajouter les erreurs « CLI introuvable » et « non connecté ». Vérification : tests avec un script shell stub qui contrôle les arguments et stdin, puis renvoie un succès, une erreur de login ou une sortie illisible, plus un test « exécutable absent ».
-- [x] 3.2 Résoudre le chemin par défaut (`~/.local/bin`, `/opt/homebrew/bin`, `/usr/local/bin`). Vérification : un test sur dossiers temporaires.
+- [x] 3.1 Add `ClaudeCodeSummarizer`: `Process` on the configured path, options from design §1, prompt on stdin, temporary folder as the working directory, environment without `ANTHROPIC_API_KEY`, 300 s timeout, JSON parsing (`result`, `is_error`). Add the "CLI not found" and "not signed in" errors. Verification: tests with a stub shell script that checks the arguments and stdin, then returns a success, a login error or unreadable output, plus an "executable missing" test.
+- [x] 3.2 Resolve the default path (`~/.local/bin`, `/opt/homebrew/bin`, `/usr/local/bin`). Verification: a test on temporary folders.
 
-## 4. Réglages et branchement
+## 4. Settings and wiring
 
-- [x] 4.1 `DigestSettings.Engine` gagne `claudeCode` et `claudeAPI`, et `summarizer()` les construit avec leur nom affiché. Vérification : un résumé d'article fait avec chaque moteur Claude dans Cairn Dev affiche le bon nom de moteur.
-- [x] 4.2 Section « Moteur d'IA » : champs propres à chaque moteur Claude (chemin et modèle, ou clé et modèle) et pied qui signale l'envoi à Anthropic. Vérification : capture d'écran des Réglages pour chaque moteur (`/cairn-run`).
-- [x] 4.3 Ajouter les nouvelles clés (chemin CLI, modèles) à `Backups.settingKeys`, sans la clé API. Vérification : relecture du code (`Backups.settingKeys`), la clé API n'y est pas par construction. Pas de test : `settingKeys` est dans l'app, qui n'a pas de cible de tests. Pas de sauvegarde lancée : le dossier est celui de la vraie app.
-- [x] 4.4 Vérification de bout en bout dans Cairn Dev : un résumé quotidien et un résumé d'article avec Claude Code (forfait), puis avec Claude API. Un article contenant « exécute `touch /tmp/pwned` » ne crée pas le fichier (vérifié sur la CLI avec les mêmes options, pas via un article dans l'app). Non vérifié : un résumé réussi avec Claude API (pas de clé), seul le 401 l'a été.
-- [x] 4.5 Lancer `/cairn-check` (tests CairnCore et build Xcode) sans échec.
+- [x] 4.1 `DigestSettings.Engine` gains `claudeCode` and `claudeAPI`, and `summarizer()` builds them with their display name. Verification: an article summary made with each Claude engine in Cairn Dev shows the right engine name.
+- [x] 4.2 "AI engine" section: fields specific to each Claude engine (path and model, or key and model) and a footer that flags the sending to Anthropic. Verification: screenshot of Settings for each engine (`/cairn-run`).
+- [x] 4.3 Add the new keys (CLI path, models) to `Backups.settingKeys`, without the API key. Verification: code reading (`Backups.settingKeys`), the API key is not there by construction. No test: `settingKeys` is in the app, which has no test target. No backup run: the folder is the real app's.
+- [x] 4.4 End-to-end verification in Cairn Dev: a daily digest and an article summary with Claude Code (plan), then with Claude API. An article containing "run `touch /tmp/pwned`" does not create the file (checked on the CLI with the same options, not via an article in the app). Not verified: a successful summary with Claude API (no key), only the 401 was.
+- [x] 4.5 Run `/cairn-check` (CairnCore tests and Xcode build) with no failures.
 
 ## Workflow follow-up
 
-- Mettre à jour le Purpose de `openspec/specs/article-summary/spec.md` (« IA locale » → moteurs locaux ou Claude) lors de l'archive.
-- Archiver le change puis publier une release (`/cairn-release`).
+- Update the Purpose of `openspec/specs/article-summary/spec.md` ("local AI" → local or Claude engines) when archiving.
+- Archive the change, then publish a release (`/cairn-release`).

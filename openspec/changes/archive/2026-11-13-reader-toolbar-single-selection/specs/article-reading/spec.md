@@ -2,52 +2,52 @@
 
 ## MODIFIED Requirements
 
-### Requirement: Barre d'outils du volet sans article
-Le système SHALL, quand le volet de lecture n'affiche pas un article (aucun article sélectionné, sélection multiple ou mode sélection), y garder les boutons de lecture à leur place, comme Mail, pour que la barre d'outils ne change pas de disposition. Avec au moins un article sélectionné, Garder, Marquer et Ouvrir dans le navigateur MUST être actifs et porter sur la sélection ; Partager MUST être actif quand un seul article est sélectionné ; les autres boutons sont grisés.
+### Requirement: Pane toolbar without an article
+The system SHALL, when the reading pane does not display an article (no article selected, multiple selection or selection mode), keep the reading buttons in place there, like Mail, so that the toolbar does not change layout. With at least one article selected, Keep, Mark and Open in browser MUST be active and apply to the selection; Share MUST be active when a single article is selected; the other buttons are grayed out.
 
-#### Scenario: Entrer en mode sélection
-- **GIVEN** un article est affiché dans le volet de lecture
-- **WHEN** l'utilisateur active le mode sélection
-- **THEN** les boutons de lecture restent à leur place et ceux de la liste ne bougent pas
+#### Scenario: Enter selection mode
+- **GIVEN** an article is displayed in the reading pane
+- **WHEN** the user turns on selection mode
+- **THEN** the reading buttons stay in place and those of the list do not move
 
-#### Scenario: Aucun article sélectionné
-- **WHEN** le volet de lecture indique « Aucun article sélectionné »
-- **THEN** les boutons Article complet, Résumer, Garder, Marquer, Partager et Ouvrir dans le navigateur sont à leur place, tous grisés
+#### Scenario: No article selected
+- **WHEN** the reading pane shows "No article selected"
+- **THEN** the Full article, Summarize, Keep, Mark, Share and Open in browser buttons are in place, all grayed out
 
-#### Scenario: Actions d'une sélection
-- **GIVEN** trois articles sont sélectionnés
-- **WHEN** l'utilisateur regarde la barre d'outils du volet de lecture
-- **THEN** Garder, Marquer comme lu et Ouvrir dans le navigateur sont actifs, et Article complet, Résumer et Partager sont grisés
+#### Scenario: Actions of a selection
+- **GIVEN** three articles are selected
+- **WHEN** the user looks at the reading pane toolbar
+- **THEN** Keep, Mark as read and Open in browser are active, and Full article, Summarize and Share are grayed out
 
-#### Scenario: Un seul article coché
-- **GIVEN** le mode sélection est actif et un seul article est coché
-- **WHEN** l'utilisateur choisit Partager dans la barre d'outils du volet de lecture
-- **THEN** la feuille de partage s'ouvre avec le titre et le lien de cet article
+#### Scenario: A single article checked
+- **GIVEN** selection mode is on and a single article is checked
+- **WHEN** the user chooses Share in the reading pane toolbar
+- **THEN** the share sheet opens with that article's title and link
 
-### Requirement: État lu / non lu
-Le système SHALL marquer un article comme lu quand l'utilisateur le sélectionne lui-même (clic ou clavier) et qu'il est le seul article sélectionné, et MUST permettre de le remettre manuellement en non lu ou en lu, ou de marquer tous les articles de la liste courante comme lus. Un article sélectionné automatiquement (sélection mémorisée) ou faisant partie d'une sélection de plusieurs articles MUST être affiché ou sélectionné sans que son état lu change.
+### Requirement: Read / unread state
+The system SHALL mark an article as read when the user selects it themselves (click or keyboard) and it is the only selected article, and MUST allow manually setting it back to unread or to read, or marking all articles of the current list as read. An article selected automatically (remembered selection) or part of a multiple selection of articles MUST be displayed or selected without its read state changing.
 
-#### Scenario: Lecture d'un article
-- **WHEN** l'utilisateur sélectionne lui-même un article non lu
-- **THEN** l'article est marqué lu et le compteur de non lus de son abonnement diminue
+#### Scenario: Reading an article
+- **WHEN** the user selects an unread article themselves
+- **THEN** the article is marked read and the unread count of its subscription decreases
 
-#### Scenario: Sélection automatique
-- **WHEN** un article non lu mémorisé est sélectionné de nouveau à l'ouverture d'une entrée ou au lancement
-- **THEN** il est affiché et reste non lu
+#### Scenario: Automatic selection
+- **WHEN** a remembered unread article is selected again when opening an entry or at launch
+- **THEN** it is displayed and stays unread
 
-#### Scenario: Filtre « Non lus » et sélection automatique
-- **WHEN** le filtre « Non lus » est actif et que l'article non lu mémorisé est sélectionné de nouveau à l'ouverture de l'entrée
-- **THEN** il reste non lu et visible dans la liste, et aucun autre article n'est marqué lu
+#### Scenario: "Unread" filter and automatic selection
+- **WHEN** the "Unread" filter is active and the remembered unread article is selected again when opening the entry
+- **THEN** it stays unread and visible in the list, and no other article is marked read
 
-#### Scenario: Tout marquer comme lu
-- **WHEN** l'utilisateur choisit « Tout marquer comme lu » sur la liste courante
-- **THEN** tous les articles de cette liste deviennent lus
+#### Scenario: Mark all as read
+- **WHEN** the user chooses "Mark all as read" on the current list
+- **THEN** all articles of that list become read
 
-#### Scenario: Sélection multiple
-- **WHEN** l'utilisateur sélectionne trois articles non lus au ⌘-clic
-- **THEN** les trois restent non lus
+#### Scenario: Multiple selection
+- **WHEN** the user selects three unread articles with ⌘-click
+- **THEN** all three stay unread
 
-#### Scenario: Basculer l'article affiché
-- **GIVEN** l'article affiché est lu
-- **WHEN** l'utilisateur choisit « Marquer comme non lu » dans la barre d'outils, puis le même bouton, devenu « Marquer comme lu »
-- **THEN** l'article redevient non lu, puis de nouveau lu
+#### Scenario: Toggle the displayed article
+- **GIVEN** the displayed article is read
+- **WHEN** the user chooses "Mark as unread" in the toolbar, then the same button, now "Mark as read"
+- **THEN** the article becomes unread again, then read again

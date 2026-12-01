@@ -1,26 +1,26 @@
 # Tasks
 
-## 1. Modèle
+## 1. Model
 
-- [x] 1.1 Ajouter `Digest.isRead`, déclaré à `true` (valeur reprise par la migration SwiftData pour les résumés existants) et mis à `false` dans `init`; vérifier par un test dans `DigestTests` qu'un `Digest` neuf est non lu, et `swift test` dans CairnCore
+- [x] 1.1 Add `Digest.isRead`, declared as `true` (value picked up by the SwiftData migration for existing digests) and set to `false` in `init`; verify with a test in `DigestTests` that a new `Digest` is unread, and `swift test` in CairnCore
 
 ## 2. Interface
 
-- [x] 2.1 Marquer lu le résumé affiché seul dans `DigestView` (`.task(id:)` sur le résumé, comme `ArticleDetailView`); vérifier dans Cairn Dev qu'un clic, l'ouverture de l'entrée et la notification le marquent lu, et qu'une sélection multiple ne le fait pas
-- [x] 2.2 Pastille des non lus dans les lignes de `DigestListView`, en partageant `UnreadDot` de `ContentView.swift` (le rendre non privé); vérifier à l'écran l'alignement des lignes lues et non lues
-- [x] 2.3 « Marquer comme lu / non lu » dans le menu contextuel de la liste (lot entier, même logique `anyUnread` que les articles) et en balayage vers la droite; vérifier dans Cairn Dev les deux sens, sur un et plusieurs résumés
-- [x] 2.4 Compteur sur l'entrée « Résumés quotidiens » de `SidebarView` via une `@Query` des résumés non lus; vérifier qu'il passe à 1 après « Générer un résumé » et disparaît une fois le résumé affiché
+- [x] 2.1 Mark read the digest displayed alone in `DigestView` (`.task(id:)` on the digest, like `ArticleDetailView`); verify in Cairn Dev that a click, opening the entry and the notification mark it read, and that a multi-selection does not
+- [x] 2.2 Unread dot in the rows of `DigestListView`, sharing `UnreadDot` from `ContentView.swift` (make it non-private); verify on screen the alignment of read and unread rows
+- [x] 2.3 "Mark as read / unread" in the list's context menu (whole batch, same `anyUnread` logic as articles) and by swiping right; verify in Cairn Dev both directions, on one and several digests
+- [x] 2.4 Counter on the "Daily digests" entry of `SidebarView` via a `@Query` of unread digests; verify that it goes to 1 after "Generate a digest" and disappears once the digest is displayed
 
-- [x] 2.5 Corbeille en balayant une ligne vers la gauche, avec la confirmation existante (`digestsToDelete`); vérifier dans Cairn Dev que le résumé balayé, sélectionné ou non, est supprimé après confirmation
+- [x] 2.5 Trash by swiping a row to the left, with the existing confirmation (`digestsToDelete`); verify in Cairn Dev that the swiped digest, selected or not, is deleted after confirmation
 
-- [x] 2.6 Boutons « Sélectionner », « Non lus seulement » et « Tout marquer comme lu » dans la barre d'outils de la liste des résumés, comme celle des articles (`SelectionMark`, `TickOnClick` partagés); le résumé affiché par défaut est mémorisé pour que le filtre le garde listé; vérifier dans Cairn Dev le filtre, le mode sélection et Échap
-- [x] 2.7 Bouton « Marquer comme lu / non lu » dans la barre d'outils du volet de lecture des résumés, pour le résumé affiché ou la sélection; vérifier dans Cairn Dev qu'un résumé remis en non lu garde sa pastille en restant affiché
+- [x] 2.6 "Select", "Unread only" and "Mark all as read" buttons in the digest list toolbar, like the articles one (`SelectionMark`, `TickOnClick` shared); the digest displayed by default is remembered so that the filter keeps it listed; verify in Cairn Dev the filter, the selection mode and Esc
+- [x] 2.7 "Mark as read / unread" button in the digest reading pane toolbar, for the displayed digest or the selection; verify in Cairn Dev that a digest put back to unread keeps its dot while staying displayed
 
-## 3. Vérification
+## 3. Verification
 
-- [x] 3.1 Lancer `cairn-check` (tests CairnCore + build Xcode) et vérifier qu'il passe
-- [x] 3.2 Vérifier avec `cairn-run`, sur les données de Cairn Dev, que les résumés existants restent lus après migration
+- [x] 3.1 Run `cairn-check` (CairnCore tests + Xcode build) and verify that it passes
+- [x] 3.2 Verify with `cairn-run`, on the Cairn Dev data, that existing digests stay read after migration
 
 ## Workflow follow-up
 
-- Archiver le change après revue, puis cocher l'idée dans le backlog (#20) si elle y figure.
+- Archive the change after review, then tick the idea in the backlog (#20) if it appears there.

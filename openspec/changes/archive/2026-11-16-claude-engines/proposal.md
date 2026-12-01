@@ -2,36 +2,36 @@
 
 ## Why
 
-Les modèles locaux (Apple Intelligence, Ollama) donnent des résumés moyens. L'utilisateur a un forfait Claude Team et veut s'en servir pour les résumés, et aussi pouvoir passer par une clé API Anthropic.
+Local models (Apple Intelligence, Ollama) give mediocre summaries. The user has a Claude Team plan and wants to use it for summaries, and also to be able to go through an Anthropic API key.
 
 ## What Changes
 
-- Deux nouveaux moteurs d'IA dans les Réglages, en plus d'Apple Intelligence et Ollama :
-  - **Claude Code** : Cairn lance la CLI `claude` installée sur le Mac, en mode non interactif et sans aucun outil. Le résumé passe par le compte connecté dans Claude Code (le forfait Team), sans clé à saisir.
-  - **Claude (API)** : Cairn appelle l'API Messages d'Anthropic avec une clé API saisie dans les Réglages et gardée dans le trousseau macOS. C'est facturé à l'usage, hors forfait.
-- Pour ces deux moteurs, le contenu des articles part chez Anthropic. Les Réglages le disent, et ces moteurs ne sont jamais choisis par défaut.
-- **BREAKING (technique)** : Cairn quitte l'App Sandbox. Une app sandboxée ne peut ni lancer `~/.local/bin/claude` ni lui laisser lire son login. Au premier lancement hors sandbox, Cairn reprend sa base, ses réglages et son dossier de sauvegarde depuis l'ancien conteneur, sans rien supprimer.
-- La config Sparkle propre au sandbox (installer launcher, exceptions mach-lookup) est retirée.
+- Two new AI engines in Settings, in addition to Apple Intelligence and Ollama:
+  - **Claude Code**: Cairn launches the `claude` CLI installed on the Mac, non-interactively and with no tools at all. The summary goes through the account signed in to Claude Code (the Team plan), with no key to enter.
+  - **Claude (API)**: Cairn calls Anthropic's Messages API with an API key entered in Settings and kept in the macOS keychain. It is billed per use, outside the plan.
+- For these two engines, the content of articles goes to Anthropic. Settings say so, and these engines are never chosen by default.
+- **BREAKING (technical)**: Cairn leaves the App Sandbox. A sandboxed app can neither launch `~/.local/bin/claude` nor let it read its login. At first launch outside the sandbox, Cairn carries over its database, settings and backup folder from the old container, without deleting anything.
+- The sandbox-specific Sparkle config (installer launcher, mach-lookup exceptions) is removed.
 
 ## Capabilities
 
 ### New Capabilities
 
-Aucune.
+None.
 
 ### Modified Capabilities
 
-- `daily-digest` : « Choix du moteur d'IA » passe de deux à quatre moteurs, et la règle « le contenu n'est envoyé à aucun autre service » devient propre aux moteurs locaux. « Échec du résumé » ajoute les causes propres à Claude.
-- `article-summary` : « Résumer l'article consulté » cite les quatre moteurs.
-- `app-lifecycle` : nouvelle exigence, reprendre les données de l'ancien conteneur sandbox au premier lancement.
+- `daily-digest`: "AI engine choice" goes from two to four engines, and the rule "the content is not sent to any other service" becomes specific to local engines. "Summary failure" adds the Claude-specific causes.
+- `article-summary`: "Summarize the displayed article" names the four engines.
+- `app-lifecycle`: new requirement, carry over the data from the old sandbox container at first launch.
 
 ## Impact
 
-- `CairnCore/Sources/CairnCore/Summarizer.swift` : `ClaudeCodeSummarizer` (Process) et `AnthropicSummarizer` (URLSession), avec tests sur stubs.
-- `CairnCore/Sources/CairnCore/CairnError.swift` : nouvelles erreurs (CLI introuvable, CLI non connectée, clé absente ou invalide, quota, refus).
-- `CairnCore/Sources/CairnCore/Models.swift` : emplacement explicite de la base hors conteneur.
-- `App/DigestViews.swift` : choix du moteur, réglages Claude, mention de l'envoi chez Anthropic.
-- `App/Credentials.swift` : stockage de la clé API.
-- `App/Backups.swift` : nouvelles clés de réglage sauvegardées (jamais la clé API).
-- `project.yml` / `App/Cairn.entitlements` : sandbox retiré, config Sparkle simplifiée.
-- Migration au lancement (`App/CairnApp.swift` ou `AppState`), et `README.md` (chemin de la base).
+- `CairnCore/Sources/CairnCore/Summarizer.swift`: `ClaudeCodeSummarizer` (Process) and `AnthropicSummarizer` (URLSession), with tests on stubs.
+- `CairnCore/Sources/CairnCore/CairnError.swift`: new errors (CLI not found, CLI not signed in, missing or invalid key, quota, refusal).
+- `CairnCore/Sources/CairnCore/Models.swift`: explicit database location outside the container.
+- `App/DigestViews.swift`: engine choice, Claude settings, notice that content is sent to Anthropic.
+- `App/Credentials.swift`: API key storage.
+- `App/Backups.swift`: new backed-up setting keys (never the API key).
+- `project.yml` / `App/Cairn.entitlements`: sandbox removed, Sparkle config simplified.
+- Migration at launch (`App/CairnApp.swift` or `AppState`), and `README.md` (database path).

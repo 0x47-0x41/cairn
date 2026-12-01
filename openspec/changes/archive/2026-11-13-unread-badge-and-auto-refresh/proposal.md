@@ -2,31 +2,31 @@
 
 ## Why
 
-Cairn ne récupère les flux qu'au lancement et sur ⌘R : laissé ouvert toute la journée, il n'affiche plus les nouveaux articles tant qu'on ne pense pas à rafraîchir. Et rien n'indique hors de la fenêtre qu'il y a des articles à lire, alors que l'app reste dans le Dock fenêtre fermée.
+Cairn only fetches feeds at launch and on ⌘R: left open all day, it no longer shows new articles until you think to refresh. And nothing outside the window indicates there are articles to read, even though the app stays in the Dock with the window closed.
 
 ## What Changes
 
-- Rafraîchissement automatique de tous les abonnements tant que Cairn tourne, fenêtre ouverte ou fermée. Fréquence réglable dans les Réglages : Jamais, 15 min, 30 min, 1 h, 2 h ; 30 min par défaut.
-- L'intervalle part du dernier rafraîchissement, quel qu'il soit (lancement, ⌘R ou automatique). Un rafraîchissement automatique n'est jamais lancé pendant qu'un autre est en cours.
-- Badge sur l'icône du Dock avec le nombre d'articles non lus, le même que celui de « Tous les articles ». Pas de badge à zéro.
-- Interrupteur « Badge sur l'icône » dans Réglages > Affichage, activé par défaut.
-- macOS n'affiche le badge qu'avec l'autorisation des pastilles : Cairn la demande au premier lancement (badge activé par défaut), dans la même demande que les notifications du résumé, et les Réglages signalent un refus.
+- Automatic refresh of all subscriptions as long as Cairn runs, with the window open or closed. Frequency configurable in Settings: Never, 15 min, 30 min, 1 h, 2 h; 30 min by default.
+- The interval starts from the last refresh, whatever it was (launch, ⌘R or automatic). An automatic refresh is never started while another is in progress.
+- Badge on the Dock icon with the number of unread articles, the same as that of "All articles". No badge at zero.
+- "Badge on the icon" switch in Settings > Display, enabled by default.
+- macOS only shows the badge with badge authorization: Cairn requests it at first launch (badge enabled by default), in the same request as the digest notifications, and Settings flag a denial.
 
 ## Capabilities
 
 ### New Capabilities
 
-Aucune.
+None.
 
 ### Modified Capabilities
 
-- `feed-fetching` : nouveau rafraîchissement automatique et son réglage de fréquence.
-- `article-reading` : badge du nombre de non-lus sur l'icône du Dock et son réglage.
+- `feed-fetching`: new automatic refresh and its frequency setting.
+- `article-reading`: unread-count badge on the Dock icon and its setting.
 
 ## Impact
 
-- `App/AppState.swift` : date du dernier rafraîchissement, boucle de rafraîchissement automatique lancée par `launch()`, mise à jour du badge après chaque rafraîchissement.
-- `App/DigestViews.swift` (`SettingsView`) : choix de la fréquence et interrupteur du badge.
-- `App/DigestNotifications.swift` : la demande d'autorisation inclut les pastilles.
-- `App/SidebarView.swift` : met à jour le badge quand le nombre de non-lus change (lecture, marquage).
-- Aucun impact sur `CairnCore` ni sur les données stockées ; deux nouvelles clés de préférences.
+- `App/AppState.swift`: date of the last refresh, automatic refresh loop started by `launch()`, badge update after each refresh.
+- `App/DigestViews.swift` (`SettingsView`): frequency choice and badge switch.
+- `App/DigestNotifications.swift`: the authorization request includes badges.
+- `App/SidebarView.swift`: updates the badge when the unread count changes (reading, marking).
+- No impact on `CairnCore` or on stored data; two new preference keys.

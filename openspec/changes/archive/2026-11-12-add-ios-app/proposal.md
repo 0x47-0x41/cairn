@@ -2,32 +2,32 @@
 
 ## Why
 
-Cairn n'existe que sur Mac : impossible de faire sa veille sur iPhone ou iPad. Tout le cœur (`CairnCore` : modèles SwiftData, flux, OPML, résumés) est déjà en Swift multiplateforme, à part le décodage d'images ; l'interface est en SwiftUI avec `NavigationSplitView`. Une version iOS coûte surtout des ajustements, pas une réécriture.
+Cairn only exists on Mac: it is impossible to follow your feeds on iPhone or iPad. The whole core (`CairnCore`: SwiftData models, feeds, OPML, summaries) is already cross-platform Swift, apart from image decoding; the interface is SwiftUI with `NavigationSplitView`. An iOS version is mostly a matter of adjustments, not a rewrite.
 
 ## What Changes
 
-- Nouvelle cible d'application iOS universelle (iPhone et iPad), construite depuis les mêmes sources `App/` et le même package `CairnCore` que l'app Mac.
-- L'app iOS est **autonome** : sa bibliothèque (abonnements, articles, cairns, tags, résumés) reste sur l'appareil. Pas de synchronisation avec le Mac ; on passe ses abonnements d'un appareil à l'autre par export/import OPML.
-- Installation par Xcode sur ses propres appareils (signature automatique avec son équipe Apple). Pas de TestFlight, pas d'App Store, pas de changement au script de release Mac.
-- Mise en page adaptée : trois colonnes sur iPad, navigation empilée sur iPhone (comportement standard de `NavigationSplitView`).
-- Les commandes aujourd'hui réservées à la barre des menus Mac (importer/exporter OPML, Réglages, taille du texte, icônes dans la liste) deviennent accessibles depuis l'interface sur iOS. Sur iPad avec clavier, les raccourcis existants (⌘N, ⌘R, ⌘F, ⌘+, ⌘−, ⌘0) restent valables.
-- Les réglages (heure du résumé, moteur, Ollama, conservation) s'ouvrent dans une feuille au lieu d'une fenêtre Réglages.
-- Le résumé quotidien est produit quand l'app est au premier plan (au lancement ou au retour dans l'app si l'heure est passée) : iOS ne laisse pas tourner l'app en arrière-plan.
-- Ollama reste utilisable via un serveur sur le réseau local (autorisation « réseau local » et HTTP non chiffré vers le réseau local).
-- L'app Mac adopte le même mode sélection que l'iPhone et le même bouton « + » dans la barre latérale ; le reste de son comportement ne change pas.
+- New universal iOS app target (iPhone and iPad), built from the same `App/` sources and the same `CairnCore` package as the Mac app.
+- The iOS app is **standalone**: its library (subscriptions, articles, cairns, tags, summaries) stays on the device. No synchronization with the Mac; you move your subscriptions from one device to the other through OPML export/import.
+- Installation through Xcode on your own devices (automatic signing with your Apple team). No TestFlight, no App Store, no change to the Mac release script.
+- Adapted layout: three columns on iPad, stacked navigation on iPhone (standard `NavigationSplitView` behavior).
+- Commands currently reserved for the Mac menu bar (import/export OPML, Settings, text size, icons in the list) become accessible from the interface on iOS. On iPad with a keyboard, the existing shortcuts (⌘N, ⌘R, ⌘F, ⌘+, ⌘−, ⌘0) remain valid.
+- Settings (digest time, engine, Ollama, retention) open in a sheet instead of a Settings window.
+- The daily digest is produced while the app is in the foreground (at launch or on return to the app if the time has passed): iOS does not let the app run in the background.
+- Ollama remains usable through a server on the local network ("local network" permission and unencrypted HTTP to the local network).
+- The Mac app adopts the same selection mode as the iPhone and the same "+" button in the sidebar; the rest of its behavior does not change.
 
 ## Capabilities
 
 ### New Capabilities
-- `ios-app`: ce qui diffère sur iPhone et iPad — installation, données propres à l'appareil, mise en page, accès aux commandes sans barre des menus, réglages, cycle de vie et résumé quotidien au premier plan, accès au serveur Ollama du réseau local.
+- `ios-app`: what differs on iPhone and iPad — installation, device-specific data, layout, access to commands without a menu bar, settings, lifecycle and daily digest in the foreground, access to the local network Ollama server.
 
 ### Modified Capabilities
-- `article-reading`: un mode sélection explicite (bouton « Sélectionner », cases, titre « N sélectionnés », actions sous la liste), commun au Mac et à l'iPhone ; le volet de lecture d'une sélection n'a plus d'actions sur Mac.
+- `article-reading`: an explicit selection mode ("Select" button, checkboxes, "N selected" title, actions under the list), shared by Mac and iPhone; the reading pane of a selection no longer has actions on Mac.
 
 ## Impact
 
-- `project.yml` : nouvelle cible iOS (déploiement iOS 27, iPhone + iPad, signature automatique, Info.plist réseau local).
-- `CairnCore/Package.swift` : plateforme iOS ajoutée. `FeedIcon.swift` : décodage d'image sans AppKit.
-- `App/` : code AppKit isolé derrière `#if os(macOS)` ou remplacé par des API communes (`CairnApp`, `HTMLView`, `SourceIcon`, `SidebarView`) ; ajout d'un menu d'actions et d'une feuille Réglages pour iOS.
-- `README.md` : instructions pour construire et installer sur iPhone/iPad.
-- Aucune nouvelle dépendance. Aucun changement de modèle de données.
+- `project.yml`: new iOS target (iOS 27 deployment, iPhone + iPad, automatic signing, local network Info.plist).
+- `CairnCore/Package.swift`: iOS platform added. `FeedIcon.swift`: image decoding without AppKit.
+- `App/`: AppKit code isolated behind `#if os(macOS)` or replaced by common APIs (`CairnApp`, `HTMLView`, `SourceIcon`, `SidebarView`); addition of an actions menu and a Settings sheet for iOS.
+- `README.md`: instructions to build and install on iPhone/iPad.
+- No new dependency. No data model change.

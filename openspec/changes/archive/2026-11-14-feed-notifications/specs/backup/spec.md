@@ -1,14 +1,14 @@
 ## MODIFIED Requirements
 
-### Requirement: Contenu de la sauvegarde
-Une sauvegarde SHALL être un fichier contenant les abonnements (titre, adresse, dossier, icône, options « Toujours charger les articles complets » et « Notifier les nouveaux articles »), les dossiers, les cairns, tous les articles, gardés ou non, avec leur abonnement, leur état lu, et pour les gardés leur cairn, leur note et leurs étiquettes, ainsi que leur résumé et leur texte complet, et les réglages de l'app. Elle MUST NOT contenir les résumés quotidiens ni l'état de l'interface.
+### Requirement: Backup contents
+A backup SHALL be a file containing the subscriptions (title, address, folder, icon, "Always load full articles" and "Notify of new articles" options), the folders, the cairns, all articles, kept or not, with their subscription, their read state, and for kept ones their cairn, their note and their tags, as well as their summary and their full text, and the app's settings. It MUST NOT contain the daily digests or the interface state.
 
-#### Scenario: Article gardé avec note et étiquettes
-- **GIVEN** un article gardé dans le cairn « Lectures », avec une note et l'étiquette « swift »
-- **WHEN** une sauvegarde est écrite
-- **THEN** le fichier contient cet article avec son cairn, sa note et son étiquette
+#### Scenario: Kept article with note and tags
+- **GIVEN** an article kept in the cairn "Readings", with a note and the tag "swift"
+- **WHEN** a backup is written
+- **THEN** the file contains this article with its cairn, its note and its tag
 
-#### Scenario: Article non gardé
-- **GIVEN** un article non gardé déjà lu
-- **WHEN** une sauvegarde est écrite
-- **THEN** le fichier contient cet article, marqué comme lu
+#### Scenario: Unkept article
+- **GIVEN** an unkept article already read
+- **WHEN** a backup is written
+- **THEN** the file contains this article, marked as read

@@ -2,29 +2,29 @@
 
 ## Why
 
-Les résumés quotidiens s'accumulent dans leur liste sans qu'on sache lesquels on a déjà lus : il faut se souvenir des dates. Un état lu / non lu, comme pour les articles, montre d'un coup d'œil qu'un nouveau résumé attend.
+Daily digests pile up in their list without any way to tell which ones have already been read: you have to remember the dates. A read / unread state, as for articles, shows at a glance that a new digest is waiting.
 
 ## What Changes
 
-- Un résumé qui vient d'être produit est non lu ; il devient lu dès qu'il est affiché seul dans le volet de lecture (clic dans la liste, notification, ou ouverture de l'entrée qui l'affiche).
-- La liste des résumés montre une pastille devant chaque résumé non lu, la même que pour les articles.
-- « Marquer comme lu / non lu » dans le menu contextuel de la liste (un ou plusieurs résumés) et en balayant une ligne vers la droite, comme pour les articles.
-- L'entrée « Résumés quotidiens » de la barre latérale affiche le nombre de résumés non lus.
-- Les résumés qui existent déjà avant la mise à jour sont considérés comme lus.
+- A digest that has just been produced is unread; it becomes read as soon as it is displayed alone in the reading pane (click in the list, notification, or opening the entry that displays it).
+- The digest list shows a dot in front of each unread digest, the same as for articles.
+- "Mark as read / unread" in the list's context menu (one or several digests) and by swiping a row to the right, like for articles.
+- The "Daily digests" entry in the sidebar shows the number of unread digests.
+- Digests that already exist before the update are considered read.
 
 ## Capabilities
 
 ### New Capabilities
 
-Aucune.
+None.
 
 ### Modified Capabilities
 
-- `daily-digest` : état lu / non lu des résumés quotidiens.
+- `daily-digest`: read / unread state of daily digests.
 
 ## Impact
 
-- `CairnCore/Sources/CairnCore/Models.swift` : `Digest.isRead`.
-- `App/DigestViews.swift` : pastille, menu contextuel, balayage, marquage à l'affichage.
-- `App/SidebarView.swift` : compteur de l'entrée « Résumés quotidiens ».
-- Pas de changement de la sauvegarde (elle ne contient pas les résumés) ni du badge du Dock (il compte les articles).
+- `CairnCore/Sources/CairnCore/Models.swift`: `Digest.isRead`.
+- `App/DigestViews.swift`: dot, context menu, swipe, marking on display.
+- `App/SidebarView.swift`: counter of the "Daily digests" entry.
+- No change to the backup (it does not contain digests) or to the Dock badge (it counts articles).

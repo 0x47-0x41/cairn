@@ -2,25 +2,25 @@
 
 ## Why
 
-Le titre d'un abonnement vient du flux et ne se change pas, alors que beaucoup de flux ont un titre long ou peu parlant. Et un tag, une fois créé, ne se renomme ni ne se supprime : une faute de frappe ou un doublon (« IA » et « intelligence artificielle ») reste pour toujours.
+A subscription's title comes from the feed and cannot be changed, yet many feeds have a long or unhelpful title. And a tag, once created, can be neither renamed nor deleted: a typo or a duplicate ("AI" and "artificial intelligence") stays forever.
 
 ## What Changes
 
-- « Renommer… » dans le menu contextuel d'un abonnement : le nouveau titre remplace celui du flux partout (barre latérale, liste, articles déjà reçus) et survit aux rafraîchissements.
-- « Renommer… » et « Supprimer le tag… » dans le menu contextuel d'un tag de la barre latérale. Le renommage vaut pour tous les cairns ; un nom déjà porté par un autre tag fusionne les deux. La suppression retire le tag de tous les articles, après confirmation.
+- "Rename…" in a subscription's context menu: the new title replaces the feed's everywhere (sidebar, list, articles already received) and survives refreshes.
+- "Rename…" and "Delete tag…" in the context menu of a sidebar tag. The renaming applies to all cairns; a name already carried by another tag merges the two. Deletion removes the tag from all articles, after confirmation.
 
 ## Capabilities
 
 ### New Capabilities
 
-Aucune.
+None.
 
 ### Modified Capabilities
 
-- `feed-subscriptions` : renommer un abonnement.
-- `cairn` : renommer, fusionner et supprimer un tag.
+- `feed-subscriptions`: rename a subscription.
+- `cairn`: rename, merge and delete a tag.
 
 ## Impact
 
-- `CairnCore` : `Library.rename(_:to:)` pour `Feed` et `Tag`, `Library.delete(_ tag:)`, erreurs de nom vide ; tests.
-- `App/SidebarView.swift` : entrées de menu, alerte de nom, confirmation de suppression, sélection mise à jour.
+- `CairnCore`: `Library.rename(_:to:)` for `Feed` and `Tag`, `Library.delete(_ tag:)`, empty-name errors; tests.
+- `App/SidebarView.swift`: menu entries, name alert, deletion confirmation, selection updated.

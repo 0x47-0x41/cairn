@@ -2,25 +2,25 @@
 
 ## Why
 
-Les trois barres du volet de lecture (un article, une sélection, aucun article) ont été regroupées en une seule, pour qu'elles ne puissent plus se désynchroniser. Ce regroupement change deux comportements visibles, à inscrire dans la spec : l'un la contredit (Partager actif avec un seul article coché), l'autre la complète (le bouton Marquer d'un article seul bascule).
+The three reading pane toolbars (one article, a selection, no article) were merged into one, so they can no longer get out of sync. This merge changes two visible behaviors, to be recorded in the spec: one contradicts it (Share active with a single article checked), the other completes it (the Mark button of a single article toggles).
 
 ## What Changes
 
-- Quand exactement un article est sélectionné en mode sélection, « Partager » est actif et partage cet article. Avec plusieurs articles, il reste grisé.
-- Pour un article affiché seul, le bouton « Marquer » bascule comme pour une sélection : « Marquer comme lu » si l'article est non lu, sinon « Marquer comme non lu ». Avant, il proposait toujours « Marquer comme non lu ».
+- When exactly one article is selected in selection mode, "Share" is active and shares that article. With several articles, it stays grayed out.
+- For a single displayed article, the "Mark" button toggles as for a selection: "Mark as read" if the article is unread, otherwise "Mark as unread". Before, it always offered "Mark as unread".
 
 ## Capabilities
 
 ### New Capabilities
 
-Aucune.
+None.
 
 ### Modified Capabilities
 
-- `article-reading` : « Barre d'outils du volet sans article » (Partager actif avec un seul article sélectionné) et « État lu / non lu » (remettre un article affiché en lu depuis la barre).
+- `article-reading`: "Pane toolbar without an article" (Share active with a single article selected) and "Read / unread state" (set a displayed article back to read from the toolbar).
 
 ## Impact
 
-- `App/ArticleDetailView.swift` : un seul composant `ReaderToolbar` pour les trois états du volet.
-- Livrés dans le même commit, sans effet sur les exigences : la surbrillance native des lignes cochées en mode sélection, le point non lu et les liens des articles à la couleur d'accent, le code des articles en police à chasse fixe du système, et le retrait de la reconstruction de la liste à chaque arrivée d'articles (le bug de hauteur qu'elle contournait ne se reproduit plus).
-- Aucun impact sur `CairnCore` ni les données.
+- `App/ArticleDetailView.swift`: a single `ReaderToolbar` component for the three pane states.
+- Delivered in the same commit, with no effect on the requirements: the native highlight of checked rows in selection mode, the unread dot and article links in the accent color, article code in the system monospaced font, and the removal of the list rebuild on every article arrival (the height bug it worked around no longer reproduces).
+- No impact on `CairnCore` or the data.

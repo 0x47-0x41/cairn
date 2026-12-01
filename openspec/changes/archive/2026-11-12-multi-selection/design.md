@@ -2,54 +2,54 @@
 
 ## Context
 
-Voir proposal.md (Why) et les deltas de `specs/`. État actuel, observé dans le code :
+See proposal.md (Why) and the deltas in `specs/`. Current state, as observed in the code:
 
-- `ContentView` tient une sélection d'article unique : `memory.articles[entry]` (mémorisée par entrée et entre lancements, `SelectionMemory`) et `pickedID` (seul l'article choisi par l'utilisateur est marqué lu). `ArticleListView` lie `List(selection:)` à un `PersistentIdentifier?`.
-- Les actions sur un article sont dans un `.contextMenu` par ligne (`ArticleListView`), dans la barre d'outils d'`ArticleDetailView` (`KeepButton`, « Marquer comme non lu », « Ouvrir dans le navigateur ») et dans `onDeleteCommand` (orphelins).
-- `SidebarView` lie `List(selection:)` à un `SidebarItem?` ; chaque ligne d'abonnement, de dossier et de cairn a son propre `.contextMenu` ; un abonnement se fait glisser par `.draggable(feed.url)` vers un dossier (`dropDestination(for: String.self)`).
-- `DigestListView` : `selection: PersistentIdentifier?`, `.contextMenu` par ligne, `onDeleteCommand`, `DigestDeleteConfirmation` ; le volet `DigestDetail` porte la corbeille.
-- `Library` offre déjà les opérations unitaires (`keep(_:in:)` qui déplace un article déjà gardé en gardant note et tags, `unkeep`, `delete(_ article:)` limité aux orphelins, `move(_:to:)`, `delete(_ feed:)`).
+- `ContentView` holds a single-article selection: `memory.articles[entry]` (remembered per entry and across launches, `SelectionMemory`) and `pickedID` (only the article picked by the user is marked read). `ArticleListView` binds `List(selection:)` to a `PersistentIdentifier?`.
+- Actions on an article are in a per-row `.contextMenu` (`ArticleListView`), in the `ArticleDetailView` toolbar (`KeepButton`, "Mark as unread", "Open in browser") and in `onDeleteCommand` (orphans).
+- `SidebarView` binds `List(selection:)` to a `SidebarItem?`; each subscription, folder and cairn row has its own `.contextMenu`; a subscription is dragged by `.draggable(feed.url)` to a folder (`dropDestination(for: String.self)`).
+- `DigestListView`: `selection: PersistentIdentifier?`, per-row `.contextMenu`, `onDeleteCommand`, `DigestDeleteConfirmation`; the `DigestDetail` pane carries the trash button.
+- `Library` already offers the single operations (`keep(_:in:)` which moves an already kept article while keeping its note and tags, `unkeep`, `delete(_ article:)` limited to orphans, `move(_:to:)`, `delete(_ feed:)`).
 
 ## Goals / Non-Goals
 
 **Goals:**
-- Uniquement des API SwiftUI standard pour la sélection, les menus et le glisser-déposer.
-- Un seul chemin de code par action : l'action unitaire devient le cas « lot d'un élément ».
+- Only standard SwiftUI APIs for selection, menus and drag and drop.
+- A single code path per action: the single action becomes the "batch of one item" case.
 
 **Non-Goals:**
-- Sélection multiple de dossiers, cairns ou tags dans la barre latérale.
-- Annuler (⌘Z) une action de lot.
-- Mémoriser une sélection multiple.
+- Multi-selection of folders, cairns or tags in the sidebar.
+- Undo (⌘Z) of a batch action.
+- Remembering a multi-selection.
 
 ## Decisions
 
-**Sélections en `Set`, mémoire inchangée.** Les trois listes passent à `List(selection: Binding<Set<…>>)`, ce qui donne gratuitement ⌘-clic, ⇧-clic, ⇧-flèche et « Tout sélectionner » (⌘A). Pour les articles, le binding se calcule ainsi : un ensemble `@State multiArticles` non persistant quand il contient plusieurs éléments, sinon `{displayedArticleID}`. Le setter écrit `memory.articles[entry]` et `pickedID` seulement quand l'ensemble a un seul élément (marquage lu inchangé), sinon il remplit `multiArticles`. `multiArticles` est vidé au changement d'entrée : la mémoire reste celle d'avant la sélection multiple. `SelectionMemory` ne change pas de format, donc aucune migration. Même principe pour les résumés (`memory.articles[.digests]`).
-Alternative écartée : persister des ensembles dans `SelectionMemory`. La spec ne le demande pas, et il faudrait migrer le format JSON.
+**Selections as `Set`, memory unchanged.** The three lists switch to `List(selection: Binding<Set<…>>)`, which gives ⌘-click, ⇧-click, ⇧-arrow and "Select All" (⌘A) for free. For articles, the binding is computed as follows: a non-persistent `@State multiArticles` set when it contains several items, otherwise `{displayedArticleID}`. The setter writes `memory.articles[entry]` and `pickedID` only when the set has a single item (read marking unchanged), otherwise it fills `multiArticles`. `multiArticles` is cleared when the entry changes: the memory stays what it was before the multi-selection. `SelectionMemory` does not change format, so no migration. Same principle for digests (`memory.articles[.digests]`).
+Rejected alternative: persisting sets in `SelectionMemory`. The spec does not ask for it, and the JSON format would have to be migrated.
 
-**Barre latérale : abonnements seulement.** `SidebarView` reçoit un `Binding<Set<SidebarItem>>`. `ContentView` garde `memory.item` (entrée simple, persistée) plus un `@State multiFeeds: Set<PersistentIdentifier>` non persistant. Le setter normalise : si le nouvel ensemble a plus d'un élément et contient autre chose qu'un abonnement, on ne garde que l'élément ajouté (différence avec l'ancien ensemble). Cette règle pure va dans `CairnCore` (`SelectionRule.restrict(old:new:groupable:)`, générique), testée sans UI. Avec plusieurs abonnements, `visibleArticles` filtre sur `multiFeeds`, le titre devient « N abonnements », et il n'y a pas de mémoire d'article pour cette vue.
+**Sidebar: subscriptions only.** `SidebarView` receives a `Binding<Set<SidebarItem>>`. `ContentView` keeps `memory.item` (single entry, persisted) plus a non-persistent `@State multiFeeds: Set<PersistentIdentifier>`. The setter normalizes: if the new set has more than one item and contains anything other than a subscription, only the added item is kept (difference with the old set). This pure rule goes in `CairnCore` (`SelectionRule.restrict(old:new:groupable:)`, generic), tested without UI. With several subscriptions, `visibleArticles` filters on `multiFeeds`, the title becomes "N subscriptions", and there is no article memory for this view.
 
-**Menus contextuels : `contextMenu(forSelectionType:)`.** Les `.contextMenu` par ligne des trois listes sont remplacés par la variante de sélection sur la `List`. Elle reçoit la sélection si la ligne cliquée en fait partie, sinon la seule ligne cliquée : c'est le comportement demandé par la spec, sans code de notre côté. Dans la barre latérale, le même menu traite selon le contenu de l'ensemble un cairn (Renommer, Supprimer), un dossier (Renommer, Supprimer) ou des abonnements (Déplacer vers, Supprimer N abonnements).
-Risque vérifié à l'implémentation : un `.contextMenu` par ligne restant masquerait la variante de sélection, d'où le remplacement complet.
+**Context menus: `contextMenu(forSelectionType:)`.** The per-row `.contextMenu` of the three lists are replaced by the selection variant on the `List`. It receives the selection if the clicked row is part of it, otherwise only the clicked row: this is the behavior required by the spec, with no code on our side. In the sidebar, the same menu handles, depending on the content of the set, a cairn (Rename, Delete), a folder (Rename, Delete) or subscriptions (Move to, Delete N subscriptions).
+Risk verified at implementation: a remaining per-row `.contextMenu` would mask the selection variant, hence the complete replacement.
 
-**Actions de lot : boucles sur les opérations existantes.** L'app appelle les fonctions unitaires de `Library` pour chaque élément. Pas de nouvelle API de lot : `keep(_:in:)` gère déjà le déplacement d'un article gardé (sélection mixte). Les règles d'étiquette sont calculées sur le lot :
-- « Marquer comme lu » si au moins un article est non lu, sinon « Marquer comme non lu ».
-- « Retirer du cairn » seulement si tous sont gardés ; confirmation unique si au moins un a une note ou des tags, avec le nombre concerné.
-- « Supprimer N articles… » seulement si tous sont orphelins, aussi pour `onDeleteCommand`.
-- « Ouvrir dans le navigateur » ouvre chaque lien, avec confirmation au-delà de 10.
+**Batch actions: loops over existing operations.** The app calls the single-item functions of `Library` for each item. No new batch API: `keep(_:in:)` already handles moving a kept article (mixed selection). Label rules are computed on the batch:
+- "Mark as read" if at least one article is unread, otherwise "Mark as unread".
+- "Remove from cairn" only if all are kept; single confirmation if at least one has a note or tags, with the number concerned.
+- "Delete N articles…" only if all are orphans, also for `onDeleteCommand`.
+- "Open in browser" opens each link, with confirmation beyond 10.
 
-`KeepButton` et `unkeepConfirmation` passent de `Article` à `[Article]`. `DigestDeleteConfirmation` passe de `Digest?` à `[Digest]` ; `feedToDelete` devient `[Feed]`.
+`KeepButton` and `unkeepConfirmation` go from `Article` to `[Article]`. `DigestDeleteConfirmation` goes from `Digest?` to `[Digest]`; `feedToDelete` becomes `[Feed]`.
 
-**Volet de lecture d'une sélection multiple.** Une petite vue `SelectionSummary` (un `ContentUnavailableView` « N articles sélectionnés », ou « N résumés sélectionnés ») porte la même barre d'outils que le volet d'un article ou d'un résumé, appliquée au lot. La barre d'outils du volet existe ainsi dans tous les cas, ce qui évite que les boutons de la liste se déplacent (problème déjà rencontré dans `DigestDetail`).
+**Reading pane for a multi-selection.** A small `SelectionSummary` view (a `ContentUnavailableView` "N articles selected", or "N digests selected") carries the same toolbar as the pane of an article or a digest, applied to the batch. The pane toolbar thus exists in all cases, which prevents the list buttons from moving (a problem already encountered in `DigestDetail`).
 
-**Glisser plusieurs abonnements.** `.draggable(feed.url)` devient `.draggable(containerItemID: feed.url)` avec `.dragContainer(for: String.self) { $0 }` et `.dragContainerSelection(selectedFeedURLs)` sur la liste. Les `dropDestination(for: String.self)` existants reçoivent déjà un tableau d'URL : ils ne changent pas.
+**Dragging several subscriptions.** `.draggable(feed.url)` becomes `.draggable(containerItemID: feed.url)` with `.dragContainer(for: String.self) { $0 }` and `.dragContainerSelection(selectedFeedURLs)` on the list. The existing `dropDestination(for: String.self)` already receive an array of URLs: they do not change.
 
 ## Risks / Trade-offs
 
-- [`List(selection: Set)` dans la barre latérale avec `OutlineGroup`/`DisclosureGroup` des dossiers] → à vérifier tôt (tâche 2.1) ; repli : gérer le ⌘-clic des abonnements par la même normalisation, sans changer de contrôle.
-- [Reconstruction de la liste d'articles par `.id(articles.count)` au rafraîchissement] → la sélection vit dans nos états et non dans la `List` : elle survit, mais le défilement revient en haut, comme aujourd'hui.
-- [Vérification des gestes] → les clics simulés n'atteignent pas l'app dans cet environnement ; la vérification passe par l'accessibilité (⌘A, flèches avec ⇧, menus via `AXShowMenu`), et un contrôle manuel du ⌘-clic par l'utilisateur.
-- [Ouvrir beaucoup d'onglets] → confirmation au-delà de 10.
+- [`List(selection: Set)` in the sidebar with the folders' `OutlineGroup`/`DisclosureGroup`] → to verify early (task 2.1); fallback: handle subscription ⌘-click through the same normalization, without changing control.
+- [Rebuilding the article list through `.id(articles.count)` on refresh] → the selection lives in our states and not in the `List`: it survives, but scrolling returns to the top, as today.
+- [Verifying gestures] → simulated clicks do not reach the app in this environment; verification goes through accessibility (⌘A, arrows with ⇧, menus via `AXShowMenu`), and a manual check of ⌘-click by the user.
+- [Opening many tabs] → confirmation beyond 10.
 
 ## Migration Plan
 
-Aucune migration : pas de changement de modèle ni du format de `SelectionMemory`.
+No migration: no model change nor change to the `SelectionMemory` format.

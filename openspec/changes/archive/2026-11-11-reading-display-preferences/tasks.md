@@ -1,10 +1,10 @@
 # Tasks
 
-## 1. Taille du texte
+## 1. Text size
 
-- [x] 1.1 Ajouter dans `App/CairnApp.swift`, menu Présentation, « Agrandir le texte » (⌘+), « Réduire le texte » (⌘−) et « Taille normale » (⌘0) sur `@AppStorage("articleTextScale")` : paliers de 10 % entre 0,8 et 2,0 arrondis au centième, commandes désactivées aux bornes ; vérifier que le build `xcodebuild -scheme Cairn -destination 'platform=macOS' -derivedDataPath build build` réussit
-- [x] 1.2 Appliquer l'échelle dans `App/HTMLView.swift` (`font-size` de base `15 × échelle` px, échelle dans l'identifiant de rechargement) et dans l'en-tête d'`App/ArticleDetailView.swift` (titre 17 pt × échelle en gras, ligne source 13 pt × échelle) ; vérifier dans l'app par captures : ⌘+ agrandit titre, ligne source, icône d'en-tête et contenu ensemble, ⌘0 revient à l'aspect actuel, « Agrandir » est désactivé à 2,0, et la taille est conservée en changeant d'article et après relancement
+- [x] 1.1 In `App/CairnApp.swift`, View menu, add "Increase Text Size" (⌘+), "Decrease Text Size" (⌘−) and "Actual Size" (⌘0) on `@AppStorage("articleTextScale")`: 10% steps between 0.8 and 2.0 rounded to the hundredth, commands disabled at the limits; verify that the `xcodebuild -scheme Cairn -destination 'platform=macOS' -derivedDataPath build build` build succeeds
+- [x] 1.2 Apply the scale in `App/HTMLView.swift` (base `font-size` `15 × scale` px, scale in the reload identifier) and in the header of `App/ArticleDetailView.swift` (title 17 pt × scale bold, source line 13 pt × scale); verify in the app with screenshots: ⌘+ enlarges title, source line, header icon and content together, ⌘0 returns to the current look, "Increase Text Size" is disabled at 2.0, and the size is kept when switching articles and after relaunch
 
-## 2. Icônes de la liste
+## 2. List icons
 
-- [x] 2.1 Ajouter dans le menu Présentation la case « Icônes dans la liste d'articles » sur `@AppStorage("showListIcons")` (défaut vrai) et n'afficher `SourceIcon` dans les lignes d'`ArticleListView` que si elle est cochée ; vérifier dans l'app par captures : décochée, les lignes n'ont plus d'icône mais gardent la pastille des non lus, la barre latérale et l'en-tête gardent leurs icônes, et le choix est conservé après relancement
+- [x] 2.1 Add to the View menu the "Icons in the Article List" checkbox on `@AppStorage("showListIcons")` (default true) and only show `SourceIcon` in `ArticleListView` rows if it is checked; verify in the app with screenshots: unchecked, rows no longer have an icon but keep the unread dot, the sidebar and the header keep their icons, and the choice is kept after relaunch

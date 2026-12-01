@@ -2,39 +2,39 @@
 
 ## ADDED Requirements
 
-### Requirement: Rafraîchissement en arrière-plan sur iOS
-Le système SHALL demander à iOS de rafraîchir les abonnements en arrière-plan, au plus une fois par heure, pour que la liste soit à jour à l'ouverture. Le moment exact et la fréquence MUST rester décidés par iOS ; l'app ne promet aucune heure.
+### Requirement: Background refresh on iOS
+The system SHALL ask iOS to refresh subscriptions in the background, at most once an hour, so that the list is up to date on opening. The exact moment and frequency MUST remain decided by iOS; the app promises no time.
 
-#### Scenario: Liste à jour à l'ouverture
-- **GIVEN** Cairn est en arrière-plan depuis plusieurs heures et iOS a accordé un rafraîchissement
-- **WHEN** l'utilisateur revient dans l'app
-- **THEN** les articles publiés pendant ce temps sont déjà listés
+#### Scenario: List up to date on opening
+- **GIVEN** Cairn has been in the background for several hours and iOS has granted a refresh
+- **WHEN** the user returns to the app
+- **THEN** the articles published in the meantime are already listed
 
-#### Scenario: Rafraîchissement en arrière-plan désactivé
-- **GIVEN** l'utilisateur a désactivé l'actualisation en arrière-plan pour Cairn dans les réglages d'iOS
-- **WHEN** l'app revient au premier plan
-- **THEN** les abonnements sont rafraîchis comme aujourd'hui, au retour dans l'app
+#### Scenario: Background refresh disabled
+- **GIVEN** the user has disabled background refresh for Cairn in the iOS settings
+- **WHEN** the app returns to the foreground
+- **THEN** the subscriptions are refreshed as today, on return to the app
 
-### Requirement: Résumé quotidien en arrière-plan sur iOS
-Le système SHALL demander à iOS d'exécuter le résumé quotidien en arrière-plan à partir de l'heure réglée. Quand iOS lui en donne l'occasion et qu'aucun résumé n'a été tenté ce jour-là, le système rafraîchit les abonnements puis produit le résumé. Si le moteur d'IA ne peut pas travailler en arrière-plan, la tentative MUST NOT compter pour la journée : le résumé est produit au retour dans l'app.
+### Requirement: Daily digest in the background on iOS
+The system SHALL ask iOS to run the daily digest in the background from the set time. When iOS gives it the opportunity and no digest has been attempted that day, the system refreshes the subscriptions then produces the digest. If the AI engine cannot work in the background, the attempt MUST NOT count for the day: the digest is produced on return to the app.
 
-#### Scenario: Résumé prêt au réveil
-- **GIVEN** l'heure du résumé est 8 h, l'app est en arrière-plan et iOS lui accorde du temps après 8 h
-- **WHEN** l'utilisateur ouvre Cairn à 9 h
-- **THEN** le résumé du jour est déjà là, sans attente
+#### Scenario: Digest ready on waking up
+- **GIVEN** the digest time is 8 a.m., the app is in the background and iOS grants it time after 8 a.m.
+- **WHEN** the user opens Cairn at 9 a.m.
+- **THEN** the daily digest is already there, with no wait
 
-#### Scenario: Moteur indisponible en arrière-plan
-- **GIVEN** le moteur choisi ne peut pas travailler en arrière-plan
-- **WHEN** iOS accorde du temps à l'app après l'heure du résumé
-- **THEN** aucun résumé n'est enregistré comme tenté et le résumé est produit au retour dans l'app
+#### Scenario: Engine unavailable in the background
+- **GIVEN** the chosen engine cannot work in the background
+- **WHEN** iOS grants the app time after the digest time
+- **THEN** no digest is recorded as attempted and the digest is produced on return to the app
 
-#### Scenario: iOS n'accorde pas de temps
-- **GIVEN** iOS n'a donné aucune occasion à l'app depuis l'heure du résumé
-- **WHEN** l'utilisateur revient dans l'app
-- **THEN** le résumé du jour est produit à ce moment, comme aujourd'hui
+#### Scenario: iOS grants no time
+- **GIVEN** iOS has given the app no opportunity since the digest time
+- **WHEN** the user returns to the app
+- **THEN** the daily digest is produced at that moment, as today
 
 ## REMOVED Requirements
 
-### Requirement: Résumé quotidien au premier plan
-**Reason**: Le résumé et le rafraîchissement peuvent désormais se faire en arrière-plan quand iOS le permet.
-**Migration**: Remplacée par « Résumé quotidien en arrière-plan sur iOS » ; le rattrapage au retour dans l'app reste assuré par « Rattrapage au lancement » de `daily-digest`.
+### Requirement: Daily digest in the foreground
+**Reason**: The digest and the refresh can now happen in the background when iOS allows it.
+**Migration**: Replaced by "Daily digest in the background on iOS"; the catch-up on return to the app remains handled by "Catch-up at launch" of `daily-digest`.

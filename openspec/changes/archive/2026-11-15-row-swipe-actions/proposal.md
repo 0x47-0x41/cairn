@@ -2,26 +2,26 @@
 
 ## Why
 
-Trier la liste demande aujourd'hui un clic droit ou un raccourci par article. Un balayage du trackpad sur la ligne, comme dans Mail, suffit pour les gestes les plus fréquents : marquer lu et mettre de côté.
+Sorting the list today takes a right click or a shortcut per article. A trackpad swipe on the row, as in Mail, is enough for the most frequent gestures: marking as read and setting aside.
 
 ## What Changes
 
-- Balayage vers la droite sur une ligne d'article : « Marquer comme lu » ou « Marquer comme non lu ».
-- Balayage vers la gauche : « Lire plus tard » (ou « Retirer de Lire plus tard ») et, quand c'est possible sans choisir de cairn, « Garder » ou « Retirer du cairn ».
-- « Garder » n'est proposé que s'il n'existe qu'un cairn ; « Retirer du cairn » l'est pour un article gardé, quel que soit le nombre de cairns, avec la même confirmation qu'ailleurs quand il a des notes ou des tags. Avec plusieurs cairns, garder reste dans le menu contextuel et la barre d'outils.
-- Le balayage agit sur la ligne balayée seule, sans changer la sélection ni marquer l'article lu.
+- Swipe right on an article row: "Mark as read" or "Mark as unread".
+- Swipe left: "Read later" (or "Remove from Read later") and, when possible without choosing a cairn, "Keep" or "Remove from cairn".
+- "Keep" is only offered if there is only one cairn; "Remove from cairn" is offered for a kept article, whatever the number of cairns, with the same confirmation as elsewhere when it has notes or tags. With several cairns, keeping stays in the context menu and the toolbar.
+- The swipe acts on the swiped row alone, without changing the selection or marking the article read.
 
 ## Capabilities
 
 ### New Capabilities
 
-Aucune.
+None.
 
 ### Modified Capabilities
 
-- `article-reading` : actions par balayage sur les lignes de la liste d'articles.
+- `article-reading`: swipe actions on the rows of the article list.
 
 ## Impact
 
-- `App/ContentView.swift` : `.swipeActions` sur les lignes de la liste.
-- Réutilise `ReadLaterButton`, `KeepButton` (ou sa logique) et `unkeepConfirmation` d'`App/ArticleDetailView.swift`.
+- `App/ContentView.swift`: `.swipeActions` on the list rows.
+- Reuses `ReadLaterButton`, `KeepButton` (or its logic) and `unkeepConfirmation` from `App/ArticleDetailView.swift`.

@@ -2,13 +2,13 @@
 
 ## 1. Import
 
-- [x] 1.1 `ParsedItem.audioURL` lu en RSS, Atom et JSON Feed ; identifiant de repli ; tests
-- [x] 1.2 `Article.audioURL` rempli à l'import ; sauvegarde et restauration ; test
+- [x] 1.1 `ParsedItem.audioURL` read in RSS, Atom and JSON Feed; fallback identifier; tests
+- [x] 1.2 `Article.audioURL` filled at import; backup and restore; test
 
-## 2. Lecture
+## 2. Playback
 
-- [x] 2.1 `EpisodePlayer` sous l'en-tête d'un article avec audio ; vérifier dans Cairn Dev avec un vrai podcast
+- [x] 2.1 `EpisodePlayer` under the header of an article with audio; check in Cairn Dev with a real podcast
 
-## 3. Intégration
+## 3. Integration
 
-- [x] 3.1 `swift test` vert et `BUILD SUCCEEDED`
+- [x] 3.1 `swift test` green and `BUILD SUCCEEDED`

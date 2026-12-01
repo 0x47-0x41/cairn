@@ -2,13 +2,13 @@
 
 ## 1. Markdown
 
-- [x] 1.1 `Library.markdown(for:)` : en-tête, articles par date de garde, tags, note en citation ; test
+- [x] 1.1 `Library.markdown(for:)`: header, articles by keep date, tags, note as a quote; test
 
 ## 2. App
 
-- [x] 2.1 `ExportDocument` (OPML ou Markdown) à la place de `OPMLDocument`
-- [x] 2.2 « Exporter en Markdown… » dans le menu d'un cairn, panneau d'enregistrement ; vérifier dans Cairn Dev
+- [x] 2.1 `ExportDocument` (OPML or Markdown) in place of `OPMLDocument`
+- [x] 2.2 "Export as Markdown…" in the cairn menu, save panel; check in Cairn Dev
 
-## 3. Intégration
+## 3. Integration
 
-- [x] 3.1 `swift test` vert et `BUILD SUCCEEDED`
+- [x] 3.1 `swift test` green and `BUILD SUCCEEDED`

@@ -1,17 +1,17 @@
 ## ADDED Requirements
 
-### Requirement: Renommer et supprimer un tag
-Le système SHALL proposer « Renommer… » et « Supprimer le tag… » dans le menu contextuel d'un tag de la barre latérale. Le renommage MUST valoir pour tous les cairns ; un nom déjà porté par un autre tag (casse et accents ignorés) MUST fusionner les deux tags. La suppression MUST retirer le tag de tous les articles, après une confirmation indiquant leur nombre.
+### Requirement: Rename and delete a tag
+The system SHALL offer "Rename…" and "Delete tag…" in the context menu of a sidebar tag. Renaming MUST apply to all cairns; a name already carried by another tag (case and accents ignored) MUST merge the two tags. Deletion MUST remove the tag from all articles, after a confirmation stating their number.
 
-#### Scenario: Corriger une faute
-- **WHEN** l'utilisateur renomme le tag « swfit » en « swift », qui n'existe pas encore
-- **THEN** les articles qui portaient « swfit » portent « swift », dans tous les cairns
+#### Scenario: Fix a typo
+- **WHEN** the user renames the tag "swfit" to "swift", which does not exist yet
+- **THEN** the articles that carried "swfit" carry "swift", in all cairns
 
-#### Scenario: Fusionner deux tags
-- **GIVEN** des articles portent « IA » et d'autres « intelligence artificielle »
-- **WHEN** l'utilisateur renomme « intelligence artificielle » en « ia »
-- **THEN** tous ces articles portent le seul tag « IA »
+#### Scenario: Merge two tags
+- **GIVEN** some articles carry "AI" and others "artificial intelligence"
+- **WHEN** the user renames "artificial intelligence" to "ai"
+- **THEN** all these articles carry the single tag "AI"
 
-#### Scenario: Supprimer un tag
-- **WHEN** l'utilisateur supprime le tag « brouillon » et confirme
-- **THEN** plus aucun article ne porte ce tag et il disparaît de la barre latérale
+#### Scenario: Delete a tag
+- **WHEN** the user deletes the tag "draft" and confirms
+- **THEN** no article carries this tag anymore and it disappears from the sidebar

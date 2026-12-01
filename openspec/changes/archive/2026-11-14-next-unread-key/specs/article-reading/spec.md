@@ -1,22 +1,22 @@
 ## ADDED Requirements
 
-### Requirement: Aller au prochain non lu
-Le système SHALL ouvrir, quand la liste d'articles a le focus et que l'utilisateur appuie sur Espace ou N, le prochain article non lu de la liste affichée après l'article courant, en reprenant en haut après le dernier. L'article ouvert MUST être marqué comme lu et rendu visible dans la liste. Sans article non lu, le système MUST émettre le son d'alerte et ne rien changer.
+### Requirement: Go to the next unread
+The system SHALL open, when the article list has focus and the user presses Space or N, the next unread article of the displayed list after the current article, wrapping to the top after the last one. The opened article MUST be marked as read and made visible in the list. With no unread article, the system MUST play the alert sound and change nothing.
 
-#### Scenario: Article non lu plus bas
-- **GIVEN** l'article courant est le deuxième de la liste et le cinquième est le premier non lu après lui
-- **WHEN** l'utilisateur appuie sur Espace
-- **THEN** le cinquième article s'affiche, marqué comme lu, et la liste défile jusqu'à lui
+#### Scenario: Unread article further down
+- **GIVEN** the current article is the second in the list and the fifth is the first unread after it
+- **WHEN** the user presses Space
+- **THEN** the fifth article is displayed, marked as read, and the list scrolls to it
 
-#### Scenario: Reprise en haut
-- **GIVEN** aucun article non lu après l'article courant, mais un non lu plus haut
-- **WHEN** l'utilisateur appuie sur N
-- **THEN** ce non lu plus haut s'affiche
+#### Scenario: Wrap to the top
+- **GIVEN** no unread article after the current article, but an unread one higher up
+- **WHEN** the user presses N
+- **THEN** that higher unread article is displayed
 
-#### Scenario: Tout est lu
-- **WHEN** l'utilisateur appuie sur Espace et qu'aucun article de la liste n'est non lu
-- **THEN** le son d'alerte retentit et l'article courant reste affiché
+#### Scenario: Everything is read
+- **WHEN** the user presses Space and no article in the list is unread
+- **THEN** the alert sound plays and the current article stays displayed
 
-#### Scenario: Espace dans l'article
-- **WHEN** le focus est dans l'article affiché et que l'utilisateur appuie sur Espace
-- **THEN** l'article défile, sans changer d'article
+#### Scenario: Space in the article
+- **WHEN** focus is in the displayed article and the user presses Space
+- **THEN** the article scrolls, without changing article

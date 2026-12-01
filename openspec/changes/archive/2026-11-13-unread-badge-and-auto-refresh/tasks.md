@@ -1,19 +1,19 @@
 # Tasks
 
-## 1. Rafraîchissement automatique
+## 1. Automatic refresh
 
-- [x] 1.1 Ajouter `lastRefresh` à `AppState`, mis à jour à la fin de `refresh()`, et la clé `refreshInterval` (minutes, 30 par défaut, 0 = Jamais)
-- [x] 1.2 Lancer dans `launch()` une boucle d'une minute qui appelle `refresh()` quand l'intervalle est écoulé depuis `lastRefresh` et que la fréquence n'est pas Jamais ; vérifier dans Cairn Dev avec 15 minutes, puis qu'avec Jamais aucun rafraîchissement automatique n'a lieu
-- [x] 1.3 Vérifier qu'en passant de 30 à 15 minutes 20 minutes après le dernier rafraîchissement, un rafraîchissement a lieu dans la minute, et que la boucle tourne fenêtre fermée
-- [x] 1.4 Ajouter le `Picker` « Rafraîchir les abonnements » (Jamais, 15 min, 30 min, 1 h, 2 h) dans une section en tête de `SettingsView` ; vérifier sur capture
+- [x] 1.1 Add `lastRefresh` to `AppState`, updated at the end of `refresh()`, and the `refreshInterval` key (minutes, 30 by default, 0 = Never)
+- [x] 1.2 In `launch()`, start a one-minute loop that calls `refresh()` when the interval has elapsed since `lastRefresh` and the frequency is not Never; verify in Cairn Dev with 15 minutes, then that with Never no automatic refresh takes place
+- [x] 1.3 Verify that switching from 30 to 15 minutes 20 minutes after the last refresh triggers a refresh within the minute, and that the loop runs with the window closed
+- [x] 1.4 Add the "Refresh subscriptions" `Picker` (Never, 15 min, 30 min, 1 h, 2 h) in a section at the top of `SettingsView`; verify with a screenshot
 
-## 2. Badge du Dock
+## 2. Dock badge
 
-- [x] 2.1 Ajouter `AppState.updateBadge()` (non-lus via `fetchCount`, réglage `showsDockBadge` vrai par défaut, `nil` à zéro) et l'appeler à la fin de `refresh()`
-- [x] 2.2 Appeler `updateBadge()` depuis `SidebarView` quand le nombre de non-lus change ; vérifier dans Cairn Dev que lire un article ou « Marquer tout comme lu » met le badge à jour, et qu'il disparaît à zéro
-- [x] 2.3 Ajouter l'interrupteur « Badge sur l'icône » dans la section Affichage de `SettingsView`, qui met le badge à jour aussitôt ; vérifier sur capture du Dock
-- [x] 2.4 Demander l'autorisation des pastilles (`.badge` ajouté à `DigestNotifications.requestAuthorization()`) au lancement quand le badge est activé et quand on active l'interrupteur ; afficher dans Affichage un texte quand elles sont refusées ; vérifier que le badge apparaît une fois l'autorisation donnée
+- [x] 2.1 Add `AppState.updateBadge()` (unread count via `fetchCount`, `showsDockBadge` setting true by default, `nil` at zero) and call it at the end of `refresh()`
+- [x] 2.2 Call `updateBadge()` from `SidebarView` when the unread count changes; verify in Cairn Dev that reading an article or "Mark all as read" updates the badge, and that it disappears at zero
+- [x] 2.3 Add the "Badge on the icon" switch in the Display section of `SettingsView`, which updates the badge immediately; verify with a screenshot of the Dock
+- [x] 2.4 Request badge authorization (`.badge` added to `DigestNotifications.requestAuthorization()`) at launch when the badge is enabled and when the switch is turned on; show a text in Display when they are denied; verify that the badge appears once authorization is granted
 
-## 3. Intégration
+## 3. Integration
 
-- [x] 3.1 Construire l'app (`xcodebuild -scheme Cairn -destination 'platform=macOS' -derivedDataPath build build`) et vérifier `BUILD SUCCEEDED`
+- [x] 3.1 Build the app (`xcodebuild -scheme Cairn -destination 'platform=macOS' -derivedDataPath build build`) and verify `BUILD SUCCEEDED`

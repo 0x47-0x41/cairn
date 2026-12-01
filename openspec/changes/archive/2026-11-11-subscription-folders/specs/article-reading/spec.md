@@ -1,25 +1,25 @@
 ## ADDED Requirements
 
-### Requirement: Vue d'un dossier
-Le système SHALL afficher, quand l'utilisateur sélectionne un dossier dans la barre latérale, les articles de tous les abonnements de ce dossier, du plus récent au plus ancien. Cette vue MUST offrir, comme celle d'un abonnement, la recherche, le filtre « Non lus », la sélection par défaut et sa propre sélection mémorisée.
+### Requirement: Folder view
+The system SHALL display, when the user selects a folder in the sidebar, the articles of all subscriptions in that folder, from newest to oldest. This view MUST offer, like a subscription's, search, the "Unread" filter, default selection and its own remembered selection.
 
-#### Scenario: Sélection d'un dossier
-- **WHEN** l'utilisateur sélectionne un dossier contenant deux abonnements
-- **THEN** les articles des deux abonnements sont listés ensemble du plus récent au plus ancien, et aucun autre
+#### Scenario: Selecting a folder
+- **WHEN** the user selects a folder containing two subscriptions
+- **THEN** the articles of both subscriptions are listed together from newest to oldest, and no others
 
-#### Scenario: Recherche dans un dossier
-- **WHEN** l'utilisateur recherche un mot dans la vue d'un dossier
-- **THEN** seuls les articles des abonnements de ce dossier qui contiennent ce mot sont listés
+#### Scenario: Search in a folder
+- **WHEN** the user searches for a word in a folder's view
+- **THEN** only the articles of that folder's subscriptions that contain this word are listed
 
-#### Scenario: Mémoire du dossier
-- **GIVEN** l'utilisateur a sélectionné un article dans la vue d'un dossier
-- **WHEN** il ouvre une autre entrée puis revient sur ce dossier
-- **THEN** le même article est de nouveau sélectionné
+#### Scenario: Folder memory
+- **GIVEN** the user has selected an article in a folder's view
+- **WHEN** they open another entry then return to that folder
+- **THEN** the same article is selected again
 
-#### Scenario: Dossier vide
-- **WHEN** l'utilisateur sélectionne un dossier sans abonnement
-- **THEN** la liste est vide et aucun article n'est sélectionné
+#### Scenario: Empty folder
+- **WHEN** the user selects a folder without subscriptions
+- **THEN** the list is empty and no article is selected
 
-#### Scenario: Dossier supprimé
-- **WHEN** le dossier affiché est supprimé
-- **THEN** la vue « Tous les articles » est affichée
+#### Scenario: Deleted folder
+- **WHEN** the displayed folder is deleted
+- **THEN** the "All articles" view is displayed

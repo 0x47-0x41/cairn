@@ -1,15 +1,15 @@
 # Tasks
 
-## 1. Requêtes
+## 1. Requests
 
-- [x] 1.1 `FeedFetcher(credentials:)` ajoute l'en-tête Basic ; message de l'erreur 401 ; test avec un hôte protégé
+- [x] 1.1 `FeedFetcher(credentials:)` adds the Basic header; 401 error message; test with a protected host
 
 ## 2. App
 
-- [x] 2.1 `Credentials` (trousseau) : lire, enregistrer, retirer par hôte ; branché sur le `FeedFetcher` de l'app
-- [x] 2.2 Alerte d'identifiants sur 401 à l'ajout, puis nouvel essai
-- [x] 2.3 « Identifiants… » dans le menu d'un abonnement ; vérifier dans Cairn Dev avec un flux protégé
+- [x] 2.1 `Credentials` (keychain): read, save, remove per host; wired to the app's `FeedFetcher`
+- [x] 2.2 Credentials alert on 401 when adding, then retry
+- [x] 2.3 "Credentials…" in a subscription's menu; verify in Cairn Dev with a protected feed
 
-## 3. Intégration
+## 3. Integration
 
-- [x] 3.1 `swift test` vert et `BUILD SUCCEEDED`
+- [x] 3.1 `swift test` green and `BUILD SUCCEEDED`

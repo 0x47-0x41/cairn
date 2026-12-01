@@ -2,24 +2,24 @@
 
 ## Context
 
-Le volet de lecture d'une sélection multiple (`ArticleSelectionView`) affichait `DisabledReaderToolbar`, qui grise tous les boutons. Les actions de la sélection étaient dans `SelectionActions`, une capsule flottante en `safeAreaInset` sous la liste d'articles. Voir proposal.md pour la motivation.
+The reading pane for a multiple selection (`ArticleSelectionView`) displayed `DisabledReaderToolbar`, which greys out all the buttons. The selection actions were in `SelectionActions`, a floating capsule in a `safeAreaInset` under the article list. See proposal.md for the motivation.
 
 ## Goals / Non-Goals
 
 **Goals:**
-- Garder la même disposition de la barre du volet, qu'il affiche un article, une sélection ou aucun article.
+- Keep the same pane toolbar layout, whether it displays an article, a selection or no article.
 
 **Non-Goals:**
-- Changer l'emplacement du champ de recherche, du bouton Rafraîchir ou de la barre du volet. Ces pistes ont été essayées puis abandonnées : avec la barre latérale masquée, le champ de recherche disparaissait et Rafraîchir passait dans le menu de débordement.
-- Changer le comportement natif du ⇧-clic dans la liste.
+- Changing the location of the search field, the Refresh button or the pane toolbar. These ideas were tried then abandoned: with the sidebar hidden, the search field disappeared and Refresh moved into the overflow menu.
+- Changing the native behavior of ⇧-click in the list.
 
 ## Decisions
 
-- **Barre d'outils propre à `ArticleSelectionView`, au lieu de `DisabledReaderToolbar`.** Elle reprend les six boutons de lecture dans le même ordre. `KeepButton`, marquer lu/non lu et ouvrir dans le navigateur sont actifs, et inactifs sans article sélectionné. Les confirmations (`unkeepConfirmation`, `openConfirmation`) sont portées par ce volet. `DisabledReaderToolbar` reste utilisé quand aucun article n'est sélectionné.
-- **Pas de bouton Supprimer dans la barre.** La suppression ne concerne que les articles sans abonnement, un cas rare ; un bouton qui n'apparaît que dans ce cas ferait bouger la barre. Elle reste dans `ArticleMenuItems` (menu contextuel) et `onDeleteCommand` (touche Supprimer) de la liste.
-- **Suppression de `SelectionActions` et de son `safeAreaInset`.** Rien ne recouvre plus la liste.
+- **A toolbar specific to `ArticleSelectionView`, instead of `DisabledReaderToolbar`.** It reuses the six reading buttons in the same order. `KeepButton`, mark read/unread and open in the browser are active, and inactive with no article selected. The confirmations (`unkeepConfirmation`, `openConfirmation`) are carried by this pane. `DisabledReaderToolbar` remains used when no article is selected.
+- **No Delete button in the toolbar.** Deletion only concerns articles without a subscription, a rare case; a button that only appears in that case would make the toolbar move. It stays in `ArticleMenuItems` (context menu) and `onDeleteCommand` (Delete key) of the list.
+- **Removal of `SelectionActions` and its `safeAreaInset`.** Nothing covers the list anymore.
 
 ## Risks / Trade-offs
 
-- [La suppression d'articles sans abonnement n'a plus de bouton visible] → menu contextuel et touche Supprimer, comme pour un seul article.
-- [Pas de test automatisé de l'interface] → vérification manuelle sur captures de l'app lancée, voir tasks.md.
+- [Deleting articles without a subscription no longer has a visible button] → context menu and Delete key, as for a single article.
+- [No automated interface test] → manual verification on screenshots of the running app, see tasks.md.

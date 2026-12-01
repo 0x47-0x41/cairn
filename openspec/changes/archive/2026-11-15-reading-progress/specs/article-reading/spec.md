@@ -1,27 +1,27 @@
 ## ADDED Requirements
 
-### Requirement: Progression de lecture
-Le système SHALL afficher sous l'en-tête de l'article, au-dessus de son résumé, une fine barre de progression qui suit le défilement : vide quand le haut de l'article est visible, pleine quand sa fin est visible. La barre MUST être absente quand l'article tient entièrement dans le volet. La progression MUST NOT être mémorisée : un article rouvert s'affiche en haut, barre vide.
+### Requirement: Reading progress
+The system SHALL display under the article header, above its summary, a thin progress bar that follows the scrolling: empty when the top of the article is visible, full when its end is visible. The bar MUST be absent when the article fits entirely in the pane. The progress MUST NOT be remembered: a reopened article is displayed at the top, with an empty bar.
 
-#### Scenario: Défiler dans un long article
-- **GIVEN** un article plus haut que le volet de lecture est affiché en haut
-- **WHEN** l'utilisateur fait défiler jusqu'à la moitié de l'article
-- **THEN** la barre de progression est à moitié remplie
+#### Scenario: Scrolling in a long article
+- **GIVEN** an article taller than the reading pane is displayed at the top
+- **WHEN** the user scrolls to the middle of the article
+- **THEN** the progress bar is half filled
 
-#### Scenario: Fin de l'article
-- **WHEN** l'utilisateur fait défiler jusqu'à la fin d'un long article
-- **THEN** la barre de progression est pleine
+#### Scenario: End of the article
+- **WHEN** the user scrolls to the end of a long article
+- **THEN** the progress bar is full
 
-#### Scenario: Avec un résumé
-- **GIVEN** l'article affiché a un résumé
-- **WHEN** l'utilisateur fait défiler l'article
-- **THEN** la barre de progression est entre l'en-tête et le résumé
+#### Scenario: With a summary
+- **GIVEN** the displayed article has a summary
+- **WHEN** the user scrolls the article
+- **THEN** the progress bar is between the header and the summary
 
-#### Scenario: Article court
-- **WHEN** l'article affiché tient entièrement dans le volet
-- **THEN** aucune barre de progression n'est affichée
+#### Scenario: Short article
+- **WHEN** the displayed article fits entirely in the pane
+- **THEN** no progress bar is displayed
 
-#### Scenario: Rouvrir un article
-- **GIVEN** l'utilisateur a lu la moitié d'un long article puis en a ouvert un autre
-- **WHEN** il rouvre le premier article
-- **THEN** l'article s'affiche en haut et la barre est vide
+#### Scenario: Reopening an article
+- **GIVEN** the user has read half of a long article then opened another one
+- **WHEN** they reopen the first article
+- **THEN** the article is displayed at the top and the bar is empty

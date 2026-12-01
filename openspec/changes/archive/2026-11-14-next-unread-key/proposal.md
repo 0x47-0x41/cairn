@@ -2,25 +2,25 @@
 
 ## Why
 
-Lire ses flux au clavier est le geste central d'un lecteur de flux : passer au prochain article non lu sans viser la liste à la souris. Cairn n'a que les flèches de la liste, qui s'arrêtent sur chaque article, lu ou non.
+Reading your feeds with the keyboard is the core gesture of a feed reader: moving to the next unread article without aiming at the list with the mouse. Cairn only has the list's arrows, which stop on every article, read or not.
 
 ## What Changes
 
-- Dans la liste d'articles, Espace ou N ouvre le prochain article non lu de la liste affichée, après l'article courant ; au-delà du dernier, la recherche reprend en haut. La liste défile jusqu'à lui et il est marqué comme lu, comme un clic.
-- Sans article non lu, un son d'alerte signale qu'il n'y a rien à lire.
-- Inchangé : dans l'article, Espace fait défiler la page (WebKit) ; dans un champ de texte, Espace tape un espace.
+- In the article list, Space or N opens the next unread article of the displayed list, after the current article; past the last one, the search resumes at the top. The list scrolls to it and it is marked as read, like a click.
+- With no unread article, an alert sound signals that there is nothing to read.
+- Unchanged: in the article, Space scrolls the page (WebKit); in a text field, Space types a space.
 
 ## Capabilities
 
 ### New Capabilities
 
-Aucune.
+None.
 
 ### Modified Capabilities
 
-- `article-reading` : aller au prochain non lu au clavier.
+- `article-reading`: go to the next unread with the keyboard.
 
 ## Impact
 
-- `CairnCore` : `Library.nextUnread(after:in:)`, testé.
-- `App/ContentView.swift` : touche dans `ArticleListView`, défilement de la liste.
+- `CairnCore`: `Library.nextUnread(after:in:)`, tested.
+- `App/ContentView.swift`: key in `ArticleListView`, list scrolling.
