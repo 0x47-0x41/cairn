@@ -39,10 +39,13 @@ struct HTMLView: View {
         .task(id: Load(html: html, scale: textScale)) {
             quickLook.close() // another article: its images are not these
             let quickLook = quickLook
-            let page = page ?? Self.makePage { index, sources in quickLook.open(index: index, of: sources) }
-            self.page = page
+            // A fresh page per load: the cancelled load of the previous article can still stop the navigation of a
+            // page it shared with this one, which then keeps showing the previous article. Shown once loaded.
+            let page = Self.makePage { index, sources in quickLook.open(index: index, of: sources) }
             do {
                 for try await _ in page.load(html: Self.page(html, scale: textScale), baseURL: baseURL ?? URL(string: "about:blank")!) {}
+                guard !Task.isCancelled else { return }
+                self.page = page
                 // Injected here, not as a user script: those do not run while the page's own JavaScript is off.
                 _ = try? await page.callJavaScript(Self.imageClickScript, contentWorld: .defaultClient)
                 await Self.highlight(query, quotes: quotes, scrollsToQuery: true, in: page)
