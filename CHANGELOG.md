@@ -1,5 +1,17 @@
 # Changelog
 
+## [2.11.0](https://github.com/0x47-0x41/cairn/compare/v2.10.0...v2.11.0) (2026-12-02)
+
+
+### Features
+
+* load the full article automatically when the feed only gives an excerpt ([1f6ce12](https://github.com/0x47-0x41/cairn/commit/1f6ce12e18ad68d6fcf24ab258b4e1bf36d646cb))
+
+
+### Bug Fixes
+
+* article body stuck on the previous article after switching quickly ([19eca42](https://github.com/0x47-0x41/cairn/commit/19eca4269e45d2c9c7274778faae1e3ab69681d9))
+
 ## [2.10.0](https://github.com/0x47-0x41/cairn/compare/v2.9.0...v2.10.0) (2026-12-01)
 
 
