@@ -64,9 +64,9 @@ struct ArticleExtractorTests {
 
 @MainActor
 struct AutomaticFullContentTests {
-    func make(_ title: String, publishedAt: Date, in feed: Feed, context: ModelContext) -> Article {
+    func make(_ title: String, publishedAt: Date, in feed: Feed, context: ModelContext, content: String = "<p>Extrait</p>") -> Article {
         let item = Article(externalID: title, link: "https://site.test/\(title)", title: title, publishedAt: publishedAt,
-                           content: "<p>Extrait</p>", sourceTitle: feed.title)
+                           content: content, sourceTitle: feed.title)
         context.insert(item)
         item.feed = feed
         return item
@@ -83,12 +83,28 @@ struct AutomaticFullContentTests {
         let new = make("nouveau", publishedAt: fixtureNow.addingTimeInterval(60), in: auto, context: context)
         let tried = make("tenté", publishedAt: fixtureNow.addingTimeInterval(120), in: auto, context: context)
         tried.fullContentFetchedAt = fixtureNow
-        _ = make("manuel", publishedAt: fixtureNow.addingTimeInterval(60), in: manual, context: context)
+        _ = make("manuel", publishedAt: fixtureNow.addingTimeInterval(60), in: manual, context: context,
+                 content: "<p>" + String(repeating: "mot ", count: 200) + "</p>")
 
         let pending = try Library.articlesAwaitingFullContent(context: context)
         #expect(pending.map(\.title) == ["nouveau"])
         #expect(!pending.contains { $0 === before })
         _ = new
+    }
+
+    @Test func excerptOfAnyFeedIsLoadedWhenRecent() throws {
+        let context = try makeContext()
+        let feed = Feed(url: "https://manual.test/feed", title: "Manuel")
+        context.insert(feed)
+        let excerpt = make("extrait", publishedAt: fixtureNow.addingTimeInterval(-3_600), in: feed, context: context)
+        _ = make("complet", publishedAt: fixtureNow.addingTimeInterval(-3_600), in: feed, context: context,
+                 content: "<p>" + String(repeating: "mot ", count: 200) + "</p>")
+        _ = make("ancien", publishedAt: fixtureNow.addingTimeInterval(-30 * 86_400), in: feed, context: context)
+
+        let pending = try Library.articlesAwaitingFullContent(context: context, now: fixtureNow)
+        #expect(pending.map(\.title) == ["extrait"])
+        Library.recordFullContent(.failure(CairnError.noArticleContent), for: excerpt, now: fixtureNow)
+        #expect(try Library.articlesAwaitingFullContent(context: context, now: fixtureNow).isEmpty)
     }
 
     @Test func failureKeepsFeedContentAndIsNotRetried() throws {

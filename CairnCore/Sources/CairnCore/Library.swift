@@ -317,14 +317,21 @@ public enum Library {
         return words == 0 ? nil : max(1, Int((Double(words) / Double(wordsPerMinute)).rounded()))
     }
 
-    /// Articles of feeds set to "Always load full articles", published since it was turned on, whose full
-    /// text was never attempted. Newest first.
-    public static func articlesAwaitingFullContent(context: ModelContext) throws -> [Article] {
-        try context.fetch(FetchDescriptor<Feed>()).flatMap { feed -> [Article] in
-            guard let since = feed.loadsFullContentSince else { return [] }
-            return (feed.articles ?? []).filter { $0.publishedAt >= since && $0.fullContentFetchedAt == nil }
-        }
-        .sorted { $0.publishedAt > $1.publishedAt }
+    /// Days an article stays eligible for the automatic load of a feed that gives only excerpts.
+    static let excerptLoadDays = 7
+
+    /// Articles whose full text should be fetched, never attempted, newest first: those of feeds set to "Always load
+    /// full articles" published since it was turned on, and, for any other feed, recent web articles whose feed gives
+    /// only an excerpt (not videos or podcasts, whose page holds no text).
+    public static func articlesAwaitingFullContent(context: ModelContext, now: Date = .now) throws -> [Article] {
+        let recent = now.addingTimeInterval(-Double(excerptLoadDays) * 86_400)
+        return try context.fetch(FetchDescriptor<Article>(predicate: #Predicate { $0.fullContentFetchedAt == nil }))
+            .filter { article in
+                if let since = article.feed?.loadsFullContentSince { return article.publishedAt >= since }
+                return article.publishedAt >= recent && article.audioURL == nil && youtubeVideoID(in: article.link) == nil
+                    && article.link.hasPrefix("http") && isExcerpt(article)
+            }
+            .sorted { $0.publishedAt > $1.publishedAt }
     }
 
     /// Stores the outcome of a full-text load: the text on success; on failure only the attempt, the feed's content
