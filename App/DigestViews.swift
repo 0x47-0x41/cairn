@@ -102,6 +102,8 @@ struct SettingsView: View {
     private static let badgesDeniedNote = String(localized: "Cairn's badges are turned off: allow them in System Settings > Notifications > Cairn.")
     private static let notificationsDeniedNote = String(localized: "Cairn's notifications are turned off: allow them in System Settings > Notifications > Cairn.")
     @AppStorage(TextScale.key) private var textScale = 1.0
+    @AppStorage(ReaderTypography.fontKey) private var font = ReaderTypography.Font.system
+    @AppStorage(ReaderTypography.columnWidthKey) private var columnWidth = ReaderTypography.defaultColumnWidth
     @AppStorage("showListIcons") private var showListIcons = true
     @AppStorage(AppState.refreshIntervalKey) private var refreshInterval = AppState.defaultRefreshInterval
     @AppStorage(AppState.dockBadgeKey) private var showsDockBadge = true
@@ -148,6 +150,25 @@ struct SettingsView: View {
                             .buttonStyle(.borderless)
                             .help("Actual Size")
                             .disabled(textScale == 1)
+                    }
+                }
+                Picker("Font", selection: $font) {
+                    Text("System").tag(ReaderTypography.Font.system)
+                    Text("Serif").tag(ReaderTypography.Font.serif)
+                }
+                LabeledContent("Column width") {
+                    HStack {
+                        (Text(columnWidth, format: .number.precision(.fractionLength(0))) + Text(verbatim: " em"))
+                            .monospacedDigit()
+                        Stepper("Column width",
+                                onIncrement: columnWidth < ReaderTypography.columnWidthRange.upperBound ? { columnWidth = ReaderTypography.steppedColumnWidth(columnWidth) } : nil,
+                                onDecrement: columnWidth > ReaderTypography.columnWidthRange.lowerBound ? { columnWidth = ReaderTypography.steppedColumnWidth(columnWidth, by: -ReaderTypography.columnWidthStep) } : nil)
+                            .labelsHidden()
+                        Button("Default width", systemImage: "arrow.counterclockwise") { columnWidth = ReaderTypography.defaultColumnWidth }
+                            .labelStyle(.iconOnly)
+                            .buttonStyle(.borderless)
+                            .help("Default width")
+                            .disabled(columnWidth == ReaderTypography.defaultColumnWidth)
                     }
                 }
                 Toggle("Icons in the Article List", isOn: $showListIcons)

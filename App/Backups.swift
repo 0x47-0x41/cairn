@@ -13,7 +13,8 @@ enum BackupSettings {
     static let keepCount = 7
 
     /// Settings worth restoring; interface state (selection, last digest attempt) and the backup's own keys stay out.
-    static let settingKeys = [TextScale.key, "showListIcons", AppState.dockBadgeKey, AppState.refreshIntervalKey,
+    static let settingKeys = [TextScale.key, ReaderTypography.fontKey, ReaderTypography.columnWidthKey,
+                              "showListIcons", AppState.dockBadgeKey, AppState.refreshIntervalKey,
                               "articleSummaryHidden", "collapsedFolders", DigestSettings.enabledKey,
                               DigestSettings.timeKey, DigestSettings.engineKey, DigestSettings.ollamaURLKey,
                               DigestSettings.ollamaModelKey, DigestSettings.claudeCodePathKey, DigestSettings.claudeCodeModelKey,

@@ -55,6 +55,39 @@ enum TextScale {
     }
 }
 
+/// The reading pane's typography, kept on this Mac (UserDefaults): the font of the article content and the width
+/// of its text column.
+enum ReaderTypography {
+    static let fontKey = "articleFontFamily"
+    static let columnWidthKey = "articleColumnWidth"
+    static let defaultColumnWidth = 42.0
+    static let columnWidthRange = 30.0...60.0
+    static let columnWidthStep = 2.0
+
+    /// The content's font; an unknown value, written by a future version, reads as the system font.
+    enum Font: String, CaseIterable {
+        case system, serif
+
+        /// The CSS family list: system faces only, so nothing is downloaded; New York is the macOS serif.
+        var family: String {
+            switch self {
+            case .system: "-apple-system, BlinkMacSystemFont"
+            case .serif: "ui-serif, Georgia, serif"
+            }
+        }
+    }
+
+    /// A stored width outside the range (edited defaults, hand-edited backup) reads as the nearest bound.
+    static func clampedColumnWidth(_ width: Double) -> Double {
+        min(max(width, columnWidthRange.lowerBound), columnWidthRange.upperBound)
+    }
+
+    /// Rounded to the whole em so repeated steps land exactly on the bounds and back on the default.
+    static func steppedColumnWidth(_ width: Double, by step: Double = columnWidthStep) -> Double {
+        clampedColumnWidth((width + step).rounded())
+    }
+}
+
 struct CairnCommands: Commands {
     let state: AppState
     let updates: Updates

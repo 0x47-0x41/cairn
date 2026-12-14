@@ -789,6 +789,17 @@
         }
       }
     },
+    "Column width": {
+      "extractionState": "manual",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Largeur de la colonne"
+          }
+        }
+      }
+    },
     "Copy link": {
       "extractionState": "manual",
       "localizations": {
@@ -884,6 +895,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Réduire le texte"
+          }
+        }
+      }
+    },
+    "Default width": {
+      "extractionState": "manual",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Largeur par défaut"
           }
         }
       }
@@ -1359,6 +1381,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Dossier"
+          }
+        }
+      }
+    },
+    "Font": {
+      "extractionState": "manual",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Police"
           }
         }
       }
@@ -2641,6 +2674,17 @@
         }
       }
     },
+    "Serif": {
+      "extractionState": "manual",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Serif"
+          }
+        }
+      }
+    },
     "Server address": {
       "extractionState": "manual",
       "localizations": {
@@ -2824,6 +2868,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Résumé de l'extrait fourni par le flux"
+          }
+        }
+      }
+    },
+    "System": {
+      "extractionState": "manual",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Système"
           }
         }
       }

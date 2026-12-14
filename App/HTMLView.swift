@@ -17,13 +17,15 @@ struct HTMLView: View {
     /// Owned by the caller, which reads the text selection from it.
     @Binding var page: WebPage?
     @AppStorage(TextScale.key) private var textScale = 1.0
+    @AppStorage(ReaderTypography.fontKey) private var font = ReaderTypography.Font.system
+    @AppStorage(ReaderTypography.columnWidthKey) private var columnWidth = ReaderTypography.defaultColumnWidth
     /// How far the article is scrolled, 0 to 1; nil when it fits in the pane. Owned by the caller, which shows it
     /// under the header, above the summary.
     @Binding var progress: Double?
     /// The article's images in Quick Look, opened by a click on one of them.
     @State private var quickLook = ImageQuickLook()
 
-    private struct Load: Equatable { let html: String, scale: Double }
+    private struct Load: Equatable { let html: String, scale: Double, font: ReaderTypography.Font, width: Double }
 
     var body: some View {
         // Color.clear holds the layout (and runs .task) until the page exists.
@@ -36,14 +38,14 @@ struct HTMLView: View {
         }
         .quickLookPreview($quickLook.selected, in: quickLook.urls)
         .onDisappear { quickLook.close() }
-        .task(id: Load(html: html, scale: textScale)) {
+        .task(id: Load(html: html, scale: textScale, font: font, width: columnWidth)) {
             quickLook.close() // another article: its images are not these
             let quickLook = quickLook
             // A fresh page per load: the cancelled load of the previous article can still stop the navigation of a
             // page it shared with this one, which then keeps showing the previous article. Shown once loaded.
             let page = Self.makePage { index, sources in quickLook.open(index: index, of: sources) }
             do {
-                for try await _ in page.load(html: Self.page(html, scale: textScale), baseURL: baseURL ?? URL(string: "about:blank")!) {}
+                for try await _ in page.load(html: Self.page(html, scale: textScale, font: font, columnWidth: columnWidth), baseURL: baseURL ?? URL(string: "about:blank")!) {}
                 guard !Task.isCancelled else { return }
                 self.page = page
                 // Injected here, not as a user script: those do not run while the page's own JavaScript is off.
@@ -194,13 +196,14 @@ struct HTMLView: View {
         return WebPage(configuration: config, navigationDecider: LinkOpener())
     }
 
-    static func page(_ body: String, scale: Double = 1) -> String {
+    static func page(_ body: String, scale: Double = 1, font: ReaderTypography.Font = .system,
+                     columnWidth: Double = ReaderTypography.defaultColumnWidth) -> String {
         """
         <!doctype html><html><head><meta charset="utf-8">
         <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src https: data:; style-src 'unsafe-inline'">
         <style>
-        :root { color-scheme: light dark; }
-        body { font: -apple-system-body; font-size: \(15 * scale)px; line-height: 1.55; max-width: 42em; margin: 16px auto; padding: 0 20px; }
+        :root { color-scheme: light dark; --cairn-font: \(font.family); --cairn-column: \(ReaderTypography.clampedColumnWidth(columnWidth))em; }
+        body { font-family: var(--cairn-font); font-size: \(15 * scale)px; line-height: 1.55; max-width: var(--cairn-column); margin: 16px auto; padding: 0 20px; }
         img, video { max-width: 100%; height: auto; }
         img { cursor: zoom-in; }
         a img { cursor: pointer; }
