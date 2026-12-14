@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.12.0](https://github.com/0x47-0x41/cairn/compare/v2.11.0...v2.12.0) (2026-12-14)
+
+
+### Features
+
+* choose the article font and the column width ([27a4c5d](https://github.com/0x47-0x41/cairn/commit/27a4c5d976fc64547e2e0c4bf1b30d69d7a26bd7))
+
 ## [2.11.0](https://github.com/0x47-0x41/cairn/compare/v2.10.0...v2.11.0) (2026-12-02)
 
 
