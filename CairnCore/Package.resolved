@@ -6,7 +6,7 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/nmdias/FeedKit.git",
       "state" : {
-        "revision" : "a0bebaedea972e243af43f69208870b44d3bfe91",
+        "revision" : "c398889155638a4048e2aa25a99b8d1463d485a2",
         "version" : "10.10.3"
       }
     }
